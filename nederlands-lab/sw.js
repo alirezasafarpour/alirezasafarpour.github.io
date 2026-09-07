@@ -5,13 +5,14 @@
  * signal, but picks up new words as soon as there is a connection.
  */
 
-const VERSION = 'nl-lab-v1';
+const VERSION = 'nl-lab-v2';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './assets/css/app.css',
   './assets/js/main.js',
+  './assets/js/ui/grammar.js',
 ];
 
 self.addEventListener('install', (e) => {

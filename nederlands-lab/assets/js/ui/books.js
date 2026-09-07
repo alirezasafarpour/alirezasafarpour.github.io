@@ -100,7 +100,8 @@ export function renderLesson(view, bookId, n) {
       onclick: () => startSession('learn', { book: bookId, lesson: n }),
     }),
     el('button.btn', { type: 'button', html: `${icon(ICONS.cards, 16)} Oefen alles`, onclick: () => startSession('lesson', { book: bookId, lesson: n, size: Math.min(words.length, 40) }) }),
-    el('button.btn', { type: 'button', html: `${icon(ICONS.gap, 16)} Invullen`, onclick: () => startSession('blank', { book: bookId, lesson: n }) })));
+    el('button.btn', { type: 'button', html: `${icon(ICONS.gap, 16)} Invullen`, onclick: () => startSession('blank', { book: bookId, lesson: n }) }),
+    el('button.btn.btn-ghost', { type: 'button', text: 'Grammatica A0–B1', onclick: () => go('#/grammar') })));
 
   /* tabs follow whatever the book actually provides for this lesson */
   const panel = el('div');
@@ -110,7 +111,6 @@ export function renderLesson(view, bookId, n) {
     (lesson.cloze || []).length ? ['gaten', 'Gatentekst', () => renderCloze(panel, lesson)] : null,
     (lesson.questions || []).length || (lesson.speak || []).length
       ? ['spreken', 'Spreken', () => renderSpeak(panel, lesson)] : null,
-    (lesson.grammar || []).length ? ['grammatica', 'Grammatica', () => renderGrammar(panel, lesson)] : null,
     (lesson.kijk || []).length ? ['kijk', 'Kijk goed', () => renderKijk(panel, lesson)] : null,
   ].filter(Boolean);
 
@@ -176,18 +176,6 @@ function renderSpeak(panel, lesson) {
       }))));
   }
   panel.append(...parts);
-}
-
-/** Grammar cards the book attaches to this lesson. */
-function renderGrammar(panel, lesson) {
-  panel.replaceChildren();
-  panel.append(el('div.callout.callout-info', {
-    text: 'De grammatica die bij deze les hoort, precies zoals het boek hem geeft.' }));
-  lesson.grammar.forEach((g, i) => {
-    panel.append(el('section.card', { style: { marginTop: '14px' } },
-      el('div.section-title', { text: g.t || `Grammatica ${i + 1}` }),
-      el('div.md', { lang: 'nl' }, mdBlock(g.md))));
-  });
 }
 
 /** "Kijk goed": the forms, cards and signs printed alongside the text. */

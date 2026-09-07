@@ -88,7 +88,8 @@ export function renderDashboard(view) {
         type: 'button', html: `${icon(ICONS.spark, 16)} Verder leren`,
         onclick: () => startSession('learn', { book: lastBook, lesson: cur }),
       }),
-      curLesson ? el('button.btn', { type: 'button', text: 'Bekijk de les', onclick: () => go(`#/lesson/${lastBook}/${cur}`) }) : null)));
+      curLesson ? el('button.btn', { type: 'button', text: 'Bekijk de les', onclick: () => go(`#/lesson/${lastBook}/${cur}`) }) : null,
+      el('button.btn.btn-ghost', { type: 'button', text: 'Grammatica A0–B1', onclick: () => go('#/grammar') }))));
 
   /* today + totals */
   const stats = el('div.stat-grid', {},
@@ -111,6 +112,7 @@ export function renderDashboard(view) {
   const modes = el('section', {},
     el('div.section-title', { text: 'Oefenen' }),
     el('div.tile-grid', {},
+      tile('Grammatica A0–B1', 'zelfstandig, los van de lessen', 'pencil', 'accent', () => go('#/grammar')),
       tile('Leren', 'nieuwe woorden in fases', 'spark', 'accent', () => startSession('learn', { book: lastBook, lesson: cur })),
       tile('Herhalen', `${c.due} klaar voor vandaag`, 'refresh', '', () => startSession('review', {})),
       tile('Flashcards', 'zelf beoordelen', 'cards', '', () => startSession('flash', {})),

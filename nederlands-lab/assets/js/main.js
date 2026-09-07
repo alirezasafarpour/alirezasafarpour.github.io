@@ -6,6 +6,7 @@ import * as DATA from './core/data.js';
 import * as sync from './core/sync.js';
 import { renderDashboard } from './ui/dashboard.js';
 import { renderBooks, renderBook, renderLesson } from './ui/books.js';
+import { renderGrammar } from './ui/grammar.js';
 import { renderBrowse } from './ui/browse.js';
 import { renderStats } from './ui/stats.js';
 import { renderSettings, applyTheme } from './ui/settings.js';
@@ -26,7 +27,7 @@ function parseRoute() {
   return { parts, params: new URLSearchParams(queryPart || '') };
 }
 
-const NAV_FOR = { '': 'home', book: 'books', lesson: 'books', browse: 'browse', stats: 'stats', settings: 'settings' };
+const NAV_FOR = { '': 'home', book: 'books', lesson: 'books', grammar: 'grammar', browse: 'browse', stats: 'stats', settings: 'settings' };
 
 function render() {
   const view = $('#view');
@@ -43,6 +44,7 @@ function render() {
       case 'books': renderBooks(view); break;
       case 'book': renderBook(view, parts[1]); break;
       case 'lesson': renderLesson(view, parts[1], Number(parts[2])); break;
+      case 'grammar': renderGrammar(view, parts[1]); break;
       case 'browse': renderBrowse(view, params); break;
       case 'stats': renderStats(view); break;
       case 'settings': renderSettings(view); break;

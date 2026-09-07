@@ -14,7 +14,7 @@ const STORE_KV = 'kv';
 const STORE_DATA = 'datasets';
 const STATE_KEY = 'state';
 const MIRROR_KEY = 'nl-lab:mirror';
-const SCHEMA = 2;
+const SCHEMA = 3;
 
 export const DEFAULT_SETTINGS = {
   theme: 'auto',
@@ -34,6 +34,7 @@ function freshState() {
     schema: SCHEMA,
     cards: {},               // wordId -> SRS card
     flags: {},               // wordId -> { fav: 1, hard: 1 }
+    grammar: {},             // moduleId -> independent A0–B1 checkpoint state
     meta: {
       streak: 0, bestStreak: 0, lastDay: '', lastActivity: 0,
       answers: 0, correct: 0,
@@ -127,6 +128,61 @@ class Store extends EventTarget {
 
   /** Marked difficult by hand, or judged difficult by the scheduler. */
   difficult(id) { return this.isHard(id) || SRS.isDifficult(this.card(id)); }
+
+  /** Independent grammar course state. It never shares vocabulary card IDs. */
+  grammar(id) {
+    if (!this.state.grammar || typeof this.state.grammar !== 'object' || Array.isArray(this.state.grammar)) this.state.grammar = {};
+    const root = this.state.grammar;
+    if (!root[id] || typeof root[id] !== 'object' || Array.isArray(root[id])) {
+      root[id] = { index: 0, correct: 0, answers: {}, feedback: null, done: false, updatedAt: 0 };
+    }
+    const item = root[id];
+    if (!Number.isFinite(+item.index) || item.index < 0) item.index = 0;
+    if (!Number.isFinite(+item.correct) || item.correct < 0) item.correct = 0;
+    if (!item.answers || typeof item.answers !== 'object' || Array.isArray(item.answers)) item.answers = {};
+    return item;
+  }
+
+  recordGrammar(id, index, correct, answer) {
+    const item = this.grammar(id);
+    if (item.feedback || Number(item.index) !== Number(index)) return item;
+    item.answers[String(index)] = { correct: !!correct, answer: String(answer || ''), t: Date.now() };
+    if (correct) item.correct += 1;
+    item.feedback = { correct: !!correct, answer: String(answer || '') };
+    item.updatedAt = Date.now();
+
+    const m = this.state.meta;
+    m.answers += 1;
+    if (correct) m.correct += 1;
+    const key = dayKey();
+    const day = (m.daily[key] ||= { a: 0, c: 0, n: 0 });
+    day.a += 1;
+    if (correct) day.c += 1;
+    m.lastActivity = Date.now();
+    this.refreshStreak();
+    this.touch();
+    this.emit('grammar', { id, index, correct: !!correct });
+    return item;
+  }
+
+  advanceGrammar(id, total) {
+    const item = this.grammar(id);
+    if (!item.feedback) return item;
+    item.index = Math.min(Number(total) || item.index + 1, Number(item.index) + 1);
+    item.feedback = null;
+    item.done = item.index >= Number(total);
+    item.updatedAt = Date.now();
+    this.touch();
+    this.emit('grammar', { id, index: item.index, done: item.done });
+    return item;
+  }
+
+  resetGrammar(id) {
+    if (!this.state.grammar || typeof this.state.grammar !== 'object' || Array.isArray(this.state.grammar)) this.state.grammar = {};
+    this.state.grammar[id] = { index: 0, correct: 0, answers: {}, feedback: null, done: false, updatedAt: Date.now() };
+    this.touch();
+    this.emit('grammar', { id, reset: true });
+  }
 
   /* ---------- mutations ---------- */
 
@@ -296,7 +352,7 @@ class Store extends EventTarget {
       try {
         localStorage.setItem(MIRROR_KEY, JSON.stringify({
           schema: SCHEMA, cards: {}, flags: this.state.flags,
-          meta: this.state.meta, settings: this.state.settings,
+          meta: this.state.meta, settings: this.state.settings, grammar: this.state.grammar,
           rev: this.state.rev, updatedAt: this.state.updatedAt, partial: true,
         }));
       } catch { /* storage unavailable; IndexedDB and cloud still hold the data */ }
@@ -366,6 +422,11 @@ export function mergeStates(a, b) {
     const lf = out.flags[id];
     if (!lf || (rf.t || 0) > (lf.t || 0)) out.flags[id] = rf;
   }
+  out.grammar = { ...(a.grammar || {}) };
+  for (const [id, remote] of Object.entries(b.grammar || {})) {
+    const local = out.grammar[id];
+    if (!local || (remote.updatedAt || 0) >= (local.updatedAt || 0)) out.grammar[id] = remote;
+  }
 
   const am = a.meta || {}, bm = b.meta || {};
   const daily = { ...(am.daily || {}) };
@@ -399,6 +460,7 @@ function migrate(s) {
   const out = { ...freshState(), ...s };
   out.cards = s.cards || {};
   out.flags = s.flags || {};
+  out.grammar = (s.grammar && typeof s.grammar === 'object' && !Array.isArray(s.grammar)) ? s.grammar : {};
   out.meta = { ...freshState().meta, ...(s.meta || {}) };
   out.meta.daily = s.meta?.daily || {};
   out.meta.position = s.meta?.position || {};

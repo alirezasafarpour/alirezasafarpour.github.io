@@ -336,14 +336,19 @@ function poolFor(kind, opts) {
   // An explicit pool (e.g. the current search results) overrides everything.
   if (Array.isArray(opts.pool) && opts.pool.length) return opts.pool;
   const all = book ? bookWords(book) : db.words;
+  // Any action entered from a lesson must remain inside that lesson. This
+  // preserves the book's vocabulary flow for Learn, Invullen and future
+  // lesson-specific modes alike; the queue mechanics themselves stay intact.
+  if (opts.lesson != null && book) return lessonWords(book, opts.lesson);
   switch (kind) {
+    case 'learn': return all;
     case 'hard': return all.filter((w) => store.difficult(w.id));
     case 'fav': return all.filter((w) => store.isFav(w.id));
     // Not pre-filtered to due words: buildQueue's own due/fresh/rest split
     // needs the full pool so it can fall back to the weakest seen words
     // when nothing is due yet.
     case 'review': return all;
-    case 'lesson': return opts.lesson != null ? lessonWords(book, opts.lesson) : all;
+    case 'lesson': return all;
     default: return all;
   }
 }
