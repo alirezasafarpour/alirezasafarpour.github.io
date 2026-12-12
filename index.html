@@ -319,6 +319,39 @@ a.contact-card:hover{transform:translateY(-2px);border-color:var(--accent-border
 .wx-card.wx-swap h3{animation-delay:.05s}.wx-card.wx-swap p{animation-delay:.1s}.wx-card.wx-swap .wx-facts{animation-delay:.16s}
 @keyframes wxin{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 
+/* cutaway (look inside) */
+.wx-tabs{display:flex;gap:4px;padding:3px;margin:2px 0 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);width:max-content}
+.wx-tabs button{all:unset;cursor:pointer;font:600 11.5px/1 var(--sf);letter-spacing:.02em;color:var(--ink2);padding:7px 12px;border-radius:999px;transition:background .25s ease,color .25s ease}
+.wx-tabs button[aria-pressed="true"]{background:rgba(94,231,255,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(94,231,255,.35)}
+.wx-tabs button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.wx-x{display:none;margin:0}
+.wx-card.wx-in .wx-x{display:block;animation:wxin .6s cubic-bezier(.2,.8,.2,1) both}
+.wx-card.wx-in #c-d,.wx-card.wx-in #c-f{display:none}
+.wx-x svg{display:block;width:100%;height:auto;border-radius:12px;background:radial-gradient(120% 90% at 50% 0%,rgba(41,151,255,.10),rgba(0,0,0,.38));border:1px solid rgba(255,255,255,.08);overflow:visible}
+.wx-x figcaption{font:400 12.5px/1.5 var(--sf);color:var(--ink2);margin-top:10px}
+.xs-wall{fill:none;stroke:#c9d2dc;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.xs-ln{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.55);stroke-width:1.2}
+.xs-t,.xs-k{font:500 8.8px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",sans-serif;fill:rgba(255,255,255,.86);paint-order:stroke;stroke:rgba(4,7,11,.9);stroke-width:2.6px;stroke-linejoin:round}
+.xs-k{font-weight:700;fill:#7ff0ff}
+.xs-flow{fill:none;stroke:#5ee7ff;stroke-width:1.6;stroke-dasharray:5 4;animation:xsdash 1.4s linear infinite}
+.xs-arr{fill:none;stroke:#5ee7ff;stroke-width:1.6;marker-end:url(#xsa)}
+.xs-arrb{fill:none;stroke:#d9a25e;stroke-width:1.6;marker-end:url(#xsb)}
+.xs-arrg{fill:none;stroke:#ffd27a;stroke-width:1.6;marker-end:url(#xsg)}
+.xs-arrv{fill:none;stroke:#b59cff;stroke-width:1.6;marker-end:url(#xsv)}
+.xs-scr{fill:none;stroke:#5ee7ff;stroke-width:5;stroke-dasharray:2 5;opacity:.9;animation:xsdash .9s linear infinite}
+@keyframes xsdash{to{stroke-dashoffset:-18}}
+.xs-up{animation:xsup var(--d) linear infinite;animation-delay:var(--l)}
+@keyframes xsup{0%{transform:translateY(0);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translateY(var(--h));opacity:0}}
+.xs-dn{animation:xsdn var(--d) ease-in infinite;animation-delay:var(--l)}
+@keyframes xsdn{0%{transform:translateY(0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateY(var(--h));opacity:.15}}
+.xs-fl{animation:xsfl var(--d) ease-in-out infinite alternate;animation-delay:var(--l)}
+@keyframes xsfl{from{transform:translate(-3px,2px)}to{transform:translate(3px,-2px)}}
+.xs-spin{animation:xsspin .9s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes xsspin{to{transform:rotate(360deg)}}
+.xs-rake{animation:xsrake 3.2s ease-in-out infinite}
+@keyframes xsrake{0%,100%{transform:translate(0,0)}50%{transform:translate(17px,-50px)}}
+@media (prefers-reduced-motion:reduce){.xs-flow,.xs-scr,.xs-up,.xs-dn,.xs-fl,.xs-spin,.xs-rake{animation:none}}
+
 .wx-clock{position:absolute;right:24px;top:20px;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;pointer-events:none}
 .wx-clock svg.wx-ring{width:30px;height:30px;transform:rotate(-90deg)}
 .wx-clock .wx-t{font:600 17px/1 var(--sf);font-variant-numeric:tabular-nums}
@@ -449,7 +482,7 @@ a.contact-card:hover{transform:translateY(-2px);border-color:var(--accent-border
   <div class="wx-head">
     <div class="wx-eb"><span class="wx-dot"></span>Live process model</div>
     <h2>From sewer <em>to river.</em></h2>
-    <p>A municipal wastewater plant in 3D, stage by stage. Every flow, colour and number follows real process logic. Turn the dial to make it rain.</p>
+    <p>A municipal wastewater plant in 3D, stage by stage. Every flow, colour and number follows real process logic. Turn the dial to make it rain, or click a tank to look inside.</p>
   </div>
 
   <div class="wx-hud">
@@ -477,7 +510,9 @@ a.contact-card:hover{transform:translateY(-2px);border-color:var(--accent-border
     <div class="wx-card wx-glass wx-off" id="wx-card">
       <div class="wx-n" id="c-n">Stage 1 of 8</div>
       <h3 id="c-t">Lift &amp; screening</h3>
+      <div class="wx-tabs" role="group" aria-label="Card view"><button type="button" id="t-what" aria-pressed="true">What it does</button><button type="button" id="t-in" aria-pressed="false">Look inside</button></div>
       <p id="c-d"></p>
+      <figure class="wx-x" id="c-x"><div id="c-xs"></div><figcaption id="c-xc"></figcaption></figure>
       <div class="wx-facts" id="c-f"></div>
     </div>
     <div class="wx-wx wx-glass" id="wx-wx">
@@ -972,7 +1007,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   boxM(2.8, .2, 1.8, M.conc, -42.5, 1.2, 4.6, false).material = new THREE.MeshStandardMaterial({ color: 0xd9d2c0, roughness: .9 });
   tube([[-41.8, 4.3, 1.4], [-42.2, 3.6, 2.8], [-42.5, 1.6, 4.2]], pipeMat(0xe6dccd, 1.2, 1.4, .6), .12);
   // 2 · aerated grit channel + grit washer
-  rectTank(-36.5, -30.5, -2, 2, 3.4, LV.grit, waterMat(0x4d3f2c, 0x786a4f, { flow: [.22, .05], boil: .25 }), 0x5f4d35, 2);
+  const grit = rectTank(-36.5, -30.5, -2, 2, 3.4, LV.grit, waterMat(0x4d3f2c, 0x786a4f, { flow: [.22, .05], boil: .25 }), 0x5f4d35, 2);
   { const tr = new THREE.Mesh(new THREE.BoxGeometry(6, .5, 1.1), M.sand); tr.position.set(-33.5, .55, 1.2); world.add(tr); }
   const washer = boxM(2.6, 1.4, 1.4, M.dark, -29.2, .7, 4.6); washer.rotation.z = .35;
   boxM(1.8, .9, 1.4, M.skip, -26.8, .45, 4.8);
@@ -1004,7 +1039,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   const blanket = new THREE.Mesh(new THREE.CylinderGeometry(7.6, 7.6, 1, 72), M.blanket); blanket.position.set(30, .8, 0); blanket.renderOrder = 1; world.add(blanket);
   tube([[18, LV.bio, 0], [21.6, LV.clar + .1, 0], [23.5, LV.clar - .4, 0]], pipeMat(0xa77c48, 2.5, 1.2, .5), .32);
   // 7 · effluent channel, measuring kiosk, outfall, river
-  rectTank(40.5, 46.5, -1.3, 1.3, 3.2, LV.eff, waterMat(0x2f7fa3, 0x6cc8ec, { flow: [.3, 0] }), 0x2b6a88, 7, { volOp: .2 });
+  const effl = rectTank(40.5, 46.5, -1.3, 1.3, 3.2, LV.eff, waterMat(0x2f7fa3, 0x6cc8ec, { flow: [.3, 0] }), 0x2b6a88, 7, { volOp: .2 });
   tube([[38.3, LV.clar, 0], [40.5, LV.eff, 0]], pipeMat(0x6cc8ec, 2.5, 1.2, .5), .3);
   boxM(2.4, 2.8, 2, M.dark, 43.5, 1.4, -3.6);
   { const s = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1), glowM(0x30d158, 1.6, 1)); s.position.set(43.5, 1.8, -2.58); world.add(s); rims[7].push(s.material); }
@@ -1018,10 +1053,21 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   // 8 · sludge line & energy (back row)
   const thick = roundTank(-14, -22, 3.6, 3, 2.6, waterMat(0x3a2716, 0x5c3c1f, { flow: [.02, .02], scale: .8, glint: .5 }), 0x3d2817, 8, { hop: .8, weir: 0xd9a25e, weirK: .9, volOp: .45 });
   // egg-shaped digester (steel)
+  let digEgg = null; const digIn = [];
   const digester = new THREE.Group(); digester.position.set(-30, 0, -26); world.add(digester);
   {
     const prof = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI; prof.push(new THREE.Vector2(Math.max(.001, 5.4 * Math.sin(a) * (1 + .05 * Math.cos(a))), 7.6 - 7.6 * Math.cos(a))); }
     const egg = new THREE.Mesh(new THREE.LatheGeometry(prof, 72), new THREE.MeshStandardMaterial({ color: 0x8e9aa8, roughness: .34, metalness: .9, envMapIntensity: .5 })); egg.position.y = 1.4; egg.castShadow = true; egg.receiveShadow = true; digester.add(egg);
+    digEgg = egg; egg.material.transparent = true;
+    { // cutaway contents: sludge with a gas space above it (hidden until "Look inside")
+      const eg = a => 5.4 * .94 * Math.sin(a) * (1 + .05 * Math.cos(a)), ey = a => 1.4 + .25 + (7.6 - 7.6 * Math.cos(a)) * .965, A = .705 * Math.PI;
+      const part = (a0, a1, hex, op) => { const pts = []; for (let i = 0; i <= 36; i++) { const a = a0 + (a1 - a0) * i / 36; pts.push(new THREE.Vector2(Math.max(.001, eg(a)), ey(a))); }
+        const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 56), new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+        m.userData.op = op; m.renderOrder = 4; m.visible = false; digester.add(m); digIn.push(m); return m; };
+      part(0, A, 0x5a3a1c, .9); part(A, Math.PI, 0xffd27a, .22);
+      const cap = new THREE.Mesh(new THREE.CircleGeometry(eg(A), 56), new THREE.MeshBasicMaterial({ color: 0x8a6236, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+      cap.rotation.x = -Math.PI / 2; cap.position.y = ey(A); cap.userData.op = .95; cap.renderOrder = 4; cap.visible = false; digester.add(cap); digIn.push(cap);
+    }
     const ped = new THREE.Mesh(new THREE.CylinderGeometry(3, 3.6, 1.6, 40), M.conc); ped.position.y = .8; ped.castShadow = true; digester.add(ped);
     const dome = new THREE.Mesh(new THREE.CylinderGeometry(.9, .9, .8, 24), M.dark); dome.position.y = 16.8; digester.add(dome);
     for (let k = 0; k < 4; k++) { const bnd = new THREE.Mesh(new THREE.TorusGeometry(5.42 * Math.sin((k + 1) / 5 * Math.PI) * 1.003, .045, 6, 96), glowM(0xffd27a, k === 2 ? 1.6 : .9, 1)); bnd.rotation.x = Math.PI / 2; bnd.position.y = 1.4 + 7.6 - 7.6 * Math.cos((k + 1) / 5 * Math.PI); digester.add(bnd); rims[8].push(bnd.material); }
@@ -1073,6 +1119,41 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   };
   [['ras', 6], ['ir', 4], ['was', 6], ['air', 5], ['pow', 8], ['ps', 8], ['th', 8], ['dg', 8], ['gas', 8], ['gas2', 8], ['heat', 8]].forEach(([k, s]) => rims[s].push(P[k].m.material));
   const airDrops = [3, 7, 11, 15].map(x => tube([[x, 4.7, -6], [x, 4.7, -4.4], [x, .5, -4.4]], pipeMat(0xdff6ff, 5, 1.8, .7), .12));
+
+  /* ---------------- assembly on scroll: the plant builds itself in flow order ---------------- */
+  const ASM = [];
+  {
+    world.updateMatrixWorld(true);
+    const kids = world.children.slice(), bb = new THREE.Box3(), cen = new THREE.Vector3(), sz = new THREE.Vector3();
+    let sd = 11; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    for (const o of kids) {
+      if (o === undefined || o.isLight) continue;
+      bb.setFromObject(o); if (bb.isEmpty()) continue; bb.getSize(sz); bb.getCenter(cen);
+      if (sz.x > 100 || sz.z > 100 || sz.y < .12) continue;   // ground, grid, river and flat markings stay put
+      const g = new THREE.Group(); world.add(g); g.add(o);
+      const d = clamp((cen.x + 82) / 150, 0, 1) * .62 + (cen.z < -12 ? .06 : 0);
+      ASM.push({ g, d, h: 16 + R() * 10 + (sz.y > 6 ? 6 : 0), dx: (R() - .5) * 6, dz: (R() - .5) * 6 });
+    }
+  }
+  const VOLS = { 1: scr, 2: grit, 3: prim, 4: anox, 5: aer, 6: clar, 7: effl, 8: thick };
+  for (const k in VOLS) if (VOLS[k] && VOLS[k].vol) VOLS[k].vol.userData.op0 = VOLS[k].vol.material.opacity;
+  const easeO = t => 1 - Math.pow(1 - t, 3);
+  let asmT = reduce ? 1 : 0, asmS = asmT, asmAuto = 0, asmDone = reduce;
+  const asmFlashed = new Set();
+  function applyAsm() {
+    for (const a of ASM) {
+      const t = easeO(clamp((asmS - a.d) / .38, 0, 1)), u = 1 - t;
+      a.g.position.set(a.dx * u, a.h * u, a.dz * u); a.g.visible = t > .001;
+    }
+    lbsEl.style.opacity = asmS > .97 ? '' : '0';
+  }
+  function asmFlash() {
+    for (let s = 1; s < 9; s++) {
+      if (asmFlashed.has(s)) continue;
+      const c = STAGES[s].c, lock = clamp((c[0] + 82) / 150, 0, 1) * .62 + (c[2] < -12 ? .06 : 0) + .36;
+      if (asmS >= lock) { asmFlashed.add(s); rims[s].forEach(m => { m.userData.k = 3.2; }); }
+    }
+  }
 
   /* giant faded stage words (behind the focus, like an editorial backdrop) */
   const WORDS = ['WATER', 'LIFT', 'GRIT', 'SETTLE', 'ANOXIC', 'AERATE', 'CLARIFY', 'RIVER', 'BIOGAS'];
@@ -1252,6 +1333,125 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
   /* ---------------- tour ---------------- */
   // c: look-at point, w: half-width to frame, el/az: camera angles in degrees
+  /* ---------------- cutaway drawings (cross-sections, illustrative) ---------------- */
+  const XS = (() => {
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const up = (n, x0, x1, y0, h, r, fill, d0, d1, op = 1) => { let s = ''; for (let i = 0; i < n; i++) { const x = (x0 + rnd() * (x1 - x0)).toFixed(1), d = (d0 + rnd() * (d1 - d0)).toFixed(2), l = (-rnd() * d).toFixed(2); s += `<circle class="xs-up" cx="${x}" cy="${y0}" r="${r}" fill="${fill}" opacity="${op}" style="--d:${d}s;--l:${l}s;--h:${h}px"/>`; } return s; };
+    const dn = (n, x0, x1, y0, y1, h, r, fill, d0, d1) => { let s = ''; for (let i = 0; i < n; i++) { const x = (x0 + rnd() * (x1 - x0)).toFixed(1), y = (y0 + rnd() * (y1 - y0)).toFixed(1), d = (d0 + rnd() * (d1 - d0)).toFixed(2), l = (-rnd() * d).toFixed(2); s += `<circle class="xs-dn" cx="${x}" cy="${y}" r="${r}" fill="${fill}" style="--d:${d}s;--l:${l}s;--h:${h}px"/>`; } return s; };
+    const flo = (n, x0, x1, y0, y1, r, fill) => { let s = ''; for (let i = 0; i < n; i++) { const x = (x0 + rnd() * (x1 - x0)).toFixed(1), y = (y0 + rnd() * (y1 - y0)).toFixed(1), d = (3 + rnd() * 3).toFixed(2), l = (-rnd() * 6).toFixed(2); s += `<circle class="xs-fl" cx="${x}" cy="${y}" r="${r}" fill="${fill}" style="--d:${d}s;--l:${l}s"/>`; } return s; };
+    const DEF = '<defs><marker id="xsa" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#5ee7ff"/></marker><marker id="xsb" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#d9a25e"/></marker><marker id="xsg" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#ffd27a"/></marker><marker id="xsv" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#b59cff"/></marker></defs>';
+    const svg = (body, label) => `<svg viewBox="0 0 296 166" role="img" aria-label="${label}">${DEF}${body}</svg>`;
+    const T = (x, y, t, k) => `<text class="${k ? 'xs-k' : 'xs-t'}" x="${x}" y="${y}">${t}</text>`;
+    const RAW = '#5d4a33', BIO = '#4a311b', AER = '#6b4a26', CLR = '#1f4a5c', EFF = '#1e5f7d';
+    // a round clarifier in radial section: centre feed well, sloped floor, central hopper
+    const clar = (water, sludge, top, extra) =>
+      `<polygon points="14,32 14,${top} 140,${top + 20} 144,150 152,150 156,${top + 20} 282,${top} 282,32" fill="${water}" opacity=".85"/>` + extra +
+      `<polygon points="${sludge}" fill="#7a5530" opacity=".8"/>` +
+      `<path class="xs-wall" d="M14 22V${top}L140 ${top + 20}L144 150H152L156 ${top + 20}L282 ${top}V22"/>` +
+      `<rect x="132" y="26" width="32" height="40" rx="2" class="xs-ln"/>` +
+      `<path class="xs-arr" d="M148 4V40"/>` +
+      `<path class="xs-flow" d="M132 60C100 58 50 56 26 36" marker-end="url(#xsa)"/><path class="xs-flow" d="M164 60C196 58 246 56 270 36" marker-end="url(#xsa)"/>` +
+      `<path d="M14 32h6M276 32h6" stroke="#5ee7ff" stroke-width="2.5"/>`;
+    return {
+      1: svg(
+        `<rect x="0" y="122" width="60" height="16" fill="${RAW}" opacity=".9"/><path class="xs-wall" d="M0 120H54M0 140H62"/>` +
+        `<path d="M56 140L136 76" stroke="rgba(255,255,255,.5)" stroke-width="2"/><path class="xs-scr" d="M54 136L134 72"/>` +
+        `<rect x="136" y="80" width="160" height="18" fill="${RAW}" opacity=".9"/><path class="xs-wall" d="M136 70V98H296"/>` +
+        `<path d="M196 98L216 40M200 98L220 40" stroke="rgba(255,255,255,.75)" stroke-width="1.2"/>` +
+        `<g class="xs-rake"><rect x="196" y="88" width="10" height="4" rx="1" fill="#5ee7ff" transform="rotate(-71 201 90)"/></g>` +
+        `<path class="xs-arrb" d="M218 40C226 34 236 38 242 46"/><path d="M234 50H280L274 66H240Z" fill="#8a6a2a"/>` +
+        `<path class="xs-flow" d="M142 89H190M226 89H290" marker-end="url(#xsa)"/>` +
+        T(2, 114, 'Sewer in') + T(18, 58, 'Screw pump lifts') + T(18, 70, 'the water once') +
+        T(150, 22, 'Fine screen, ≈ 6 mm', 1) + T(208, 78, 'Rags, wipes → skip') +
+        T(150, 120, 'From here on, gravity flow') + T(150, 132, 'carries the water to the river'), 'Cross-section of the screw lift and fine screen'),
+      2: svg(
+        `<polygon points="40,28 40,110 50,142 78,142 86,118 196,104 196,28" fill="${RAW}" opacity=".85"/>` +
+        `<path class="xs-wall" d="M40 18V110L50 142H78L86 118L196 104V18"/>` +
+        `<circle cx="52" cy="104" r="3.2" fill="#dff6ff"/>` + up(14, 45, 60, 100, -70, 1.6, '#dff6ff', 1.6, 2.6, .9) +
+        `<path class="xs-flow" d="M64 98C58 52 90 38 124 40C164 42 186 62 182 86C178 102 140 108 98 108" marker-end="url(#xsa)"/>` +
+        dn(10, 70, 92, 60, 80, 56, 1.8, '#d9c9a5', 2.2, 3.4) +
+        `<rect x="50" y="134" width="28" height="8" fill="#9e8e72"/>` +
+        T(204, 36, 'Air rises along') + T(204, 48, 'one wall: a slow') + T(204, 60, 'spiral roll', 1) +
+        T(204, 94, 'Heavy sand sinks') + T(204, 106, 'into the trough') + T(204, 126, 'Lighter organics') + T(204, 138, 'stay suspended') +
+        T(40, 160, 'Grit trough → grit washed and reused'), 'Cross-section of the aerated grit channel'),
+      3: svg(
+        clar('#4a4234', '14,104 140,124 156,124 282,104 282,112 156,132 152,150 144,150 140,132 14,112', 112,
+          dn(18, 30, 266, 44, 80, 34, 1.7, '#cdbb98', 2.6, 4.2)) +
+        `<path d="M200 32h40" stroke="#d9a25e" stroke-width="3" stroke-linecap="round"/>` +
+        T(16, 14, 'Clear water over the weir') + T(196, 14, 'Scum skimmed off') + T(154, 10, 'Inflow') +
+        T(40, 92, 'Solids settle in ≈ 1.5–2 h') + T(8, 160, 'Scraper moves sludge to the hopper') + T(184, 160, 'Sludge → thickener'), 'Cross-section of the primary clarifier'),
+      4: svg(
+        `<rect x="10" y="36" width="276" height="110" fill="${BIO}" opacity=".9"/><path class="xs-wall" d="M10 26V146H286V26"/>` +
+        up(26, 60, 270, 140, -100, 1.1, '#d9e6ff', 5, 8, .7) +
+        `<g transform="translate(44 112)"><rect x="-14" y="-4" width="14" height="8" rx="3" fill="#c9d2dc"/><g class="xs-spin"><path d="M4 -11V11" stroke="#b59cff" stroke-width="3" stroke-linecap="round"/></g></g>` +
+        `<path class="xs-flow" d="M70 118C120 140 230 132 250 96C262 70 200 54 140 60" marker-end="url(#xsa)"/>` +
+        `<path class="xs-arrb" d="M0 46H26"/><path class="xs-arrv" d="M296 52H270"/>` +
+        T(10, 14, 'Settled sewage + return sludge in') + T(186, 14, 'Nitrate recycle in') +
+        T(78, 72, 'NO₃⁻  →  N₂ gas ↑', 1) + T(78, 86, 'Bacteria breathe nitrate instead of oxygen') + T(78, 98, 'and use the organics as food') +
+        T(78, 160, 'No air: DO ≈ 0 mg/L · slow mixers only'), 'Cross-section of the anoxic zone'),
+      5: svg(
+        `<rect x="10" y="36" width="276" height="110" fill="${AER}" opacity=".9"/><path class="xs-wall" d="M10 26V146H286V26"/>` +
+        `<path d="M22 0V136H278" stroke="#dff6ff" stroke-width="2" fill="none" opacity=".8"/>` +
+        [30, 64, 98, 132, 166, 200, 234, 268].map(x => `<path d="M${x - 8} 136a8 4 0 0 1 16 0z" fill="#dff6ff"/>`).join('') +
+        [30, 64, 98, 132, 166, 200, 234, 268].map(x => up(7, x - 7, x + 7, 132, -92, 1.3, '#eefaff', 1.8, 3, .85)).join('') +
+        flo(16, 30, 270, 50, 128, 2.6, '#c98f4c') +
+        T(28, 12, 'Air from the blowers') + T(214, 14, 'To clarifier →') +
+        T(46, 62, 'NH₄⁺ + 2 O₂ → NO₃⁻ + 2 H⁺ + H₂O', 1) + T(46, 76, 'Nitrifying bacteria turn ammonium into nitrate') +
+        T(46, 90, 'Fine bubbles keep DO ≈ 2 mg/L') + T(46, 112, 'Brown flocs = activated sludge') +
+        T(46, 160, 'Fine-bubble diffusers on the floor'), 'Cross-section of the aerobic zone'),
+      6: svg(
+        clar('#2a5d73', '14,96 140,110 156,110 282,96 282,114 156,130 152,150 144,150 140,130 14,114', 114,
+          dn(20, 30, 266, 42, 74, 30, 2, '#c98f4c', 3, 5)) +
+        `<path class="xs-arrb" d="M148 152H296"/>` +
+        T(16, 14, 'Clear water over the weir') + T(154, 10, 'From aeration') +
+        T(22, 108, 'Sludge blanket') + T(8, 160, 'Return sludge → anoxic') + T(186, 160, 'Surplus → thickening'), 'Cross-section of the secondary clarifier'),
+      7: svg(
+        `<rect x="10" y="74" width="210" height="36" fill="${EFF}" opacity=".9"/><path class="xs-wall" d="M10 60V110H220V96"/>` +
+        `<rect x="50" y="26" width="98" height="14" rx="3" fill="#15191f" stroke="rgba(255,255,255,.35)"/>` +
+        [62, 86, 110, 134].map(x => `<path d="M${x} 40V86" stroke="#c9d2dc" stroke-width="1.4"/><circle cx="${x}" cy="88" r="2.6" fill="#30d158"/>`).join('') +
+        `<path d="M178 52V88" stroke="#c9d2dc" stroke-width="1.4"/><rect x="172" y="44" width="12" height="8" rx="2" fill="#5ee7ff"/>` +
+        `<path class="xs-wall" d="M220 96H236Q248 96 250 108V128"/><rect x="226" y="128" width="70" height="38" fill="#0b3550"/>` +
+        `<path class="xs-flow" d="M20 92H214M242 100Q246 108 246 124" marker-end="url(#xsa)"/>` +
+        T(50, 20, 'NH₄ · NO₃ · PO₄ · turbidity', 1) + T(10, 128, 'Online analysers measure around the clock') +
+        T(160, 38, 'Flow meter') + T(10, 142, 'A sampler also fills 24 h samples for the lab') + T(250, 150, 'River'), 'Cross-section of the effluent channel'),
+      8: svg(
+        `<clipPath id="xsegg"><path d="M110 10C150 10 172 52 172 84C172 122 146 154 110 154C74 154 48 122 48 84C48 52 70 10 110 10Z"/></clipPath>` +
+        `<g clip-path="url(#xsegg)"><rect x="40" y="0" width="140" height="36" fill="#ffd27a" opacity=".14"/><rect x="40" y="36" width="140" height="130" fill="#3d2817"/>` +
+        up(22, 60, 160, 148, -110, 1.5, '#ffd27a', 3, 5, .8) + `</g>` +
+        `<path class="xs-wall" d="M110 10C150 10 172 52 172 84C172 122 146 154 110 154C74 154 48 122 48 84C48 52 70 10 110 10Z"/>` +
+        `<path d="M48 36H172" stroke="#d9a25e" stroke-dasharray="3 3"/>` +
+        `<path class="xs-flow" d="M104 128V52M116 52V128" marker-end="url(#xsa)"/>` +
+        `<path class="xs-arrg" d="M110 10V3H176"/><path class="xs-arrb" d="M0 62H56"/><path class="xs-arrb" d="M110 154V161H176"/>` +
+        `<path d="M168 110H186V124H168" fill="none" stroke="#ff9646" stroke-width="2"/><rect x="186" y="106" width="14" height="22" rx="2" fill="#ff9646" opacity=".85"/>` +
+        T(182, 14, 'Biogas: ≈ 60–65 % CH₄,', 1) + T(182, 26, 'rest mostly CO₂') + T(182, 38, '→ gas holder → CHP') +
+        T(182, 60, 'Microbes work in 4 steps:') + T(182, 72, 'hydrolysis → acids →') + T(182, 84, 'acetate → methane', 1) +
+        T(206, 120, '≈ 35–37 °C') + T(182, 142, '20–25 days, no air') + T(182, 158, 'Digestate → dewatering') +
+        T(0, 54, 'Sludge in') + T(58, 30, 'Gas space'), 'Cross-section of the egg-shaped digester')
+    };
+  })();
+  const XCAP = {
+    1: 'The screw lifts sewage once; the screen stops rags before they reach pumps and tanks.',
+    2: 'Seen across the channel: the air roll keeps organic matter moving while heavy sand and grit drop out.',
+    3: 'Water spreads out from the centre and slows down. Solids settle to the floor; clear water leaves over the weir.',
+    4: 'No air, only mixing. Bacteria strip the oxygen from nitrate, and the nitrogen leaves as harmless N₂ gas.',
+    5: 'Fine bubbles feed the bacteria. Ammonium becomes nitrate here, which the anoxic zone then removes.',
+    6: 'Flocs settle into the sludge blanket and clear water leaves at the top. In heavy rain the blanket rises.',
+    7: 'The treated water is measured and sampled before it reaches the river.',
+    8: 'Heated, mixed and closed to air: the conditions methane-forming microbes need.'
+  };
+
+  let inside = false;
+  function applyInside(v) {
+    inside = v && stage > 0;
+    const card = $('wx-card');
+    card.classList.toggle('wx-in', inside);
+    $('t-what').setAttribute('aria-pressed', String(!inside)); $('t-in').setAttribute('aria-pressed', String(inside));
+    if (inside) { $('c-xs').innerHTML = XS[stage]; $('c-xc').textContent = XCAP[stage]; holdUntil = now + 1e9; }
+    else { $('c-xs').innerHTML = ''; if (holdUntil > now + 1e6) holdUntil = now + 20; }
+  }
+  function setInside(v) { applyInside(v); setTarget(); if (reduce || !running) { snap(); renderOnce(); } }
+  $('t-what').onclick = () => setInside(false);
+  $('t-in').onclick = () => setInside(true);
   const STAGES = [
     { k: 'Overview', c: [1, 0, -4], w: 50, el: 34, az: 0 },
     { k: 'Lift & screens', t: 'Lift & screening', c: [-48.5, 2, 1.2], w: 11, el: 24, az: -24,
@@ -1290,7 +1490,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   function setPlay(p) { playing = p; playBtn.innerHTML = p ? ICON_P : ICON_R; playBtn.setAttribute('aria-label', p ? 'Pause tour' : 'Play tour'); }
   playBtn.onclick = () => { setPlay(!playing); holdUntil = 0; };
   setPlay(playing);
-  function pick(i, user) {
+  function pick(i, user, ins) {
     stage = i; dwell = 0;
     chips.forEach((b, j) => b.classList.toggle('wx-on', j === i));
     if (user) { holdUntil = now + 20; const b = chips[i], cw = b.parentElement; if (cw.scrollWidth > cw.clientWidth) cw.scrollTo({ left: cw.scrollLeft + b.getBoundingClientRect().left - cw.getBoundingClientRect().left - cw.clientWidth / 2 + b.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' }); }
@@ -1300,6 +1500,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
       card.classList.remove('wx-off'); card.classList.remove('wx-swap'); void card.offsetWidth; card.classList.add('wx-swap');
       $('c-n').textContent = 'Stage ' + i + ' of 8'; $('c-t').textContent = s.t; $('c-d').textContent = s.d; renderFacts();
     }
+    applyInside(!!ins && i > 0);
     showWord(i); setTarget();
     if (reduce || !running) { snap(); renderOnce(); }
   }
@@ -1317,8 +1518,10 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     const s = STAGES[stage];
     side = (!mob && stage) ? 390 : 0; topR = mob ? 36 : 60;
     const bot = (mob || !stage) ? 0 : 110, effW = Math.max(200, W - side - (mob ? 0 : 40)), effH = Math.max(160, H - topR - bot - (mob ? 0 : 40));
-    const dw = s.w * H / (TAN * effW), dh = s.w * .58 * H / (TAN * effH);
-    Object.assign(tgt, { cx: s.c[0], cy: s.c[1], cz: s.c[2], d: Math.max(dw, dh) * 1.06, el: s.el, az: s.az, ox: side / 2, oy: (topR - bot) / 2 });
+    let c = s.c, w = s.w, el = s.el, az = s.az;
+    if (inside) { if (stage === 8) { c = [-30, 7, -26]; w = 15; } else w *= .74; el = Math.max(14, el - 8); az += 6; }
+    const dw = w * H / (TAN * effW), dh = w * .58 * H / (TAN * effH);
+    Object.assign(tgt, { cx: c[0], cy: c[1], cz: c[2], d: Math.max(dw, dh) * 1.06, el, az, ox: side / 2, oy: (topR - bot) / 2 });
   }
   function snap() { Object.assign(rig, tgt); }
   function applyCam() {
@@ -1475,8 +1678,9 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   box.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
   box.addEventListener('click', e => {
     if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8) return;
+    if (!asmDone) { asmT = 1; asmAuto = 1; return; }
     const s = hitStage(e);
-    if (s > 0) pick(s === stage ? 0 : s, true); else if (stage) pick(0, true);
+    if (s > 0) { if (s === stage && inside) pick(0, true); else pick(s, true, true); } else if (stage) pick(0, true);
   });
 
   /* ---------------- frame ---------------- */
@@ -1500,16 +1704,32 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
       const f = stage === s ? 1.9 : hoverSt === s ? 1.6 : stage ? .5 : 1;
       rims[s].forEach(m => { if (!m.userData.k) m.userData.k = 1; m.userData.k = lerp(m.userData.k, f, 1 - Math.exp(-dt * 4)); if (m.color && m.userData.base) m.color.copy(m.userData.base).multiplyScalar(m.userData.k); if (m.uniforms && m.uniforms.uK) m.uniforms.uK.value = m.userData.k; });
     }
+    // cutaway: the focused tank's water clears so the process inside shows
+    { const kk = 1 - Math.exp(-dt * 3);
+      for (const s in VOLS) { const v = VOLS[s] && VOLS[s].vol; if (!v) continue; v.material.opacity = lerp(v.material.opacity, v.userData.op0 * (inside && stage == s ? .3 : 1), kk); }
+      const on = inside && stage === 8;
+      if (digEgg) { const e = digEgg.material; e.opacity = lerp(e.opacity, on ? .16 : 1, kk); e.depthWrite = e.opacity > .97; }
+      digIn.forEach(m => { m.material.opacity = lerp(m.material.opacity, on ? m.userData.op : 0, kk); m.visible = m.material.opacity > .004; });
+    }
     // word crossfade
     wordPlanes.forEach((m, i) => { const to = i === wordA ? (mob ? .07 : .085) : 0; m.material.opacity = lerp(m.material.opacity, to, 1 - Math.exp(-dt * 2.2)); m.visible = m.material.opacity > .002; });
   }
   function step(ts) {
     if (!running) return;
     const dt = last ? Math.min(.05, (ts - last) / 1000) : .016; last = ts; now += dt; frames++;
-    if (playing && now >= holdUntil && !dragging) { dwell += dt; if (dwell > DW(stage)) pick((stage + 1) % STAGES.length, false); }
+    if (!asmDone) {
+      const r = box.getBoundingClientRect(), vh = innerHeight || 800;
+      if (r.top < vh * .75) asmAuto += dt / 2.6;
+      asmT = Math.max(asmT, clamp((vh - r.top) / (vh * .8), 0, 1), asmAuto);
+      asmS = lerp(asmS, asmT, 1 - Math.exp(-dt * 3.2));
+      if (asmT >= 1 && asmS > .998) { asmS = 1; asmDone = true; }
+      applyAsm(); asmFlash();
+    }
+    points.visible = asmS > .97;
+    if (asmDone && playing && now >= holdUntil && !dragging) { dwell += dt; if (dwell > DW(stage)) pick((stage + 1) % STAGES.length, false); }
     $('wx-prog').style.width = (playing && now >= holdUntil ? clamp(dwell / DW(stage), 0, 1) * 100 : 0) + '%';
     model(dt); animateParts(dt); updParticles(dt); updRain(dt);
-    const k = 1 - Math.exp(-dt * 1.7);
+    const k = 1 - Math.exp(-dt * (inside ? 1.15 : 1.7));
     for (const p of ['cx', 'cy', 'cz', 'd', 'el', 'az', 'ox', 'oy']) rig[p] = lerp(rig[p], tgt[p], k);
     ptr.sx = lerp(ptr.sx, ptr.x, 1 - Math.exp(-dt * 2)); ptr.sy = lerp(ptr.sy, ptr.y, 1 - Math.exp(-dt * 2));
     applyCam(); composer.render(); updLabels();
@@ -1525,6 +1745,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   model(.016); animateParts(.016); updParticles(.016); hud(true);
   if (reduce) { for (let i = 0; i < 120; i++) { model(.05); updParticles(.05); } animateParts(.016); }
   setRain(0, false);
+  applyAsm(); points.visible = asmS > .97;
   pick(0, false);
   loadEl.classList.add('wx-gone');
   if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stop()), { threshold: .05 }).observe(box);
