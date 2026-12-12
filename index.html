@@ -52,7 +52,7 @@
 .wx-glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
   -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 40px rgba(0,0,0,.45);border-radius:18px}
-.wx-hud{position:absolute;left:0;right:0;top:22px;z-index:4;display:flex;justify-content:center;pointer-events:none;padding:0 24px}
+.wx-hud{position:relative;z-index:4;display:flex;justify-content:center;pointer-events:none;padding:0 24px;margin-top:40px}
 .wx-kpis{display:flex;gap:6px;padding:6px}
 .wx-kpi{min-width:112px;padding:10px 16px 11px;border-radius:13px;transition:background .3s}
 .wx-kpi .wx-l{font:500 11px/1 var(--sf);letter-spacing:.06em;color:var(--ink3);text-transform:uppercase}
@@ -412,7 +412,7 @@ const ST = [
     h:'Secondary clarifier', p:'Biomass settles to the cone. Most returns to aeration (RAS); the surplus goes to the digester.', ml:'TSS removal' },
   { id:'mem',    n:'05', name:'Membrane',   sub:'Polishing', x0:.675, x1:.785, tint:[40,120,190],
     h:'Membrane polishing', p:'Ultrafiltration fibres hold back the last fine solids and bacteria.', ml:'Energy use' },
-  { id:'out',    n:'06', name:'Effluent',   sub:'To river', x0:.805, x1:.965, tint:[30,150,230],
+  { id:'out',    n:'06', name:'Effluent',   sub:'To river', x0:.805, x1:.945, tint:[30,150,230],
     h:'Clean effluent', p:'Treated water meets the discharge permit and flows back to the river.', ml:'Flow out' }
 ];
 const DIG = { id:'dig', n:'07', h:'Anaerobic digester', p:'Surplus sludge is digested without oxygen and turned into biogas, energy that powers the plant.', ml:'Biogas' };
@@ -833,7 +833,7 @@ function stop() { running = false; }
 resize();
 window.addEventListener('resize', resize);
 const io = new IntersectionObserver(es => es.forEach(e => {
-  if (e.target === stage) { e.isIntersecting ? (reduce ? (running = false, draw(performance.now())) : start()) : stop(); }
+  if (e.target === stage) { if (e.isIntersecting) stage.classList.add('wx-in'); e.isIntersecting ? (reduce ? (running = false, draw(performance.now())) : start()) : stop(); }
   else if (e.isIntersecting) e.target.classList.add('wx-in');
 }), { threshold: .15 });
 io.observe(stage); document.querySelectorAll('.wx-rv').forEach(el => io.observe(el));
