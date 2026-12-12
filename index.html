@@ -7,6 +7,9 @@
 <meta name="description" content="Alireza Safarpour, process engineer in water and wastewater treatment based in Utrecht. Anaerobic digestion and biogas, biological treatment, industrial wastewater and resource recovery (BPMED, TU Delft). EU Permanent Resident.">
 <meta name="author" content="Alireza Safarpour">
 <link rel="canonical" href="https://alirezasafarpour.github.io/">
+<link rel="alternate" hreflang="en" href="https://alirezasafarpour.github.io/">
+<link rel="alternate" hreflang="nl" href="https://alirezasafarpour.github.io/nl/">
+<link rel="alternate" hreflang="x-default" href="https://alirezasafarpour.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Alireza Safarpour | Process Engineer – Water & Wastewater">
 <meta property="og:description" content="Anaerobic digestion and biogas, biological treatment, industrial wastewater and resource recovery. Based in Utrecht, EU Permanent Resident.">
@@ -56,6 +59,12 @@ strong,b{color:var(--text-dark);font-weight:600}
 .nav-links a:hover,.nav-links a.on{color:var(--text-dark)}
 .nav-links a.nav-cv{color:var(--accent);border:1px solid var(--accent-border);padding:6px 13px;border-radius:999px;background:var(--accent-light)}
 .nav-links a.nav-cv:hover{background:var(--accent);color:#fff}
+.nav-links{margin-left:auto}
+.nav-lang{order:3;display:flex;border:1px solid var(--border);border-radius:999px;padding:2px;font-size:.7rem;font-weight:600;letter-spacing:.04em;flex:none}
+.nav-lang a,.nav-lang span{padding:4px 9px;border-radius:999px;line-height:1;color:var(--text-dim)}
+.nav-lang span{background:var(--text-dark);color:#fff}
+.nav-lang a:hover{color:var(--text-dark)}
+.nav-toggle{order:4}
 .nav-toggle{display:none;width:40px;height:40px;border:1px solid var(--border);border-radius:9px;background:#fff;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .nav-toggle span{width:16px;height:1.5px;background:var(--text-dark);transition:transform .2s,opacity .2s}
 
@@ -236,6 +245,7 @@ a.contact-card:hover{transform:translateY(-2px);border-color:var(--accent-border
 @media (max-width:800px){
   .nav{padding:0 18px}
   .nav-toggle{display:flex}
+  .nav-lang{margin-left:auto}
   .nav-links{position:fixed;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 18px 18px;background:#fff;border-bottom:1px solid var(--border);box-shadow:0 18px 30px rgba(17,24,39,.06);display:none}
   .nav.open .nav-links{display:flex}
   .nav.open .nav-toggle span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
@@ -440,6 +450,7 @@ a.contact-card:hover{transform:translateY(-2px);border-color:var(--accent-border
     <span class="brand-mark" aria-hidden="true">AS</span>
     <span>Alireza Safarpour<small>Process Engineer · Water &amp; Wastewater</small></span>
   </a>
+  <div class="nav-lang" role="group" aria-label="Language"><span lang="en" aria-current="page">EN</span><a href="nl/" hreflang="nl" lang="nl" title="Nederlandse versie">NL</a></div>
   <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   <div class="nav-links" id="navLinks">
     <a href="#about">About</a>
@@ -834,25 +845,21 @@ a.contact-card:hover{transform:translateY(-2px);border-color:var(--accent-border
 </script>
 
 <script type="module">
-import * as THREE from 'three';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-
-(() => {
+/* Phones load the 3D model only when it comes close to the screen; desktop loads it at once. */
+const wxRun = (THREE, EffectComposer, RenderPass, UnrealBloomPass, OutputPass, RoomEnvironment) => {
   const $ = id => document.getElementById(id);
   const box = $('wx-cv'), cv = $('wx-c'), loadEl = $('wx-load'), lbsEl = $('wx-lbs');
   if (!box || !cv) return;
   window.__wxOK = true;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nv = navigator, LOW = innerWidth <= 820 && ((nv.deviceMemory && nv.deviceMemory <= 3) || (nv.hardwareConcurrency && nv.hardwareConcurrency <= 4) || (nv.connection && nv.connection.saveData));
+  let reduce = RM || !!LOW;
   const lerp = (a, b, k) => a + (b - a) * k, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
   const R = Math.random, D2R = Math.PI / 180;
 
   /* ---------------- renderer ---------------- */
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); }
+  try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: innerWidth > 820, powerPreference: innerWidth > 820 ? 'high-performance' : 'default' }); }
   catch (e) { loadEl.textContent = 'The 3D model needs WebGL, which this browser has switched off. The stage cards below still explain each step.'; startUIOnly(); return; }
   let mob = innerWidth <= 820;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
@@ -1230,7 +1237,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   const HPS = .4;
   const fx = { q: 520, do: 2, nh: .4, nt: 5.8, tss: 6, e: .42, bg: 55, chp: 122, self: 55, blow: 110, ai: 1, qf: 1, rain: 0, hb: .9 };
   /* ---------------- particles ---------------- */
-  const NP = mob ? 1400 : 2700;
+  const NP = mob ? 900 : 2700;
   const pos = new Float32Array(NP * 3), col = new Float32Array(NP * 3), siz = new Float32Array(NP), alp = new Float32Array(NP);
   const kind = new Uint8Array(NP), sa = new Float32Array(NP), sb = new Float32Array(NP), sc = new Float32Array(NP), sd = new Float32Array(NP);
   const pg = new THREE.BufferGeometry();
@@ -1345,7 +1352,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   const tmpC = [0, 0, 0];
 
   // rain streaks
-  const NR = mob ? 600 : 1300, rp = new Float32Array(NR * 6), rv = new Float32Array(NR);
+  const NR = mob ? 350 : 1300, rp = new Float32Array(NR * 6), rv = new Float32Array(NR);
   for (let i = 0; i < NR; i++) { const x = -90 + R() * 180, z = -60 + R() * 90, y = R() * 45; rp.set([x, y, z, x - .1, y + 1.4, z], i * 6); rv[i] = 26 + R() * 14; }
   const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.BufferAttribute(rp, 3));
   const rMat = new THREE.LineBasicMaterial({ color: C(0xbfe6ff).multiplyScalar(1.2), transparent: true, opacity: 0, depthWrite: false });
@@ -1533,7 +1540,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   let stage = 0, dwell = 0, playing = !reduce, holdUntil = 0;
   const DW = i => i === 0 ? 8 : 10;
   function setPlay(p) { playing = p; playBtn.innerHTML = p ? ICON_P : ICON_R; playBtn.setAttribute('aria-label', p ? 'Pause tour' : 'Play tour'); }
-  playBtn.onclick = () => { setPlay(!playing); holdUntil = 0; };
+  playBtn.onclick = () => { if (reduce && !RM) { reduce = false; setPlay(true); holdUntil = 0; start(); return; } setPlay(!playing); holdUntil = 0; };
   setPlay(playing);
   function pick(i, user, ins) {
     stage = i; dwell = 0;
@@ -1591,7 +1598,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     const r = box.getBoundingClientRect(); mob = innerWidth <= 820;
     W = Math.max(300, r.width); H = mob ? 400 : Math.round(clamp(W * .46, 520, 680));
     box.style.height = H + 'px';
-    DPR = Math.min(devicePixelRatio || 1, mob ? 1.5 : 2);
+    DPR = Math.min(devicePixelRatio || 1, mob ? 1.25 : 2);
     renderer.setPixelRatio(DPR); renderer.setSize(W, H, false);
     composer.setPixelRatio(DPR); composer.setSize(W, H);
     if (mob) bloom.resolution.set(W / 2, H / 2);
@@ -1761,6 +1768,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   }
   function step(ts) {
     if (!running) return;
+    if (mob && last && ts - last < 30) { raf = requestAnimationFrame(step); return; }
     const dt = last ? Math.min(.05, (ts - last) / 1000) : .016; last = ts; now += dt; frames++;
     if (!asmDone) {
       const r = box.getBoundingClientRect(), vh = innerHeight || 800;
@@ -1799,7 +1807,27 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); stop(); loadEl.textContent = 'The 3D view paused. Scroll away and back to restart it.'; loadEl.classList.remove('wx-gone'); });
 
   function startUIOnly() { /* WebGL missing: chips + cards still explain each stage */ }
-})();
+};
+{
+  const box = document.getElementById('wx-cv');
+  let booted = false;
+  const boot = () => {
+    if (booted) return; booted = true;
+    Promise.all([
+      import('three'),
+      import('three/addons/postprocessing/EffectComposer.js'),
+      import('three/addons/postprocessing/RenderPass.js'),
+      import('three/addons/postprocessing/UnrealBloomPass.js'),
+      import('three/addons/postprocessing/OutputPass.js'),
+      import('three/addons/environments/RoomEnvironment.js')
+    ]).then(([T, a, b, c, d, e]) => wxRun(T, a.EffectComposer, b.RenderPass, c.UnrealBloomPass, d.OutputPass, e.RoomEnvironment))
+      .catch(() => { const l = document.getElementById('wx-load'); if (l) l.textContent = 'The 3D model could not load. The stage cards below still explain each step.'; });
+  };
+  if (box && innerWidth <= 820 && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); boot(); } }, { rootMargin: '600px 0px' });
+    io.observe(box);
+  } else if (box) boot();
+}
 </script>
 
 <script>
