@@ -21,34 +21,42 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=2">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Alireza Safarpour","jobTitle":"Process Engineer – Water & Wastewater","url":"https://alirezasafarpour.github.io/","address":{"@type":"PostalAddress","addressLocality":"Utrecht","addressCountry":"NL"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Politecnico di Milano"},{"@type":"CollegeOrUniversity","name":"Islamic Azad University"}],"knowsAbout":["Wastewater treatment","Anaerobic digestion","Biogas","Process optimisation","Resource recovery","Bipolar membrane electrodialysis"],"sameAs":["https://www.linkedin.com/in/alirezasafarpour/"]}
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-/* Process graphic, version 3 (scientifically checked plant, camera tour) */
+/* Process graphic, version 4 (real-time 3D plant, camera tour, rain dial) */
 .wx-show *,.wx-show *::before,.wx-show *::after{box-sizing:border-box;margin:0;padding:0}
-/* ================= showcase (all classes wx- so it can drop into the site) ================= */
+/* ================= showcase v4 (all classes wx- so it can drop into the site) ================= */
 .wx-show{
   --sf:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
   --ink:#f5f5f7;--ink2:rgba(245,245,247,.74);--ink3:rgba(245,245,247,.46);
   --cy:#5ee7ff;--bl:#2997ff;--tan:#d9a25e;--gold:#ffd27a;--vio:#b59cff;--grn:#7cf0b0;
   position:relative;color:var(--ink);background:#000;overflow:hidden;overflow:clip;isolation:isolate;padding:0;font-family:var(--sf)}
-.wx-show::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;z-index:-1;pointer-events:none;
-  background:radial-gradient(900px 420px at 50% 0%,rgba(41,151,255,.18),transparent 65%),radial-gradient(700px 400px at 88% 55%,rgba(181,156,255,.10),transparent 60%),radial-gradient(700px 400px at 10% 70%,rgba(94,231,255,.07),transparent 60%)}
-.wx-head{text-align:center;padding:88px 24px 0}
+.wx-show::before{content:"";position:absolute;inset:0 0 auto;height:900px;z-index:-1;pointer-events:none;
+  background:radial-gradient(900px 420px at 50% 0%,rgba(41,151,255,.20),transparent 65%),radial-gradient(700px 400px at 88% 40%,rgba(181,156,255,.10),transparent 60%),radial-gradient(700px 400px at 10% 50%,rgba(94,231,255,.07),transparent 60%)}
+.wx-head{text-align:center;padding:96px 24px 0}
 .wx-eb{display:inline-flex;align-items:center;gap:9px;font:600 12px/1 var(--sf);letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
 .wx-dot{width:7px;height:7px;border-radius:50%;background:#30d158;animation:wxp 2s infinite}
 @keyframes wxp{0%{box-shadow:0 0 0 0 rgba(48,209,88,.55)}70%{box-shadow:0 0 0 9px rgba(48,209,88,0)}100%{box-shadow:0 0 0 0 rgba(48,209,88,0)}}
-.wx-head h2{font:600 clamp(34px,5.6vw,68px)/1.04 var(--sf);letter-spacing:-.04em;margin:18px auto 14px;max-width:940px;
-  background:linear-gradient(180deg,#fff 35%,rgba(255,255,255,.6));-webkit-background-clip:text;background-clip:text;color:transparent}
-.wx-head h2 span{background:linear-gradient(90deg,#c99a5b 0%,#5ee7ff 55%,#2997ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wx-head h2{font:600 clamp(38px,6.4vw,84px)/1 var(--sf);letter-spacing:-.045em;margin:20px auto 16px;max-width:1000px;
+  background:linear-gradient(180deg,#fff 35%,rgba(255,255,255,.62));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wx-head h2 em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;padding-right:.06em;
+  background:linear-gradient(90deg,#d8a865 0%,#5ee7ff 55%,#2997ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .wx-head p{font:400 clamp(16px,1.6vw,20px)/1.5 var(--sf);color:var(--ink2);max-width:680px;margin:0 auto}
 
 .wx-glass{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);
   -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 50px rgba(0,0,0,.5);border-radius:20px}
-.wx-hud{display:flex;justify-content:center;padding:0 20px;margin-top:40px;position:relative;z-index:3}
+.wx-hud{display:flex;justify-content:center;padding:0 20px;margin-top:42px;position:relative;z-index:3}
 .wx-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:6px;max-width:1040px;width:100%}
 .wx-kpi{padding:12px 16px 12px;position:relative}
 .wx-kpi+.wx-kpi::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:rgba(255,255,255,.08)}
@@ -57,55 +65,94 @@
 .wx-kpi .wx-v small{font:500 12px var(--sf);color:var(--ink3);margin-left:4px;letter-spacing:0}
 .wx-kpi .wx-s{display:block;font:500 11px/1.2 var(--sf);color:var(--ink3);margin-top:5px;white-space:nowrap}
 .wx-kpi .wx-s b{font-weight:600}
-.wx-ok{color:#30d158}.wx-c-cy{color:var(--cy)}.wx-c-gold{color:var(--gold)}.wx-c-vio{color:var(--vio)}.wx-c-grn{color:var(--grn)}
+.wx-ok{color:#30d158}.wx-warn{color:#ffd60a}.wx-c-cy{color:var(--cy)}.wx-c-gold{color:var(--gold)}.wx-c-vio{color:var(--vio)}.wx-c-grn{color:var(--grn)}
 
 .wx-stage{position:relative;margin:26px auto 0;max-width:1440px}
-.wx-cv{position:relative;width:100%;height:600px;cursor:pointer;touch-action:pan-y}
-.wx-cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.wx-card{position:absolute;left:28px;top:50%;width:330px;padding:20px 22px 18px;z-index:3;transform:translateY(-50%);
-  transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
-.wx-card.wx-off{opacity:0;transform:translate(-14px,-50%);pointer-events:none}
+.wx-cv{position:relative;width:100%;height:640px;cursor:grab;touch-action:pan-y;overflow:hidden}
+.wx-cv.wx-hov{cursor:pointer}
+.wx-cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+.wx-cv::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(90deg,rgba(0,0,0,.75),transparent 6%,transparent 94%,rgba(0,0,0,.75)),linear-gradient(180deg,rgba(0,0,0,.55),transparent 12%,transparent 86%,rgba(0,0,0,.8))}
+.wx-load{position:absolute;inset:0;display:grid;place-items:center;z-index:2;font:500 13px/1.5 var(--sf);color:var(--ink3);text-align:center;padding:24px;transition:opacity .8s}
+.wx-load.wx-gone{opacity:0;pointer-events:none}
+.wx-lbs{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.wx-lb{position:absolute;left:0;top:0;font:500 11.5px/1 var(--sf);letter-spacing:.01em;color:rgba(255,255,255,.86);padding:6px 10px;border-radius:999px;
+  background:rgba(14,18,24,.62);border:1px solid rgba(255,255,255,.14);white-space:nowrap;opacity:0;transition:opacity .4s ease;will-change:transform,opacity}
+.wx-lb::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:11px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0))}
+.wx-lb b{color:var(--cy);font-weight:700;margin-right:6px}
+.wx-lb.wx-main{font-weight:600;color:#fff;background:rgba(20,26,34,.72)}
+.wx-lb.wx-on{opacity:1}
+
+.wx-card{position:absolute;left:28px;top:50%;width:340px;padding:22px 22px 18px;z-index:3;transform:translateY(-50%);
+  transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.wx-card.wx-off{opacity:0;transform:translate(-16px,-50%);pointer-events:none}
 .wx-card .wx-n{font:600 11px/1 var(--sf);letter-spacing:.16em;text-transform:uppercase;color:var(--cy)}
-.wx-card h3{font:600 22px/1.15 var(--sf);letter-spacing:-.02em;margin:9px 0 9px;color:#fff}
+.wx-card h3{font:italic 400 30px/1.05 var(--serif);letter-spacing:-.005em;margin:10px 0 10px;color:#fff}
 .wx-card p{font:400 14px/1.55 var(--sf);color:var(--ink2)}
 .wx-facts{margin-top:14px;border-top:1px solid rgba(255,255,255,.08);padding-top:10px;display:grid;gap:7px}
 .wx-facts div{display:flex;justify-content:space-between;gap:12px;font:500 12.5px/1.3 var(--sf)}
 .wx-facts span{color:var(--ink3)}.wx-facts b{font-weight:600;color:#fff;text-align:right;font-variant-numeric:tabular-nums}
-.wx-clock{position:absolute;right:24px;top:20px;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 12px;pointer-events:none}
+.wx-card.wx-swap .wx-n,.wx-card.wx-swap h3,.wx-card.wx-swap p,.wx-card.wx-swap .wx-facts{animation:wxin .7s cubic-bezier(.2,.8,.2,1) both}
+.wx-card.wx-swap h3{animation-delay:.05s}.wx-card.wx-swap p{animation-delay:.1s}.wx-card.wx-swap .wx-facts{animation-delay:.16s}
+@keyframes wxin{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+
+.wx-clock{position:absolute;right:24px;top:20px;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;pointer-events:none}
 .wx-clock svg.wx-ring{width:30px;height:30px;transform:rotate(-90deg)}
 .wx-clock .wx-t{font:600 17px/1 var(--sf);font-variant-numeric:tabular-nums}
 .wx-clock .wx-ph{font:500 11px/1.3 var(--sf);color:var(--ink3);margin-top:3px}
-.wx-clock svg.wx-spark{width:96px;height:30px;margin-left:4px}
 .wx-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.06);z-index:3}
 .wx-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2997ff,#5ee7ff)}
+
+/* weather dial + 24 h chart */
+.wx-wx{position:absolute;right:24px;bottom:24px;z-index:3;display:flex;align-items:center;gap:16px;padding:14px 18px 14px 14px;width:max-content}
+.wx-dial{position:relative;width:92px;height:92px;flex:none;touch-action:none;cursor:grab;outline:none;border-radius:50%}
+.wx-dial:focus-visible{box-shadow:0 0 0 2px rgba(94,231,255,.7)}
+.wx-dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wx-knob{position:absolute;inset:14px;border-radius:50%;
+  background:conic-gradient(from 10deg,#80878f,#e8ecf0 8%,#6f767e 17%,#d6dbe0 26%,#757c84 36%,#eef1f4 46%,#7c838b 55%,#dfe3e7 66%,#6c737b 76%,#e4e8ec 88%,#80878f);
+  box-shadow:0 10px 24px rgba(0,0,0,.65),0 2px 4px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.25),inset 0 -3px 6px rgba(0,0,0,.35)}
+.wx-knob i{position:absolute;left:50%;top:7px;width:3px;height:13px;margin-left:-1.5px;border-radius:2px;background:#0d1520;box-shadow:0 0 6px rgba(94,231,255,.0)}
+.wx-shine{position:absolute;inset:14px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.75),rgba(255,255,255,0) 42%),radial-gradient(circle at 70% 85%,rgba(0,0,0,.28),rgba(0,0,0,0) 50%)}
+.wx-wxt{min-width:210px}
+.wx-wxl{font:600 10.5px/1 var(--sf);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.wx-wxv{font:italic 400 24px/1.05 var(--serif);color:#fff;margin-top:6px}
+.wx-wxs{font:500 11.5px/1.3 var(--sf);color:var(--ink2);margin-top:3px;font-variant-numeric:tabular-nums}
+.wx-chart{display:block;width:210px;height:56px;margin-top:8px;overflow:visible}
+.wx-chart text{font:500 8.5px var(--sf);fill:rgba(245,245,247,.42)}
 
 .wx-nav{display:flex;justify-content:center;padding:18px 20px 0}
 .wx-chips{display:flex;gap:6px;padding:6px;border-radius:999px;overflow-x:auto;scrollbar-width:none;max-width:100%}
 .wx-chips::-webkit-scrollbar{display:none}
-.wx-chips button{appearance:none;border:0;background:transparent;color:var(--ink2);font:500 13px/1 var(--sf);padding:10px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .3s,color .3s}
-.wx-chips button:hover{color:#fff;background:rgba(255,255,255,.06)}
-.wx-chips button.wx-on{background:rgba(255,255,255,.92);color:#000}
+.wx-chips button{appearance:none;border:0;background:transparent;color:var(--ink2);font:500 13px/1 var(--sf);padding:10px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .35s,color .35s,transform .2s}
+.wx-chips button:hover{color:#fff;background:rgba(255,255,255,.07)}
+.wx-chips button:active{transform:scale(.96)}
+.wx-chips button.wx-on{background:rgba(255,255,255,.94);color:#000}
 .wx-chips button.wx-play{width:34px;padding:10px 0;display:grid;place-items:center}
 .wx-chips button svg{width:12px;height:12px;fill:currentColor}
 .wx-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;padding:18px 20px 0;font:500 12px/1 var(--sf);color:var(--ink2)}
 .wx-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:0}
-.wx-foot{text-align:center;font:400 12px/1.5 var(--sf);color:var(--ink3);padding:14px 24px 64px;max-width:760px;margin:0 auto}
+.wx-foot{text-align:center;font:400 12px/1.5 var(--sf);color:var(--ink3);padding:14px 24px 72px;max-width:780px;margin:0 auto}
 
 @media (max-width:1100px){.wx-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.wx-kpi:nth-child(4)::before{display:none}}
 @media (max-width:820px){
-  .wx-head{padding-top:64px}
-  .wx-cv{height:360px}
+  .wx-head{padding-top:68px}
+  .wx-cv{height:400px}
   .wx-card{position:relative;left:auto;top:auto;transform:none;width:auto;margin:14px 16px 0}
   .wx-card.wx-off{display:none}
+  .wx-card h3{font-size:26px}
   .wx-clock{right:12px;top:12px;padding:7px 10px 7px 8px;gap:8px}
-  .wx-clock svg.wx-spark{display:none}
   .wx-clock svg.wx-ring{width:24px;height:24px}
   .wx-clock .wx-t{font-size:14px}
+  .wx-wx{position:relative;right:auto;bottom:auto;margin:14px 16px 0;width:auto;padding:12px 14px 12px 10px;gap:12px}
+  .wx-wxt{min-width:0;flex:1}
+  .wx-chart{width:100%}
   .wx-nav{justify-content:flex-start}
   .wx-kpi{padding:10px 10px}
   .wx-kpi .wx-v{font-size:20px}
   .wx-kpi .wx-l{font-size:10px;letter-spacing:.03em}
   .wx-kpi .wx-s{font-size:10px}
+  .wx-lb{font-size:10.5px;padding:5px 8px}
 }
 @media (max-width:420px){.wx-kpi .wx-v small{display:block;margin:2px 0 0}}
 </style>
@@ -156,11 +203,11 @@
   </div>
 </section>
 
-<section class="wx-show" id="process" aria-label="Animated model of a wastewater treatment plant">
+<section class="wx-show" id="process" aria-label="Animated 3D model of a wastewater treatment plant">
   <div class="wx-head">
     <div class="wx-eb"><span class="wx-dot"></span>Live process model</div>
-    <h2>From sewer <span>to river.</span></h2>
-    <p>A municipal wastewater plant, stage by stage. Every flow, colour and number follows real process logic.</p>
+    <h2>From sewer <em>to river.</em></h2>
+    <p>A municipal wastewater plant in 3D, stage by stage. Every flow, colour and number follows real process logic. Turn the dial to make it rain.</p>
   </div>
 
   <div class="wx-hud">
@@ -176,11 +223,12 @@
 
   <div class="wx-stage">
     <div class="wx-cv" id="wx-cv">
-      <canvas id="wx-c" aria-label="Animated model of a wastewater treatment plant"></canvas>
+      <canvas id="wx-c" tabindex="-1" aria-label="Animated 3D model of a wastewater treatment plant"></canvas>
+      <div class="wx-lbs" id="wx-lbs"></div>
+      <div class="wx-load" id="wx-load">Loading the 3D plant…</div>
       <div class="wx-clock wx-glass">
         <svg class="wx-ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3"/><circle id="k-ring" cx="18" cy="18" r="15" fill="none" stroke="#5ee7ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="94.25" stroke-dashoffset="94.25"/></svg>
         <div><div class="wx-t" id="k-clock">08:00</div><div class="wx-ph" id="k-phase">Morning peak</div></div>
-        <svg class="wx-spark" viewBox="0 0 96 30" preserveAspectRatio="none"><path id="k-spark" d="" fill="none" stroke="rgba(94,231,255,.55)" stroke-width="1.3"/><circle id="k-dot" r="2.6" cx="0" cy="0" fill="#5ee7ff"/></svg>
       </div>
       <div class="wx-bar"><i id="wx-prog"></i></div>
     </div>
@@ -189,6 +237,31 @@
       <h3 id="c-t">Lift &amp; screening</h3>
       <p id="c-d"></p>
       <div class="wx-facts" id="c-f"></div>
+    </div>
+    <div class="wx-wx wx-glass" id="wx-wx">
+      <div class="wx-dial" id="wx-dial" role="slider" tabindex="0" aria-label="Rain" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Dry weather">
+        <svg viewBox="0 0 92 92" aria-hidden="true">
+          <defs><linearGradient id="wx-ag" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2997ff"/><stop offset="1" stop-color="#5ee7ff"/></linearGradient></defs>
+          <g id="wx-ticks"></g>
+          <path id="wx-arc0" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="3" stroke-linecap="round"/>
+          <path id="wx-arc" fill="none" stroke="url(#wx-ag)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="wx-knob" id="wx-knob"><i></i></div>
+        <div class="wx-shine"></div>
+      </div>
+      <div class="wx-wxt">
+        <div class="wx-wxl">Weather · turn the dial</div>
+        <div class="wx-wxv" id="wx-wxv">Dry weather</div>
+        <div class="wx-wxs" id="wx-wxs">Inflow × 1.0 of dry weather</div>
+        <svg class="wx-chart" viewBox="0 0 210 56" preserveAspectRatio="none" aria-hidden="true">
+          <path id="wx-cdry" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1" stroke-dasharray="2 3"/>
+          <path id="wx-cwetf" fill="rgba(94,231,255,.10)" stroke="none"/>
+          <path id="wx-cwet" fill="none" stroke="#5ee7ff" stroke-width="1.5"/>
+          <line id="wx-cnow" y1="2" y2="50" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+          <circle id="wx-cdot" r="3" fill="#fff"/>
+          <text x="0" y="56">00</text><text x="98" y="56">12</text><text x="198" y="56">24 h</text>
+        </svg>
+      </div>
     </div>
   </div>
 
@@ -200,8 +273,9 @@
     <span><i style="background:#b59cff"></i>Nitrate recycle</span>
     <span><i style="background:#ffd27a"></i>Biogas</span>
     <span><i style="background:#7cf0b0"></i>Electricity</span>
+    <span><i style="background:#ff9646"></i>Heat</span>
   </div>
-  <p class="wx-foot">Illustrative model with typical design values for a Dutch municipal plant of about 80,000 population equivalent. Not measured data from a specific plant.</p>
+  <p class="wx-foot">Illustrative model with typical design values for a Dutch municipal plant of about 80,000 population equivalent. Not measured data from a specific plant. In real storms, flow above the plant’s capacity is held or overflows in the sewer system before it reaches the plant.</p>
 </section>
 
 
@@ -380,100 +454,540 @@
   </div>
 </footer>
 
-<script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
 (() => {
-  const cv = document.getElementById('wx-c'), box = document.getElementById('wx-cv');
-  if (!cv || !cv.getContext) return;
-  const g = cv.getContext('2d');
-  const FONT = getComputedStyle(box).fontFamily || 'sans-serif';
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = id => document.getElementById(id);
+  const box = $('wx-cv'), cv = $('wx-c'), loadEl = $('wx-load'), lbsEl = $('wx-lbs');
+  if (!box || !cv) return;
+  window.__wxOK = true;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lerp = (a, b, k) => a + (b - a) * k, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
-  const R = Math.random;
+  const R = Math.random, D2R = Math.PI / 180;
 
-  /* ---------- glow sprites ---------- */
-  const SP = {};
-  function sprite(name, r, gc, b) {
-    const c = document.createElement('canvas'); c.width = c.height = 64;
-    const x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(.18, `rgba(${r},${gc},${b},.85)`); gr.addColorStop(.45, `rgba(${r},${gc},${b},.28)`); gr.addColorStop(1, `rgba(${r},${gc},${b},0)`);
-    x.fillStyle = gr; x.fillRect(0, 0, 64, 64); SP[name] = c;
+  /* ---------------- renderer ---------------- */
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); }
+  catch (e) { loadEl.textContent = 'The 3D model needs WebGL, which this browser has switched off. The stage cards below still explain each step.'; startUIOnly(); return; }
+  let mob = innerWidth <= 820;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = !mob; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x000000);
+  scene.fog = new THREE.FogExp2(0x000000, .004);
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(renderer), .04).texture;
+  const camera = new THREE.PerspectiveCamera(30, 2, .5, 3000);
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(512, 256), .7, .5, .9);
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+
+  /* ---------------- lights ---------------- */
+  scene.add(new THREE.HemisphereLight(0x9fc8ff, 0x0a0a0a, .35));
+  const key = new THREE.DirectionalLight(0xe8f2ff, 1.6); key.position.set(-40, 70, 45);
+  key.castShadow = !mob; key.shadow.mapSize.set(2048, 2048);
+  Object.assign(key.shadow.camera, { left: -90, right: 90, top: 60, bottom: -60, near: 10, far: 220 }); key.shadow.bias = -.0005; key.shadow.normalBias = .04;
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0x5ea8ff, .9); rim.position.set(30, 25, -70); scene.add(rim);
+  const warm = new THREE.PointLight(0xffb36b, 60, 60, 1.6); warm.position.set(-38, 10, -16); scene.add(warm);
+
+  /* ---------------- materials ---------------- */
+  const C = hex => new THREE.Color(hex);
+  const M = {
+    floor: new THREE.MeshStandardMaterial({ color: 0x07090c, roughness: .55, metalness: .5, envMapIntensity: .35 }),
+    conc: new THREE.MeshStandardMaterial({ color: 0x2b323a, roughness: .82, metalness: .05, envMapIntensity: .5 }),
+    concL: new THREE.MeshStandardMaterial({ color: 0x3a434d, roughness: .75, metalness: .05, envMapIntensity: .5 }),
+    glass: new THREE.MeshStandardMaterial({ color: 0xbfe6ff, roughness: .08, metalness: .1, transparent: true, opacity: .1, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 1.2 }),
+    steel: new THREE.MeshStandardMaterial({ color: 0xc9d2dc, roughness: .26, metalness: 1, envMapIntensity: .9 }),
+    dark: new THREE.MeshStandardMaterial({ color: 0x15191f, roughness: .5, metalness: .6, envMapIntensity: .6 }),
+    membrane: new THREE.MeshStandardMaterial({ color: 0xa8a294, roughness: .7, metalness: 0, envMapIntensity: .45 }),
+    skip: new THREE.MeshStandardMaterial({ color: 0x8a6a2a, roughness: .6, metalness: .4 }),
+    cake: new THREE.MeshStandardMaterial({ color: 0x4a3420, roughness: .95 }),
+    sand: new THREE.MeshStandardMaterial({ color: 0x9e8e72, roughness: .95 }),
+    blanket: new THREE.MeshBasicMaterial({ color: 0x7a5530, transparent: true, opacity: .55, depthWrite: false }),
+    hopper: new THREE.MeshBasicMaterial({ color: 0x3a2a1a, transparent: true, opacity: .7, depthWrite: false })
+  };
+  const glowM = (hex, k, op) => { const m = new THREE.MeshBasicMaterial({ color: C(hex).multiplyScalar(k), transparent: op < 1, opacity: op }); m.userData.base = C(hex).multiplyScalar(k); return m; };
+
+  /* water surface shader */
+  const NOISE = `
+    float h21(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
+    float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+      return mix(mix(h21(i),h21(i+vec2(1,0)),f.x), mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x), f.y); }
+    float fbm(vec2 p){ float a=.5, s=0.; for(int i=0;i<4;i++){ s+=a*vn(p); p=p*2.03+vec2(1.7,9.2); a*=.5; } return s; }`;
+  const waters = [];
+  function waterMat(a, b, o = {}) {
+    const m = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false,
+      uniforms: { uT: { value: 0 }, uA: { value: C(a) }, uB: { value: C(b) }, uBoil: { value: o.boil || 0 }, uFlow: { value: new THREE.Vector2(...(o.flow || [.15, 0])) }, uAlpha: { value: o.alpha ?? .82 }, uScale: { value: o.scale || .7 }, uGlint: { value: o.glint ?? 1 } },
+      vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
+      fragmentShader: NOISE + `
+        uniform float uT, uBoil, uAlpha, uScale, uGlint; uniform vec3 uA, uB; uniform vec2 uFlow; varying vec3 vW;
+        void main(){
+          vec2 p = vW.xz*uScale; float t = uT;
+          float n = fbm(p + uFlow*t*3.);
+          float n2 = fbm(p*2.2 - uFlow.yx*t*2. + vec2(t*.15));
+          vec3 col = mix(uA, uB, n);
+          float rip = smoothstep(.62,.9, n2) * .35 * uGlint;
+          float boil = smoothstep(.45,.85, fbm(p*3.1 + vec2(0., t*1.6))) * uBoil;
+          float fr = pow(1. - clamp(normalize(cameraPosition - vW).y, 0., 1.), 3.);
+          col += vec3(.55,.75,.95)*rip + vec3(.9,.95,1.)*boil*.9 + vec3(.10,.18,.28)*fr;
+          gl_FragColor = vec4(col, uAlpha);
+        }`
+    });
+    waters.push(m); return m;
   }
-  sprite('raw', 176, 146, 102); sprite('grey', 150, 150, 135); sprite('mid', 120, 175, 185); sprite('clean', 110, 215, 250);
-  sprite('river', 90, 200, 255); sprite('tan', 214, 160, 96); sprite('brown', 168, 112, 60); sprite('air', 225, 246, 255);
-  sprite('vio', 181, 156, 255); sprite('gold', 255, 210, 122); sprite('grn', 124, 240, 176); sprite('orange', 255, 150, 70);
-  sprite('cy', 94, 231, 255); sprite('white', 255, 255, 255); sprite('grit', 200, 185, 160); sprite('debris', 230, 220, 205);
-  function glow(s, x, y, r, a) { if (a <= .01) return; g.globalAlpha = a > 1 ? 1 : a; g.drawImage(s, x - r, y - r, r * 2, r * 2); }
 
-  /* ---------- world (units) : left-to-right process, sludge line on the lower tier ---------- */
-  const T = { // tanks: water level (lv) steps DOWN by gravity after the screw lift
-    screen: { x0: 165, x1: 265, top: 205, bot: 330, lv: 232 },
-    grit:   { x0: 285, x1: 375, top: 205, bot: 400, hop: 440, lv: 238 },
-    prim:   { x0: 400, x1: 570, top: 205, bot: 420, hop: 470, lv: 244 },
-    anox:   { x0: 600, x1: 720, top: 205, bot: 470, lv: 250 },
-    aer:    { x0: 724, x1: 960, top: 205, bot: 470, lv: 250 },
-    clar:   { x0: 990, x1: 1170, top: 205, bot: 400, hop: 478, lv: 256 },
-    eff:    { x0: 1195, x1: 1290, top: 225, bot: 360, lv: 262 },
-    river:  { x0: 1300, x1: 1640, lv: 300, bot: 490 }
-  };
-  const FLOOR = 760;
-  const poly = pts => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); };
-  const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  /* glowing pipe shader */
+  const pipes = [];
+  function pipeMat(hex, speed, gap, k = 1) {
+    const m = new THREE.ShaderMaterial({
+      uniforms: { uT: { value: 0 }, uC: { value: C(hex) }, uLen: { value: 10 }, uGap: { value: gap }, uSp: { value: speed }, uK: { value: k }, uOff: { value: 0 } },
+      vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+        void main(){ vUv = uv; vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`,
+      fragmentShader: `uniform vec3 uC; uniform float uT, uLen, uGap, uSp, uK, uOff; varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+        void main(){
+          float x = vUv.x*uLen; float p = fract((x - uOff)/uGap);
+          float pulse = exp(-pow((p-.5)*7., 2.));
+          float rimL = pow(1. - abs(dot(vN, vV)), 2.);
+          vec3 col = uC*(.16 + .35*rimL) + uC*pulse*2.4*uK;
+          gl_FragColor = vec4(col, 1.);
+        }`
+    });
+    pipes.push(m); return m;
+  }
+
+  /* ---------------- builders ---------------- */
+  const world = new THREE.Group(); scene.add(world);
+  const picks = [];               // invisible meshes used for hover/click
+  const rims = Array.from({ length: 9 }, () => []);
+  const pickMat = new THREE.MeshBasicMaterial({ visible: false });
+  function addPick(geo, pos, st) { const m = new THREE.Mesh(geo, pickMat); m.position.copy(pos); m.userData.st = st; world.add(m); picks.push(m); }
+  function rimLine(points, st, hex = 0x5ee7ff, k = 1.25, closed = true) {
+    const g = new THREE.BufferGeometry().setFromPoints(points);
+    const m = new THREE.LineBasicMaterial({ color: C(hex).multiplyScalar(k), transparent: true, opacity: .9 });
+    m.userData.base = C(hex).multiplyScalar(k);
+    const l = closed ? new THREE.LineLoop(g, m) : new THREE.Line(g, m);
+    world.add(l); if (st != null) rims[st].push(m); return l;
+  }
+  function boxM(w, h, d, mat, x, y, z, shadow = true) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z);
+    m.castShadow = shadow; m.receiveShadow = true; world.add(m); return m;
+  }
+  /* rectangular tank: concrete back + sides, glass front, water body + animated surface */
+  function rectTank(x0, x1, z0, z1, H, lv, wm, tint, st, o = {}) {
+    const w = x1 - x0, d = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, t = .35;
+    boxM(w + t * 2, .3, d + t * 2, M.conc, cx, .15, cz);
+    boxM(w + t * 2, H, t, M.conc, cx, H / 2, z0 - t / 2);                // back
+    boxM(t, H, d, M.conc, x0 - t / 2, H / 2, cz); boxM(t, H, d, M.conc, x1 + t / 2, H / 2, cz);
+    const front = new THREE.Mesh(new THREE.PlaneGeometry(w + t * 2, H), M.glass); front.position.set(cx, H / 2, z1 + .02); front.renderOrder = 2; world.add(front);
+    const vol = new THREE.Mesh(new THREE.BoxGeometry(w, lv - .3, d), new THREE.MeshBasicMaterial({ color: C(tint), transparent: true, opacity: o.volOp ?? .32, depthWrite: false }));
+    vol.position.set(cx, .3 + (lv - .3) / 2, cz); vol.renderOrder = 1; world.add(vol);
+    const surf = new THREE.Mesh(new THREE.PlaneGeometry(w, d), wm); surf.rotation.x = -Math.PI / 2; surf.position.set(cx, lv, cz); surf.renderOrder = 3; world.add(surf);
+    const y = H + .02, X0 = x0 - t, X1 = x1 + t, Z0 = z0 - t, Z1 = z1 + .02;
+    rimLine([new THREE.Vector3(X0, y, Z0), new THREE.Vector3(X1, y, Z0), new THREE.Vector3(X1, y, Z1), new THREE.Vector3(X0, y, Z1)], st);
+    rimLine([new THREE.Vector3(X0, .3, Z1), new THREE.Vector3(X0, y, Z1)], st, 0x5ee7ff, .7, false);
+    rimLine([new THREE.Vector3(X1, .3, Z1), new THREE.Vector3(X1, y, Z1)], st, 0x5ee7ff, .7, false);
+    addPick(new THREE.BoxGeometry(w + 1, H + 1, d + 1), new THREE.Vector3(cx, H / 2, cz), st);
+    return { surf, vol };
+  }
+  /* round tank: back half concrete, front half glass, hopper, water disk, glowing weir */
+  function roundTank(cx, cz, r, H, lv, wm, tint, st, o = {}) {
+    const seg = 72;
+    const back = new THREE.Mesh(new THREE.CylinderGeometry(r + .35, r + .35, H, seg, 1, true, Math.PI / 2, Math.PI), M.conc);
+    back.position.set(cx, H / 2, cz); back.castShadow = true; back.receiveShadow = true; world.add(back);
+    const backIn = new THREE.Mesh(new THREE.CylinderGeometry(r, r, H, seg, 1, true, Math.PI / 2, Math.PI), M.concL); backIn.material = M.concL; backIn.position.copy(back.position); backIn.material.side = THREE.DoubleSide; world.add(backIn);
+    const front = new THREE.Mesh(new THREE.CylinderGeometry(r + .35, r + .35, H, seg, 1, true, -Math.PI / 2, Math.PI), M.glass); front.position.set(cx, H / 2, cz); front.renderOrder = 2; world.add(front);
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(r + .5, r + .5, .3, seg), M.conc); base.position.set(cx, .15, cz); base.receiveShadow = true; world.add(base);
+    const hop = new THREE.Mesh(new THREE.ConeGeometry(r * .95, o.hop || 1.1, seg, 1, true), M.hopper); hop.rotation.x = Math.PI; hop.position.set(cx, .3 + (o.hop || 1.1) / 2, cz); hop.renderOrder = 1; world.add(hop);
+    const vol = new THREE.Mesh(new THREE.CylinderGeometry(r - .02, r - .02, lv - .3, seg), new THREE.MeshBasicMaterial({ color: C(tint), transparent: true, opacity: o.volOp ?? .28, depthWrite: false }));
+    vol.position.set(cx, .3 + (lv - .3) / 2, cz); vol.renderOrder = 1; world.add(vol);
+    const surf = new THREE.Mesh(new THREE.CircleGeometry(r, seg), wm); surf.rotation.x = -Math.PI / 2; surf.position.set(cx, lv, cz); surf.renderOrder = 3; world.add(surf);
+    const ring = []; for (let i = 0; i < seg; i++) { const a = i / seg * Math.PI * 2; ring.push(new THREE.Vector3(cx + Math.cos(a) * (r + .35), H + .02, cz + Math.sin(a) * (r + .35))); }
+    rimLine(ring, st);
+    const weir = new THREE.Mesh(new THREE.TorusGeometry(r - .55, .07, 8, seg), glowM(o.weir || 0x5ee7ff, o.weirK || 1.6, 1)); weir.rotation.x = Math.PI / 2; weir.position.set(cx, lv + .06, cz); world.add(weir);
+    rims[st].push(weir.material);
+    const well = new THREE.Mesh(new THREE.CylinderGeometry(r * .17, r * .17, 1.4, 32, 1, true), M.glass); well.position.set(cx, lv - .2, cz); well.renderOrder = 2; world.add(well);
+    rimLine(Array.from({ length: 32 }, (_, i) => { const a = i / 32 * Math.PI * 2; return new THREE.Vector3(cx + Math.cos(a) * r * .17, lv + .5, cz + Math.sin(a) * r * .17); }), st, 0xffffff, .5);
+    // rotating bridge with scraper
+    const br = new THREE.Group(); br.position.set(cx, 0, cz); world.add(br);
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(r + .6, .32, .9), M.dark); deck.position.set((r + .6) / 2, H + .35, 0); deck.castShadow = true; br.add(deck);
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(r + .6, .05, .05), glowM(0xffd27a, 1.2, 1)); rail.position.set((r + .6) / 2, H + .9, .42); br.add(rail);
+    const post = new THREE.Mesh(new THREE.BoxGeometry(.12, H - .4, .12), M.steel); post.position.set(r * .8, (H - .4) / 2 + .35, 0); br.add(post);
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(r * .8, .5, .06), M.steel); blade.position.set(r * .45, .7, 0); blade.rotation.z = -.08; br.add(blade);
+    const wheel = new THREE.Mesh(new THREE.CylinderGeometry(.35, .35, .25, 16), M.dark); wheel.rotation.x = Math.PI / 2; wheel.position.set(r + .5, H + .05, 0); br.add(wheel);
+    addPick(new THREE.CylinderGeometry(r + 1, r + 1, H + 1.5, 24), new THREE.Vector3(cx, H / 2, cz), st);
+    return { surf, vol, br };
+  }
+  function tube(points, mat, r = .25, closed = false) {
+    const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)), closed, 'catmullrom', .08);
+    const len = curve.getLength();
+    const g = new THREE.TubeGeometry(curve, Math.max(24, Math.round(len * 3)), r, 10, closed);
+    const m = new THREE.Mesh(g, mat); world.add(m);
+    if (mat.uniforms && mat.uniforms.uLen) mat.uniforms.uLen.value = len;
+    return { m, curve, len };
+  }
+
+  /* ---------------- the plant ---------------- */
+  // floor, grid, light pool
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(700, 500), M.floor); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; world.add(floor);
+  const grid = new THREE.GridHelper(600, 150, 0x1d3550, 0x0f1c2a); grid.position.y = .01; grid.material.transparent = true; grid.material.opacity = .35; grid.material.depthWrite = false; world.add(grid);
+  {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+    const gr = x.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(60,140,255,.55)'); gr.addColorStop(.5, 'rgba(40,110,220,.16)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = gr; x.fillRect(0, 0, 256, 256);
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(190, 110), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: .55 }));
+    pool.rotation.x = -Math.PI / 2; pool.position.set(-4, .03, -8); pool.renderOrder = -5; world.add(pool);
+  }
+
+  // levels step down after the screw lift (gravity flow)
+  const LV = { scr: 3.05, grit: 2.92, prim: 2.8, bio: 2.66, clar: 2.52, eff: 2.38 };
+  // 1 · inlet sewer + Archimedes screw
+  tube([[-80, .6, 0], [-62, .6, 0], [-56.5, .6, 0]], pipeMat(0xb0926a, 3, 2.2), .45);
+  const screw = new THREE.Group(); screw.position.set(-55.5, .4, 0); screw.rotation.z = 30 * D2R; world.add(screw);
+  {
+    const L = 9.4;
+    const trough = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, L, 32, 1, true, Math.PI, Math.PI), M.conc);
+    trough.rotation.z = -Math.PI / 2; trough.position.x = L / 2; trough.material = M.concL; trough.castShadow = true; screw.add(trough);
+    const pts = []; for (let i = 0; i <= 260; i++) { const u = i / 260, a = u * Math.PI * 2 * 9; pts.push(new THREE.Vector3(u * L, Math.cos(a) * .95, Math.sin(a) * .95)); }
+    const helix = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 520, .09, 6), glowM(0xffd27a, 1.5, 1));
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.28, .28, L, 16), M.steel); shaft.rotation.z = -Math.PI / 2; shaft.position.x = L / 2;
+    const rot = new THREE.Group(); rot.add(helix); screw.add(rot); screw.add(shaft); screw.userData.rot = rot;
+    rims[1].push(helix.material);
+    const motor = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.2, 1.4), M.dark); motor.position.set(L + .6, .3, 0); screw.add(motor);
+  }
+  addPick(new THREE.BoxGeometry(11, 7, 4), new THREE.Vector3(-51.5, 3, 0), 1);
+  // screen channel
+  const scr = rectTank(-46, -39.5, -1.6, 1.6, 3.4, LV.scr, waterMat(0x4a3b28, 0x7a6446, { flow: [.25, 0] }), 0x5d4a33, 1);
+  const bars = new THREE.Group(); world.add(bars);
+  for (let i = 0; i < 9; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.06, 4.6, .06), M.steel); b.position.set(-42.6, 2.4, -1.4 + i * .35); b.rotation.z = -.42; bars.add(b); }
+  const rake = new THREE.Mesh(new THREE.BoxGeometry(.25, .18, 3.1), glowM(0x5ee7ff, 1.4, 1)); world.add(rake); rims[1].push(rake.material);
+  const skip1 = boxM(3, 1.3, 2, M.skip, -42.5, .65, 4.6); skip1.material = M.skip;
+  boxM(2.8, .2, 1.8, M.conc, -42.5, 1.2, 4.6, false).material = new THREE.MeshStandardMaterial({ color: 0xd9d2c0, roughness: .9 });
+  tube([[-41.8, 4.3, 1.4], [-42.2, 3.6, 2.8], [-42.5, 1.6, 4.2]], pipeMat(0xe6dccd, 1.2, 1.4, .6), .12);
+  // 2 · aerated grit channel + grit washer
+  rectTank(-36.5, -30.5, -2, 2, 3.4, LV.grit, waterMat(0x4d3f2c, 0x786a4f, { flow: [.22, .05], boil: .25 }), 0x5f4d35, 2);
+  { const tr = new THREE.Mesh(new THREE.BoxGeometry(6, .5, 1.1), M.sand); tr.position.set(-33.5, .55, 1.2); world.add(tr); }
+  const washer = boxM(2.6, 1.4, 1.4, M.dark, -29.2, .7, 4.6); washer.rotation.z = .35;
+  boxM(1.8, .9, 1.4, M.skip, -26.8, .45, 4.8);
+  tube([[-33.5, .5, 1.8], [-32, .4, 3.2], [-30.3, .9, 4.5]], pipeMat(0xc8b9a0, 1.2, 1.2, .7), .14);
+  tube([[-39.5, LV.scr, 0], [-36.5, LV.grit, 0]], pipeMat(0x8a7556, 2.5, 1.2, .5), .3);
+  // 3 · primary clarifier
+  const prim = roundTank(-20, 0, 6.6, 3.4, LV.prim, waterMat(0x4a4234, 0x6f6550, { flow: [.04, .04], scale: .55 }), 0x56503f, 3, { hop: 1.3, weir: 0x9fd8ff, weirK: 1.1 });
+  tube([[-30.5, LV.grit, 0], [-26.6, LV.prim, 0]], pipeMat(0x8a7556, 2.5, 1.2, .5), .3);
+  // 4–5 · bioreactor: anoxic (mixers) + aerobic (diffusers)
+  const bioX0 = -10, bioMid = -1.2, bioX1 = 18;
+  const anox = rectTank(bioX0, bioMid, -5, 5, 3.6, LV.bio, waterMat(0x3a2716, 0x6a4724, { flow: [.05, .03], scale: .5, glint: .6 }), 0x4a311b, 4, { volOp: .38 });
+  const aer = rectTank(bioMid + .3, bioX1, -5, 5, 3.6, LV.bio, waterMat(0x6a4a28, 0xa77c48, { flow: [.12, 0], boil: 1, scale: .6 }), 0x6b4a26, 5, { volOp: .34 });
+  tube([[-13.4, LV.prim, 0], [-10, LV.bio, 0]], pipeMat(0x8a7556, 2.5, 1.2, .5), .3);
+  const mixers = [];
+  [[-7.5, 1.3, -2.6], [-3.8, 1.3, 2.4]].forEach(([x, y, z]) => {
+    const g = new THREE.Group(); g.position.set(x, y, z); world.add(g);
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .9, 16), M.steel); hub.rotation.z = Math.PI / 2; g.add(hub);
+    const prop = new THREE.Group(); prop.position.x = .55; g.add(prop);
+    for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.06, .9, .32), glowM(0xb59cff, 1.3, 1)); b.position.y = .42; const h = new THREE.Group(); h.rotation.x = i * 2.094; h.add(b); prop.add(h); rims[4].push(b.material); }
+    mixers.push(prop);
+  });
+  { // diffuser grid (instanced)
+    const n = 7 * 4, im = new THREE.InstancedMesh(new THREE.CylinderGeometry(.32, .32, .08, 18), glowM(0xdff6ff, 1.4, 1), n), d = new THREE.Object3D();
+    let i = 0; for (let a = 0; a < 7; a++) for (let b = 0; b < 4; b++) { d.position.set(1.2 + a * 2.4, .36, -3.6 + b * 2.4); d.updateMatrix(); im.setMatrixAt(i++, d.matrix); }
+    world.add(im); rims[5].push(im.material);
+  }
+  // 6 · secondary clarifier + sludge blanket
+  const clar = roundTank(30, 0, 8, 3.4, LV.clar, waterMat(0x2a5d73, 0x3f8fae, { flow: [.03, .03], scale: .45 }), 0x23495a, 6, { hop: 1.2, volOp: .2 });
+  const blanket = new THREE.Mesh(new THREE.CylinderGeometry(7.6, 7.6, 1, 72), M.blanket); blanket.position.set(30, .8, 0); blanket.renderOrder = 1; world.add(blanket);
+  tube([[18, LV.bio, 0], [21.6, LV.clar + .1, 0], [23.5, LV.clar - .4, 0]], pipeMat(0xa77c48, 2.5, 1.2, .5), .32);
+  // 7 · effluent channel, measuring kiosk, outfall, river
+  rectTank(40.5, 46.5, -1.3, 1.3, 3.2, LV.eff, waterMat(0x2f7fa3, 0x6cc8ec, { flow: [.3, 0] }), 0x2b6a88, 7, { volOp: .2 });
+  tube([[38.3, LV.clar, 0], [40.5, LV.eff, 0]], pipeMat(0x6cc8ec, 2.5, 1.2, .5), .3);
+  boxM(2.4, 2.8, 2, M.dark, 43.5, 1.4, -3.6);
+  { const s = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1), glowM(0x30d158, 1.6, 1)); s.position.set(43.5, 1.8, -2.58); world.add(s); rims[7].push(s.material); }
+  { const p = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 3, 8), M.steel); p.position.set(43.5, 2.2, -.4); world.add(p); }
+  tube([[46.5, 2.1, 0], [49.5, 1.4, 0], [53, .25, 0]], pipeMat(0x6cc8ec, 3, 1.6), .38);
+  const riverM = waterMat(0x0b3550, 0x2e8fc0, { flow: [0, .55], scale: .22, alpha: .95 });
+  const river = new THREE.Mesh(new THREE.PlaneGeometry(20, 420), riverM); river.rotation.x = -Math.PI / 2; river.position.set(63, .06, -60); river.renderOrder = 3; world.add(river);
+  [53, 73].forEach(x => { const b = new THREE.Mesh(new THREE.BoxGeometry(1.2, .5, 420), M.conc); b.position.set(x, .25, -60); b.receiveShadow = true; world.add(b); });
+  addPick(new THREE.BoxGeometry(30, 4, 14), new THREE.Vector3(56, 1.5, 0), 7);
+
+  // 8 · sludge line & energy (back row)
+  const thick = roundTank(-14, -22, 3.6, 3, 2.6, waterMat(0x3a2716, 0x5c3c1f, { flow: [.02, .02], scale: .8, glint: .5 }), 0x3d2817, 8, { hop: .8, weir: 0xd9a25e, weirK: .9, volOp: .45 });
+  // egg-shaped digester (steel)
+  const digester = new THREE.Group(); digester.position.set(-30, 0, -26); world.add(digester);
+  {
+    const prof = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI; prof.push(new THREE.Vector2(Math.max(.001, 5.4 * Math.sin(a) * (1 + .05 * Math.cos(a))), 7.6 - 7.6 * Math.cos(a))); }
+    const egg = new THREE.Mesh(new THREE.LatheGeometry(prof, 72), new THREE.MeshStandardMaterial({ color: 0x8e9aa8, roughness: .34, metalness: .9, envMapIntensity: .5 })); egg.position.y = 1.4; egg.castShadow = true; egg.receiveShadow = true; digester.add(egg);
+    const ped = new THREE.Mesh(new THREE.CylinderGeometry(3, 3.6, 1.6, 40), M.conc); ped.position.y = .8; ped.castShadow = true; digester.add(ped);
+    const dome = new THREE.Mesh(new THREE.CylinderGeometry(.9, .9, .8, 24), M.dark); dome.position.y = 16.8; digester.add(dome);
+    for (let k = 0; k < 4; k++) { const bnd = new THREE.Mesh(new THREE.TorusGeometry(5.42 * Math.sin((k + 1) / 5 * Math.PI) * 1.003, .045, 6, 96), glowM(0xffd27a, k === 2 ? 1.6 : .9, 1)); bnd.rotation.x = Math.PI / 2; bnd.position.y = 1.4 + 7.6 - 7.6 * Math.cos((k + 1) / 5 * Math.PI); digester.add(bnd); rims[8].push(bnd.material); }
+    const stair = new THREE.Mesh(new THREE.BoxGeometry(.6, 15, .6), M.dark); stair.position.set(5.8, 8, 1.5); stair.rotation.z = .08; digester.add(stair);
+  }
+  addPick(new THREE.CylinderGeometry(6, 6, 18, 20), new THREE.Vector3(-30, 9, -26), 8);
+  // double-membrane gas holder
+  const holder = new THREE.Mesh(new THREE.SphereGeometry(4.6, 56, 28, 0, Math.PI * 2, 0, Math.PI / 2), M.membrane); holder.position.set(-42, .3, -24); holder.castShadow = true; world.add(holder);
+  boxM(10, .3, 10, M.conc, -42, .15, -24, false);
+  addPick(new THREE.CylinderGeometry(5, 5, 6, 16), new THREE.Vector3(-42, 3, -24), 8);
+  // CHP container with roof fans
+  boxM(7, 3, 2.8, new THREE.MeshStandardMaterial({ color: 0x1d2a24, roughness: .6, metalness: .5 }), -52, 1.5, -20.5);
+  for (let i = 0; i < 5; i++) { const v = new THREE.Mesh(new THREE.PlaneGeometry(.9, .14), glowM(0x7cf0b0, 1.5, 1)); v.position.set(-54.6 + i * 1.3, 2.2, -19.08); world.add(v); rims[8].push(v.material); }
+  const chpFans = [-53.5, -50.5].map(x => { const f = new THREE.Group(); f.position.set(x, 3.08, -20.5); world.add(f); for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(1.1, .05, .26), M.steel); b.position.x = .5; const h = new THREE.Group(); h.rotation.y = i * Math.PI / 2; h.add(b); f.add(h); } return f; });
+  { const st = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, 4.5, 16), M.steel); st.position.set(-49, 4.2, -21.5); st.castShadow = true; world.add(st); }
+  addPick(new THREE.BoxGeometry(8, 5, 4), new THREE.Vector3(-52, 2, -20.5), 8);
+  // dewatering centrifuge + cake skip
+  const cent = new THREE.Mesh(new THREE.CylinderGeometry(.9, .7, 4.2, 32), M.steel); cent.rotation.z = Math.PI / 2; cent.position.set(-3, 1.9, -26); cent.castShadow = true; world.add(cent);
+  boxM(4.6, 1, 1.6, M.dark, -3, .5, -26);
+  boxM(3, 1.3, 2.2, M.skip, 2.4, .65, -26.2); boxM(2.8, .3, 2, M.cake, 2.4, 1.25, -26.2, false);
+  addPick(new THREE.BoxGeometry(10, 4, 5), new THREE.Vector3(-.5, 2, -26), 8);
+  // blower house (glass front, three blowers)
+  boxM(9, .3, 4.4, M.conc, 6, .15, -16.5);
+  boxM(9, 3.6, .3, M.conc, 6, 1.8, -18.6); boxM(.3, 3.6, 4.4, M.conc, 1.6, 1.8, -16.5); boxM(.3, 3.6, 4.4, M.conc, 10.4, 1.8, -16.5);
+  boxM(9.2, .3, 4.6, M.dark, 6, 3.75, -16.5);
+  { const f = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 3.4), M.glass); f.position.set(6, 1.9, -14.28); f.renderOrder = 2; world.add(f); }
+  const blowers = [3.2, 6, 8.8].map(x => {
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(.9, .9, 1.1, 28), M.steel); b.rotation.x = Math.PI / 2; b.position.set(x, 1.4, -16.6); world.add(b);
+    const imp = new THREE.Group(); imp.position.set(x, 1.4, -16); world.add(imp);
+    for (let i = 0; i < 6; i++) { const bl = new THREE.Mesh(new THREE.BoxGeometry(.12, .72, .05), glowM(0x5ee7ff, 1.5, 1)); bl.position.y = .38; const h = new THREE.Group(); h.rotation.z = i * Math.PI / 3; h.add(bl); imp.add(h); rims[5].push(bl.material); }
+    return imp;
+  });
+  rimLine([new THREE.Vector3(1.45, 3.92, -14.25), new THREE.Vector3(10.55, 3.92, -14.25), new THREE.Vector3(10.55, .3, -14.25), new THREE.Vector3(1.45, .3, -14.25)], 5);
+  addPick(new THREE.BoxGeometry(10, 5, 5), new THREE.Vector3(6, 2, -16.5), 5);
+
+  /* process pipes (glowing pulses show direction) */
   const P = {
-    screen: () => rr(165, 205, 100, 125, 10),
-    grit: () => poly([[285, 205], [375, 205], [375, 400], [307, 440], [285, 440]]),
-    prim: () => poly([[400, 205], [570, 205], [570, 420], [460, 440], [442, 470], [418, 470], [400, 440]]),
-    bio: () => rr(600, 205, 360, 265, 12),
-    clar: () => poly([[990, 205], [1170, 205], [1170, 400], [1092, 478], [1068, 478], [990, 400]]),
-    eff: () => rr(1195, 225, 95, 135, 10),
-    dig: () => { g.beginPath(); g.ellipse(310, 650, 85, 110, 0, 0, 6.2832); },
-    thick: () => rr(470, 590, 120, 62, 16),
-    dew: () => rr(600, 690, 90, 50, 14),
-    blow: () => rr(770, 600, 120, 80, 14),
-    chp: () => rr(18, 676, 94, 82, 12),
-    hold: () => { g.beginPath(); g.ellipse(170, 758, 44, 116 + Math.sin(t * .5) * 2, 0, Math.PI, 0); g.closePath(); }
+    ras: tube([[30, .35, 0], [30, .35, -9.2], [-11.2, .35, -9.2], [-11.2, 3, -6.4], [-9.2, 3, -3.6]], pipeMat(0xd9a25e, 2.2, 2.6), .3),
+    ir: tube([[17.2, 1.6, 5.2], [17.2, .45, 6.8], [-9, .45, 6.8], [-9, 1.9, 5.2]], pipeMat(0xb59cff, 4.5, 2.2), .3),
+    was: tube([[22, .32, -9.2], [22, .32, -11.8], [-7.6, .32, -11.8], [-10.8, .32, -18.6], [-12, 2.7, -20.2]], pipeMat(0xa8703c, 1.6, 3.4), .24),
+    ps: tube([[-20, .3, 0], [-20, .3, -10.6], [-16.2, .3, -18], [-15.2, 2.6, -19.6]], pipeMat(0xa8703c, 1.4, 3.4), .24),
+    th: tube([[-17.4, .5, -22.4], [-23.6, .5, -24.6], [-25.4, 3, -25.6]], pipeMat(0xa8703c, 1.2, 2.6), .26),
+    dg: tube([[-30, .5, -31.4], [-10, .5, -31], [-4.6, 1.4, -26.6]], pipeMat(0x8a5a2e, 1, 3), .26),
+    gas: tube([[-30, 17.2, -26], [-33.6, 16.4, -25.6], [-39.4, 7, -24.4], [-42, 4.9, -24]], pipeMat(0xffd27a, 3, 2.4), .22),
+    gas2: tube([[-46.4, 1, -24], [-49.6, 1, -22.4], [-51, 1.4, -21.9]], pipeMat(0xffd27a, 2, 1.6), .2),
+    pow: tube([[-48.4, .16, -19], [-40, .16, -15], [1.2, .16, -15], [2.2, .9, -15.6]], pipeMat(0x7cf0b0, 9, 4.4), .12),
+    heat: tube([[-49.2, 1, -21.9], [-40.6, 1, -30.2], [-34.6, 1.6, -28.6]], pipeMat(0xff9646, 2.2, 2), .2),
+    air: tube([[6, 3.9, -14.4], [6, 4.7, -10.6], [6.6, 4.7, -6], [16.6, 4.7, -6], [16.6, 3.8, -5.4]], pipeMat(0xdff6ff, 6, 2), .26)
   };
-  const floorG = x => x < 307 ? 440 : 400 + (375 - x) / 68 * 40;
-  const floorP = x => x >= 460 ? 420 + (570 - x) / 110 * 20 : x >= 442 ? 440 + (460 - x) / 18 * 30 : x >= 418 ? 470 : 470 - (418 - x) / 18 * 30;
-  const floorC = x => x < 1068 ? 400 + (x - 990) : x > 1092 ? 400 + (1170 - x) : 478;
+  [['ras', 6], ['ir', 4], ['was', 6], ['air', 5], ['pow', 8], ['ps', 8], ['th', 8], ['dg', 8], ['gas', 8], ['gas2', 8], ['heat', 8]].forEach(([k, s]) => rims[s].push(P[k].m.material));
+  const airDrops = [3, 7, 11, 15].map(x => tube([[x, 4.7, -6], [x, 4.7, -4.4], [x, .5, -4.4]], pipeMat(0xdff6ff, 5, 1.8, .7), .12));
 
-  /* ---------- tour ---------- */
+  /* giant faded stage words (behind the focus, like an editorial backdrop) */
+  const WORDS = ['WATER', 'LIFT', 'GRIT', 'SETTLE', 'ANOXIC', 'AERATE', 'CLARIFY', 'RIVER', 'BIOGAS'];
+  const wordPlanes = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, fog: false, toneMapped: false })); m.renderOrder = -10; scene.add(m); return m; });
+  let wordA = 0;
+  const wordTex = {};
+  function makeWord(txt) {
+    const c = document.createElement('canvas'), x = c.getContext('2d'), fs = 300;
+    const font = `italic 400 ${fs}px "Instrument Serif", Georgia, serif`;
+    x.font = font; const w = Math.ceil(x.measureText(txt).width) + 80;
+    c.width = Math.min(4096, w); c.height = 380; x.font = font; x.textBaseline = 'middle'; x.textAlign = 'center';
+    const gr = x.createLinearGradient(0, 0, c.width, 0); gr.addColorStop(0, '#ffffff'); gr.addColorStop(1, '#bfe6ff');
+    x.fillStyle = gr; x.fillText(txt, c.width / 2, 200);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.userData.aspect = c.width / c.height; return t;
+  }
+  function wordFor(i) { return wordTex[i] || (wordTex[i] = makeWord(WORDS[i])); }
+  function showWord(i) {
+    wordA ^= 1; const m = wordPlanes[wordA];
+    m.material.map = wordFor(i); m.material.needsUpdate = true; m.userData.target = i;
+  }
+  if (document.fonts && document.fonts.load) document.fonts.load('italic 300px "Instrument Serif"').then(() => { for (const k in wordTex) { wordTex[k].dispose(); delete wordTex[k]; } wordPlanes.forEach(m => { if (m.userData.target != null) { m.material.map = wordFor(m.userData.target); m.material.needsUpdate = true; } }); }).catch(() => { });
+
+  /* ---------------- process model (illustrative, typical NL values) ---------------- */
+  const gs = (h, m, w) => { let d = Math.abs(h - m); d = Math.min(d, 24 - d); return Math.exp(-(d / w) * (d / w)); };
+  const Qf = h => 520 * (1 + .36 * gs(h, 9, 1.9) + .24 * gs(h, 20, 2.3) - .46 * gs(h, 4, 2.6)); // m³/h, dry weather
+  const QMAX = 1500; // hydraulic capacity of the plant, ≈ 2.9 × average dry-weather flow
+  const wetQ = (h, r) => Math.min(Qf(h) * (1 + 1.5 * r), QMAX);
+  let hour = 7.2, time = 0, now = 0, rainT = 0;
+  const HPS = .4;
+  const fx = { q: 520, do: 2, nh: .4, nt: 5.8, tss: 6, e: .42, bg: 55, chp: 122, self: 55, blow: 110, ai: 1, qf: 1, rain: 0, hb: .9 };
+  /* ---------------- particles ---------------- */
+  const NP = mob ? 1400 : 2700;
+  const pos = new Float32Array(NP * 3), col = new Float32Array(NP * 3), siz = new Float32Array(NP), alp = new Float32Array(NP);
+  const kind = new Uint8Array(NP), sa = new Float32Array(NP), sb = new Float32Array(NP), sc = new Float32Array(NP), sd = new Float32Array(NP);
+  const pg = new THREE.BufferGeometry();
+  pg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); pg.setAttribute('aCol', new THREE.BufferAttribute(col, 3));
+  pg.setAttribute('aSize', new THREE.BufferAttribute(siz, 1)); pg.setAttribute('aAlpha', new THREE.BufferAttribute(alp, 1));
+  const pMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uScale: { value: 600 } },
+    vertexShader: `attribute vec3 aCol; attribute float aSize; attribute float aAlpha; uniform float uScale; varying vec3 vC; varying float vA;
+      void main(){ vC = aCol; vA = aAlpha; vec4 mv = modelViewMatrix*vec4(position,1.); gl_PointSize = clamp(aSize*uScale/-mv.z, 1., 48.); gl_Position = projectionMatrix*mv; }`,
+    fragmentShader: `varying vec3 vC; varying float vA;
+      void main(){ float d = length(gl_PointCoord-.5); float a = smoothstep(.5,.0,d); float core = smoothstep(.2,.0,d);
+        gl_FragColor = vec4(vC*(a*.75 + core*.9)*vA, 1.); }`
+  });
+  const points = new THREE.Points(pg, pMat); points.frustumCulled = false; points.renderOrder = 5; scene.add(points);
+
+  // main water path (surface), lateral half-width and speed per point
+  const PATH = [
+    [-80, .9, 0, .25, 8], [-57, .9, 0, .25, 8], [-55.4, 1.2, 0, .6, 4], [-47.6, 5.6, 0, .6, 4], [-46.3, LV.scr, 0, 1.3, 3],
+    [-39.6, LV.scr, 0, 1.3, 3], [-36.4, LV.grit, 0, 1.7, 2.6], [-30.6, LV.grit, 0, 1.7, 2.6], [-26.4, LV.prim, 0, 1, 2.4],
+    [-20, LV.prim, 0, 6, 1.2], [-13.6, LV.prim, 0, 1, 2.4], [-9.8, LV.bio, 0, 4.4, 1.6], [-1.2, LV.bio, 0, 4.4, 1.6], [17.8, LV.bio, 0, 4.4, 1.9],
+    [21.8, LV.clar, 0, .4, 5], [30, LV.clar, 0, 7.2, 1.3], [38, LV.clar, 0, 1, 2.4], [40.6, LV.eff, 0, 1.1, 3], [46.4, LV.eff, 0, 1.1, 3],
+    [49.6, 1.7, 0, .3, 6], [53.2, .5, 0, .3, 6]
+  ];
+  const segL = [0]; for (let i = 1; i < PATH.length; i++) { const a = PATH[i - 1], b = PATH[i]; segL.push(segL[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
+  const PL = segL[segL.length - 1];
+  const tmp = { x: 0, y: 0, z: 0, hw: 0, v: 0 };
+  function pathAt(s) {
+    let i = 1; while (i < PATH.length - 1 && segL[i] < s) i++;
+    const a = PATH[i - 1], b = PATH[i], k = clamp((s - segL[i - 1]) / Math.max(.001, segL[i] - segL[i - 1]), 0, 1);
+    tmp.x = lerp(a[0], b[0], k); tmp.y = lerp(a[1], b[1], k); tmp.z = 0; tmp.hw = lerp(a[3], b[3], k); tmp.v = lerp(a[4], b[4], k);
+    // round tanks: lateral width follows the circle
+    if (tmp.x > -26.6 && tmp.x < -13.4) tmp.hw = Math.sqrt(Math.max(0, 6.3 * 6.3 - (tmp.x + 20) ** 2)) * .9;
+    if (tmp.x > 22 && tmp.x < 38) tmp.hw = Math.sqrt(Math.max(0, 7.7 * 7.7 - (tmp.x - 30) ** 2)) * .9;
+    return tmp;
+  }
+  const COL = { raw: [.69, .57, .40], prim: [.62, .56, .46], bio: [.86, .62, .34], clean: [.42, .84, 1], river: [.35, .75, 1], air: [.9, .98, 1], tan: [.86, .6, .32], sand: [.85, .78, .62], n2: [.85, .9, 1], white: [1, .97, .9] };
+  function flowCol(x, o) {
+    let c0, c1, k;
+    if (x < -24) { c0 = COL.raw; c1 = COL.prim; k = clamp((x + 26) / 2, 0, 1); }
+    else if (x < -10) { c0 = COL.prim; c1 = COL.bio; k = clamp((x + 12) / 2, 0, 1); }
+    else if (x < 24) { c0 = COL.bio; c1 = COL.clean; k = clamp((x - 22) / 3, 0, 1); }
+    else { c0 = COL.clean; c1 = COL.river; k = clamp((x - 48) / 5, 0, 1); }
+    o[0] = lerp(c0[0], c1[0], k); o[1] = lerp(c0[1], c1[1], k); o[2] = lerp(c0[2], c1[2], k); return o;
+  }
+  const K = { FLOW: 1, AER: 2, GRB: 3, SAND: 4, PRIM: 5, N2: 6, FLOC: 7, CLAR: 8, RIV: 9, DEB: 10 };
+  const SH = mob ? .5 : 1;
+  const counts = [[K.FLOW, 760], [K.AER, 560], [K.GRB, 90], [K.SAND, 60], [K.PRIM, 110], [K.N2, 70], [K.FLOC, 330], [K.CLAR, 220], [K.RIV, 380], [K.DEB, 26]];
+  { let i = 0; for (const [k, n] of counts) for (let j = 0; j < Math.round(n * SH) && i < NP; j++) { kind[i] = k; spawn(i, true); i++; } for (; i < NP; i++) { kind[i] = 0; alp[i] = 0; } }
+  function setC(i, c, m = 1) { col[i * 3] = c[0] * m; col[i * 3 + 1] = c[1] * m; col[i * 3 + 2] = c[2] * m; }
+  function setP(i, x, y, z) { pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z; }
+  function spawn(i, init) {
+    const k = kind[i];
+    if (k === K.FLOW) { sa[i] = init ? R() * PL : 0; sb[i] = R() * 2 - 1; sc[i] = .7 + R() * .6; sd[i] = R() * 6.28; siz[i] = .26 + R() * .16; alp[i] = .9; }
+    else if (k === K.AER) { sa[i] = 1 + Math.floor(R() * 7) * 2.4 + (R() - .5) * .5; sc[i] = -3.6 + Math.floor(R() * 4) * 2.4 + (R() - .5) * .5; sb[i] = init ? .4 + R() * (LV.bio - .4) : .4; sd[i] = 1.4 + R() * 1.2; siz[i] = .16 + R() * .1; setC(i, COL.air, 1.25); }
+    else if (k === K.GRB) { sa[i] = -36.2 + R() * 5.4; sc[i] = -1.7 + R() * .3; sb[i] = init ? .5 + R() * 2.4 : .5; sd[i] = 1.6 + R(); siz[i] = .14; setC(i, COL.air, 1.1); }
+    else if (k === K.SAND) { sa[i] = -36 + R() * 5; sc[i] = -1.4 + R() * 2.8; sb[i] = init ? .7 + R() * 2.2 : LV.grit - .1; sd[i] = .5 + R() * .5; siz[i] = .13; setC(i, COL.sand, 1); }
+    else if (k === K.PRIM) { const a = R() * 6.28, r = Math.sqrt(R()) * 6; sa[i] = -20 + Math.cos(a) * r; sc[i] = Math.sin(a) * r; sb[i] = init ? .6 + R() * 2.1 : LV.prim - .1; sd[i] = .25 + R() * .25; siz[i] = .17; setC(i, COL.prim, .9); }
+    else if (k === K.N2) { sa[i] = -9.6 + R() * 8; sc[i] = -4.6 + R() * 9.2; sb[i] = init ? .6 + R() * 2 : .6; sd[i] = .35 + R() * .3; siz[i] = .1; setC(i, COL.n2, .8); }
+    else if (k === K.FLOC) { sa[i] = -9.6 + R() * 27.2; sc[i] = -4.6 + R() * 9.2; sb[i] = .5 + R() * 2; sd[i] = R() * 6.28; siz[i] = .2 + R() * .12; setC(i, COL.tan, .95); alp[i] = .85; }
+    else if (k === K.CLAR) { const a = R() * 6.28, r = 1.5 + Math.sqrt(R()) * 6; sa[i] = 30 + Math.cos(a) * r; sc[i] = Math.sin(a) * r; sb[i] = init ? fx.hb + R() * (LV.clar - fx.hb) : LV.clar - .2; sd[i] = .22 + R() * .22; siz[i] = .2; setC(i, COL.tan, .85); }
+    else if (k === K.RIV) { sa[i] = 54 + R() * 18; sc[i] = init ? -150 + R() * 220 : -150; sb[i] = 2.4 + R() * 2.2; sd[i] = R() * 6.28; siz[i] = .3 + R() * .2; setC(i, COL.river, .9); }
+    else if (k === K.DEB) { sa[i] = init ? R() : 0; sc[i] = -1.3 + R() * 2.6; sd[i] = .12 + R() * .1; siz[i] = .2; setC(i, COL.white, 1); }
+  }
+  function updParticles(dt) {
+    const q = fx.qf, ai = fx.ai, T = time;
+    for (let i = 0; i < NP; i++) {
+      const k = kind[i]; if (!k) continue;
+      if (k === K.FLOW) {
+        const p = pathAt(sa[i]); sa[i] += p.v * q * sc[i] * dt * 1.4; if (sa[i] > PL) { sa[i] -= PL; }
+        const wob = Math.sin(sd[i] + T * 1.3) * .15;
+        setP(i, p.x + wob, p.y + .06 + (p.x > -1 && p.x < 18 ? Math.abs(Math.sin(sd[i] + T * 3)) * .12 * ai : 0), p.z + sb[i] * p.hw);
+        flowCol(p.x, tmpC); setC(i, tmpC, 1.15); alp[i] = .95;
+      } else if (k === K.AER) {
+        sb[i] += sd[i] * (.55 + .45 * ai) * dt; if (sb[i] > LV.bio) spawn(i, false);
+        const y = sb[i]; setP(i, sa[i] + Math.sin(y * 3 + i) * .12, y, sc[i] + Math.cos(y * 2.6 + i) * .12);
+        alp[i] = clamp((LV.bio - y) * 3, 0, 1) * .7 * (.6 + .4 * ai);
+      } else if (k === K.GRB) {
+        sb[i] += sd[i] * dt; if (sb[i] > LV.grit) spawn(i, false);
+        setP(i, sa[i], sb[i], sc[i] + Math.sin(sb[i] * 4 + i) * .1); alp[i] = clamp((LV.grit - sb[i]) * 3, 0, 1) * .55;
+      } else if (k === K.SAND) {
+        sb[i] -= sd[i] * dt * (1 + .3 * fx.rain); if (sb[i] < .75) spawn(i, false);
+        setP(i, sa[i] + Math.sin(T * .8 + i) * .2, sb[i], sc[i] + (1.2 - sc[i]) * clamp((LV.grit - sb[i]) / 2.4, 0, 1) * .6); alp[i] = .8;
+      } else if (k === K.PRIM) {
+        sb[i] -= sd[i] * dt; const r = Math.hypot(sa[i] + 20, sc[i]), floorY = .3 + 1.3 * (1 - r / 6.6);
+        if (sb[i] < floorY + .05) spawn(i, false);
+        setP(i, sa[i], sb[i], sc[i]); alp[i] = clamp((sb[i] - floorY) * 2, 0, 1) * .7;
+      } else if (k === K.N2) {
+        sb[i] += sd[i] * dt; if (sb[i] > LV.bio) spawn(i, false);
+        setP(i, sa[i], sb[i], sc[i]); alp[i] = clamp((LV.bio - sb[i]) * 2, 0, 1) * .35;
+      } else if (k === K.FLOC) {
+        const ph = sd[i] + T * .5, aerZ = sa[i] > bioMid;
+        let x = sa[i] + Math.sin(ph) * .35 + dt * .25 * q, y = sb[i] + Math.sin(ph * 1.3) * .004 + (aerZ ? Math.sin(ph * 2.1) * .006 * ai : 0), z = sc[i] + Math.cos(ph * .8) * .3;
+        sa[i] += dt * .25 * q; if (sa[i] > 17.6) sa[i] = -9.6;
+        setP(i, x, clamp(y, .5, LV.bio - .15), z); alp[i] = .8;
+      } else if (k === K.CLAR) {
+        sb[i] -= sd[i] * dt * (1 - .45 * fx.rain); if (sb[i] < fx.hb + .05) spawn(i, false);
+        setP(i, sa[i], sb[i], sc[i]); alp[i] = clamp((sb[i] - fx.hb) * 1.5, 0, 1) * clamp((LV.clar - sb[i]) * 3, 0, 1) * .75;
+      } else if (k === K.RIV) {
+        sc[i] += sb[i] * (1 + .5 * fx.rain) * dt; if (sc[i] > 70) spawn(i, false);
+        setP(i, sa[i] + Math.sin(sd[i] + T * .6) * .4, .12, sc[i]); alp[i] = .55 * clamp((70 - sc[i]) / 30, 0, 1) * clamp((sc[i] + 150) / 40, 0, 1);
+      } else if (k === K.DEB) {
+        sa[i] += sd[i] * dt; if (sa[i] > 1) spawn(i, false);
+        const u = sa[i];
+        if (u < .62) { const v = u / .62; setP(i, -42.1 + v * 1.9 * .42, LV.scr + v * 1.6, sc[i]); }
+        else { const v = (u - .62) / .38; setP(i, -41.3 - v * 1.2, 4.6 - v * v * 3.3, sc[i] + v * (4.6 - sc[i])); }
+        alp[i] = .85;
+      }
+    }
+    pg.attributes.position.needsUpdate = true; pg.attributes.aCol.needsUpdate = true; pg.attributes.aAlpha.needsUpdate = true;
+  }
+  const tmpC = [0, 0, 0];
+
+  // rain streaks
+  const NR = mob ? 600 : 1300, rp = new Float32Array(NR * 6), rv = new Float32Array(NR);
+  for (let i = 0; i < NR; i++) { const x = -90 + R() * 180, z = -60 + R() * 90, y = R() * 45; rp.set([x, y, z, x - .1, y + 1.4, z], i * 6); rv[i] = 26 + R() * 14; }
+  const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.BufferAttribute(rp, 3));
+  const rMat = new THREE.LineBasicMaterial({ color: C(0xbfe6ff).multiplyScalar(1.2), transparent: true, opacity: 0, depthWrite: false });
+  const rainL = new THREE.LineSegments(rg, rMat); rainL.frustumCulled = false; scene.add(rainL);
+  function updRain(dt) {
+    rMat.opacity = .38 * fx.rain; rainL.visible = fx.rain > .02; if (!rainL.visible) return;
+    for (let i = 0; i < NR; i++) { const o = i * 6; let y = rp[o + 1] - rv[i] * dt * (.6 + .4 * fx.rain); if (y < 0) y += 45; rp[o + 1] = y; rp[o + 4] = y + 1.4; }
+    rg.attributes.position.needsUpdate = true;
+  }
+
+  function model(dt) {
+    hour = (hour + dt * HPS) % 24;
+    fx.rain = lerp(fx.rain, rainT, 1 - Math.exp(-dt * 1.4)); const r = fx.rain;
+    const q = wetQ(hour, r);
+    const lf = Qf((hour + 22) % 24) / 520 * (1 + .25 * r);           // biology lags the hydraulics by ~2 h; rain adds a first flush
+    const doT = clamp(2.0 - .55 * (lf - 1) + .05 * Math.sin(time * .7), 1.4, 2.4);
+    const nhT = .32 + 1.25 * Math.max(0, lf - 1) + .9 * r + .04 * Math.sin(time * .4); // shorter, colder retention in rain
+    const ntT = 5.4 + 1.3 * (lf - 1) + .5 * r + .25 * Math.sin(time * .23);
+    const tssT = 5 + 4 * Math.max(0, q / 520 - 1);
+    const blow = 52 + 68 * lf, P = 96 + blow + 22 * (q / 520);          // kW: aeration follows the load, pumping follows the flow
+    const bgT = 55 + 1.2 * Math.sin(time * .05);                        // steady: 20–25 d digester retention smooths the day
+    const chp = bgT * .62 * 9.97 * .36;                                 // m³/h × CH₄ × kWh/m³ × η_el
+    const hbT = clamp(.75 + .55 * Math.max(0, q / 520 - 1), .75, 1.9); // sludge blanket rises with hydraulic load
+    const k = 1 - Math.exp(-dt * 2.5);
+    fx.q = lerp(fx.q, q, k); fx.do = lerp(fx.do, doT, k); fx.nh = lerp(fx.nh, nhT, k); fx.nt = lerp(fx.nt, ntT, k);
+    fx.tss = lerp(fx.tss, tssT, k); fx.blow = lerp(fx.blow, blow, k); fx.e = lerp(fx.e, P / q, k);
+    fx.bg = lerp(fx.bg, bgT, k); fx.chp = lerp(fx.chp, chp, k); fx.self = lerp(fx.self, 100 * chp / P, k);
+    fx.ai = lerp(fx.ai, lf, k); fx.qf = fx.q / 520; fx.hb = lerp(fx.hb, hbT, 1 - Math.exp(-dt * .8));
+  }
+
+  /* ---------------- tour ---------------- */
+  // c: look-at point, w: half-width to frame, el/az: camera angles in degrees
   const STAGES = [
-    { k: 'Overview', r: [0, 92, 1600, 708] },
-    { k: 'Lift & screens', t: 'Lift & screening', r: [-10, 104, 310, 380],
+    { k: 'Overview', c: [1, 0, -4], w: 50, el: 34, az: 0 },
+    { k: 'Lift & screens', t: 'Lift & screening', c: [-48.5, 2, 1.2], w: 11, el: 24, az: -24,
       d: 'Sewage arrives below ground. Archimedes screw pumps lift it once, so every later stage flows by gravity and each water level sits a little lower. Fine bar screens catch rags, wipes and plastics; a rake lifts them to a press and a skip. Screenings are incinerated, not digested.',
       f: [['Lift', 'once, screw pump'], ['Screen opening', '≈ 6 mm'], ['Screenings', 'skip → incineration']] },
-    { k: 'Grit', t: 'Grit removal', r: [255, 104, 150, 368],
+    { k: 'Grit', t: 'Grit removal', c: [-32, 1.4, 1.4], w: 7.5, el: 30, az: -14,
       d: 'Air along one wall keeps a slow spiral roll going. Heavy sand and grit settle into the trough; lighter organic matter stays suspended and flows on to the biology. The grit is washed and reused, so it does not wear pumps or fill tanks.',
       f: [['Removed', 'sand, grit'], ['Kept in flow', 'organic matter'], ['Grit', 'washed → reuse']] },
-    { k: 'Primary', t: 'Primary clarifier', r: [382, 150, 208, 342],
+    { k: 'Primary', t: 'Primary clarifier', c: [-20, 1, 0], w: 9, el: 38, az: -6,
       d: 'Water slows down for about two hours. Settleable solids sink into the hopper as primary sludge; grease and scum float and are skimmed off. This removes roughly half of the suspended solids and about a third of the organic load before the biology.',
-      f: [['Retention', '≈ 1.5–2 h'], ['TSS removal', '≈ 50–60 %'], ['Primary sludge', '→ digester']] },
-    { k: 'Anoxic', t: 'Anoxic zone · denitrification', r: [586, 170, 160, 352],
+      f: [['Retention', '≈ 1.5–2 h'], ['TSS removal', '≈ 50–60 %'], ['Primary sludge', '→ thickening → digester']] },
+    { k: 'Anoxic', t: 'Anoxic zone · denitrification', c: [-5.6, 1, 0.5], w: 8.2, el: 30, az: -14,
       d: 'No air here, only slow mixers. Bacteria breathe the nitrate brought back by the internal recycle instead of oxygen and release it as harmless nitrogen gas, using the incoming organic matter as food. Return sludge from the clarifier also enters here.',
       f: [['Dissolved oxygen', '≈ 0 mg/L'], ['Reaction', 'NO₃⁻ → N₂ ↑'], ['Internal recycle', '≈ 2–4 × Q']] },
-    { k: 'Aerobic', t: 'Aerobic zone · nitrification', r: [700, 168, 282, 540],
+    { k: 'Aerobic', t: 'Aerobic zone · nitrification', c: [8.4, 1.4, -4.6], w: 14, el: 34, az: 10,
       d: 'Fine-bubble diffusers keep dissolved oxygen near 2 mg/L. Nitrifying bacteria oxidise ammonium to nitrate; other bacteria oxidise the remaining organics. The brown flocs are the activated sludge. The blowers are the plant’s biggest power user.',
       f: [['DO now', () => fx.do.toFixed(1) + ' mg/L'], ['MLSS', '≈ 3.5 g/L'], ['Sludge age', '≈ 15–20 days'], ['Blower power', () => Math.round(fx.blow) + ' kW']] },
-    { k: 'Clarifier', t: 'Secondary clarifier', r: [976, 160, 214, 340],
-      d: 'Activated-sludge flocs settle into a sludge blanket and clear water leaves over the weirs. Most of the settled sludge returns to the start of the bioreactor; the daily growth surplus is wasted to thickening and the digester.',
-      f: [['Return sludge', '≈ 0.5–1 × Q'], ['Effluent TSS', () => fx.tss.toFixed(0) + ' mg/L'], ['Surplus sludge', '→ thickening']] },
-    { k: 'Effluent', t: 'Effluent to the river', r: [1182, 160, 418, 340],
+    { k: 'Clarifier', t: 'Secondary clarifier', c: [30, 1, 0], w: 10.5, el: 36, az: 8,
+      d: 'Activated-sludge flocs settle into a sludge blanket and clear water leaves over the weirs. Most of the settled sludge returns to the start of the bioreactor; the daily growth surplus is wasted to thickening and the digester. In heavy rain the blanket rises.',
+      f: [['Return sludge', '≈ 0.5–1 × Q'], ['Sludge blanket', () => fx.hb.toFixed(1) + ' m'], ['Effluent TSS', () => fx.tss.toFixed(0) + ' mg/L'], ['Surplus sludge', '→ thickening']] },
+    { k: 'Effluent', t: 'Effluent to the river', c: [52, 1, 1], w: 13, el: 24, az: 16,
       d: 'Treated water is measured continuously before it reaches surface water. Under the EU Urban Waste Water Directive, large plants in sensitive areas such as the Netherlands meet total nitrogen ≤ 10 mg/L and total phosphorus ≤ 1 mg/L as yearly averages.',
-      f: [['NH₄-N now', () => fx.nh.toFixed(2) + ' mg/L'], ['N-total now', () => fx.nt.toFixed(1) + ' mg/L'], ['Limit N-total', '10 mg/L']] },
-    { k: 'Sludge & energy', t: 'Sludge, biogas & energy', r: [-8, 506, 912, 294],
+      f: [['Flow now', () => Math.round(fx.q) + ' m³/h'], ['NH₄-N now', () => fx.nh.toFixed(2) + ' mg/L'], ['N-total now', () => fx.nt.toFixed(1) + ' mg/L'], ['Limit N-total', '10 mg/L']] },
+    { k: 'Sludge & energy', t: 'Sludge, biogas & energy', c: [-27, 4.5, -23], w: 29, el: 22, az: -10,
       d: 'Primary and surplus sludge are thickened and fed to a heated, mixed anaerobic digester (≈ 35–37 °C, 20–25 days). Microbes turn part of the solids into biogas. A CHP engine burns it: power for the blowers, heat for the digester. Digested sludge is dewatered.',
       f: [['Biogas', () => Math.round(fx.bg) + ' m³/h, steady'], ['Methane', '≈ 60–65 %'], ['CHP power', () => Math.round(fx.chp) + ' kW'], ['Power self-supply', () => Math.round(fx.self) + ' %']] }
   ];
   const chipsEl = $('wx-chips');
-  const playBtn = document.createElement('button'); playBtn.className = 'wx-play'; playBtn.setAttribute('aria-label', 'Pause tour');
+  const playBtn = document.createElement('button'); playBtn.className = 'wx-play';
   const ICON_P = '<svg viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9" rx="1"/><rect x="7" y="1.5" width="3" height="9" rx="1"/></svg>';
   const ICON_R = '<svg viewBox="0 0 12 12"><path d="M3 1.6v8.8L10.4 6z"/></svg>';
   chipsEl.appendChild(playBtn);
   const chips = STAGES.map((s, i) => { const b = document.createElement('button'); b.textContent = i ? i + '  ' + s.k : s.k; b.onclick = () => pick(i, true); chipsEl.appendChild(b); return b; });
-
   let stage = 0, dwell = 0, playing = !reduce, holdUntil = 0;
-  const DW = i => i === 0 ? 7 : 9;
+  const DW = i => i === 0 ? 8 : 10;
   function setPlay(p) { playing = p; playBtn.innerHTML = p ? ICON_P : ICON_R; playBtn.setAttribute('aria-label', p ? 'Pause tour' : 'Play tour'); }
   playBtn.onclick = () => { setPlay(!playing); holdUntil = 0; };
   setPlay(playing);
@@ -482,465 +996,244 @@
     chips.forEach((b, j) => b.classList.toggle('wx-on', j === i));
     if (user) { holdUntil = now + 20; const b = chips[i], cw = b.parentElement; if (cw.scrollWidth > cw.clientWidth) cw.scrollTo({ left: cw.scrollLeft + b.getBoundingClientRect().left - cw.getBoundingClientRect().left - cw.clientWidth / 2 + b.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' }); }
     const s = STAGES[i], card = $('wx-card');
-    if (!i) { card.classList.add('wx-off'); }
+    if (!i) card.classList.add('wx-off');
     else {
-      card.classList.remove('wx-off');
-      $('c-n').textContent = 'Stage ' + i + ' of 8'; $('c-t').textContent = s.t; $('c-d').textContent = s.d;
-      renderFacts();
+      card.classList.remove('wx-off'); card.classList.remove('wx-swap'); void card.offsetWidth; card.classList.add('wx-swap');
+      $('c-n').textContent = 'Stage ' + i + ' of 8'; $('c-t').textContent = s.t; $('c-d').textContent = s.d; renderFacts();
     }
-    setTarget(); if (reduce) { snap(); draw(0); }
+    showWord(i); setTarget();
+    if (reduce || !running) { snap(); renderOnce(); }
   }
   function renderFacts() {
     const s = STAGES[stage]; if (!s.f) return;
     $('c-f').innerHTML = s.f.map(([a, b]) => `<div><span>${a}</span><b>${typeof b === 'function' ? b() : b}</b></div>`).join('');
   }
 
-  /* ---------- camera ---------- */
-  let W = 0, H = 0, DPR = 1, mob = false;
-  const cam = { cx: 800, cy: 446, s: .7, sx: 0, sy: 0 }, tgt = { ...cam };
+  /* ---------------- camera rig ---------------- */
+  let W = 0, H = 0, DPR = 1, side = 0, topR = 0;
+  const rig = { cx: 0, cy: 0, cz: -9, d: 160, el: 33, az: 0, ox: 0, oy: 0 }, tgt = { ...rig };
+  const ptr = { x: 0, y: 0, sx: 0, sy: 0 };
+  const TAN = Math.tan(15 * D2R);
   function setTarget() {
-    const [x, y, w, h] = STAGES[stage].r;
-    const side = (!mob && stage) ? 380 : 0, pad = mob ? 10 : 26;
-    const top = mob ? 34 : 56, vw = W - side - pad * 2, vh = H - pad * 2 - top;
-    tgt.s = Math.min(vw / w, vh / h); tgt.cx = x + w / 2; tgt.cy = y + h / 2;
-    tgt.sx = side + pad + vw / 2; tgt.sy = pad + top + vh / 2;
+    const s = STAGES[stage];
+    side = (!mob && stage) ? 390 : 0; topR = mob ? 36 : 60;
+    const bot = (mob || !stage) ? 0 : 110, effW = Math.max(200, W - side - (mob ? 0 : 40)), effH = Math.max(160, H - topR - bot - (mob ? 0 : 40));
+    const dw = s.w * H / (TAN * effW), dh = s.w * .58 * H / (TAN * effH);
+    Object.assign(tgt, { cx: s.c[0], cy: s.c[1], cz: s.c[2], d: Math.max(dw, dh) * 1.06, el: s.el, az: s.az, ox: side / 2, oy: (topR - bot) / 2 });
   }
-  function snap() { Object.assign(cam, tgt); }
-  const wx = X => (X - cam.sx) / cam.s + cam.cx, wy = Y => (Y - cam.sy) / cam.s + cam.cy;
-  const sxp = x => cam.sx + (x - cam.cx) * cam.s, syp = y => cam.sy + (y - cam.cy) * cam.s;
+  function snap() { Object.assign(rig, tgt); }
+  function applyCam() {
+    const drift = (playing && !reduce) ? Math.sin(time * .11) * 3.5 : 0;
+    const az = (rig.az + drift + ptr.sx * 4) * D2R, el = clamp(rig.el - ptr.sy * 3, 8, 80) * D2R;
+    camera.position.set(rig.cx + Math.sin(az) * Math.cos(el) * rig.d, rig.cy + Math.sin(el) * rig.d, rig.cz + Math.cos(az) * Math.cos(el) * rig.d);
+    camera.lookAt(rig.cx, rig.cy, rig.cz);
+    camera.setViewOffset(W, H, -rig.ox, -rig.oy, W, H);
+    scene.fog.density = .5 / rig.d;
+    // word backdrop sits well behind the focus, facing the camera
+    const back = new THREE.Vector3(rig.cx, rig.cy, rig.cz).sub(camera.position).normalize();
+    wordPlanes.forEach(m => {
+      const st = STAGES[m.userData.target ?? 0], dist = rig.d * .55 + 20;
+      m.position.set(rig.cx + back.x * dist, rig.cy + back.y * dist + st.w * .28, rig.cz + back.z * dist);
+      m.quaternion.copy(camera.quaternion);
+      const wv = (rig.d + dist) * TAN * 2 * (W / H) * .78, a = m.material.map ? m.material.map.userData.aspect : 4;
+      m.scale.set(wv, wv / a, 1);
+    });
+  }
 
-  let clockR = null;
   function resize() {
     const r = box.getBoundingClientRect(); mob = innerWidth <= 820;
-    W = Math.max(300, r.width); H = mob ? 360 : Math.round(clamp(W * .44, 470, 640));
+    W = Math.max(300, r.width); H = mob ? 400 : Math.round(clamp(W * .46, 520, 680));
     box.style.height = H + 'px';
-    DPR = Math.min(devicePixelRatio || 1, mob ? 1.75 : 2);
-    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-    const c = box.querySelector('.wx-clock').getBoundingClientRect(); clockR = { l: c.left - r.left, r: c.right - r.left, t: c.top - r.top, b: c.bottom - r.top };
-    setTarget(); snap(); makeStars();
-    if (reduce || !running) draw(0);
+    DPR = Math.min(devicePixelRatio || 1, mob ? 1.5 : 2);
+    renderer.setPixelRatio(DPR); renderer.setSize(W, H, false);
+    composer.setPixelRatio(DPR); composer.setSize(W, H);
+    if (mob) bloom.resolution.set(W / 2, H / 2);
+    camera.aspect = W / H; camera.updateProjectionMatrix();
+    pMat.uniforms.uScale.value = H * DPR / (2 * TAN);
+    measureBlocks(); setTarget(); snap(); applyCam();
+    if (reduce || !running) renderOnce();
   }
 
-  /* ---------- background stars ---------- */
-  let stars = [];
-  function makeStars() { stars = []; const n = Math.round(W * H / 5200); for (let i = 0; i < n; i++) stars.push({ x: R() * W, y: R() * H, r: R() * 1.1 + .2, p: R() * 6.28, z: R() * .6 + .2 }); }
-
-  /* ---------- process model (illustrative, typical NL values) ---------- */
-  const gs = (h, m, w) => { let d = Math.abs(h - m); d = Math.min(d, 24 - d); return Math.exp(-(d / w) * (d / w)); };
-  const Qf = h => 520 * (1 + .36 * gs(h, 9, 1.9) + .24 * gs(h, 20, 2.3) - .46 * gs(h, 4, 2.6)); // m³/h, dry weather
-  let hour = 7.2, t = 0, now = 0;
-  const HPS = .4; // simulated hours per real second
-  const fx = { q: 520, do: 2, nh: .4, nt: 5.8, tss: 6, e: .42, bg: 55, chp: 122, self: 55, blow: 110, ai: 1, qf: 1 };
-  let sparkDone = false;
-  function model(dt) {
-    hour = (hour + dt * HPS) % 24;
-    const q = Qf(hour), qLag = Qf((hour + 22) % 24), lf = qLag / 520; // biology lags the hydraulics by ~2 h
-    const doT = clamp(2.0 - .55 * (lf - 1) + .05 * Math.sin(t * .7), 1.4, 2.4);
-    const nhT = .32 + 1.25 * Math.max(0, lf - 1) + .04 * Math.sin(t * .4);
-    const ntT = 5.4 + 1.3 * (lf - 1) + .25 * Math.sin(t * .23);
-    const tssT = 5 + 4 * Math.max(0, q / 520 - 1);
-    const blow = 52 + 68 * lf, P = 96 + blow + 22 * (q / 520); // kW
-    const bgT = 55 + 1.2 * Math.sin(t * .05);  // steady: 20–25 d digester retention smooths the daily cycle
-    const chp = bgT * .62 * 9.97 * .36;        // m³/h × CH₄ × kWh/m³ × η_el
-    const k = 1 - Math.exp(-dt * 2.5);
-    fx.q = lerp(fx.q, q, k); fx.do = lerp(fx.do, doT, k); fx.nh = lerp(fx.nh, nhT, k); fx.nt = lerp(fx.nt, ntT, k);
-    fx.tss = lerp(fx.tss, tssT, k); fx.blow = lerp(fx.blow, blow, k); fx.e = lerp(fx.e, P / q, k);
-    fx.bg = lerp(fx.bg, bgT, k); fx.chp = lerp(fx.chp, chp, k); fx.self = lerp(fx.self, 100 * chp / P, k);
-    fx.ai = lerp(fx.ai, lf, k); fx.qf = fx.q / 520;
-  }
-
-  /* ---------- particles ---------- */
-  const N = { flow: 260, aerB: 150, aerF: 70 };
-  let flow = [], debris = [], grit = [], gritB = [], prim = [], scum = [], anF = [], n2 = [], aerB = [], aerF = [], clF = [], digP = [], digG = [], fish = [], kelp = [];
-  function riverBed(x) { return 486 - 14 * Math.sin((x - 1300) / 120) + (x - 1300) * .02; }
-  function streamY(p) {
-    const x = p.x, d = p.d, w = Math.sin(p.ph + t * 1.4);
-    if (x < 45) return 449 + (d - .5) * 6;
-    if (x < 150) return lerp(445, 224, (x - 45) / 105) + (d - .5) * 8;
-    if (x < 165) return lerp(224, 236, (x - 150) / 15);
-    const inTank = (o, b, e) => { const edge = Math.min(x - o.x0, o.x1 - x); const deep = lerp(o.lv + 6, b - 8, d); return edge < e ? lerp(o.lv + 4, deep, edge / e) : deep; };
-    if (x < 265) return inTank(T.screen, 326, 10) + w;
-    if (x < 285) return lerp(T.screen.lv + 3, T.grit.lv + 3, (x - 265) / 20);
-    if (x < 375) return inTank(T.grit, 300, 14) + w * 2;
-    if (x < 400) return lerp(T.grit.lv + 3, T.prim.lv + 3, (x - 375) / 25);
-    if (x < 570) return inTank(T.prim, 350, 22) + w;
-    if (x < 600) return lerp(T.prim.lv + 3, T.anox.lv + 4, (x - 570) / 30);
-    if (x < 960) return inTank({ x0: 600, x1: 960, lv: 250 }, 462, 16) + w * (x > 724 ? 7 * fx.ai : 3);
-    if (x < 1080) return x < 1068 ? 264 + (d - .5) * 6 : lerp(264, 300, (x - 1068) / 12);
-    if (x < 1170) { const u = (x - 1080) / 90; return lerp(300 + (d - .5) * 20, T.clar.lv + 4, Math.pow(u, .7)); }
-    if (x < 1195) return lerp(T.clar.lv + 2, T.eff.lv + 3, (x - 1170) / 25);
-    if (x < 1290) return inTank(T.eff, 352, 10) + w * .6;
-    if (x < 1310) return lerp(T.eff.lv + 3, 312, (x - 1290) / 20);
-    return lerp(312, riverBed(x) - 14, d * .9) + w * 3;
-  }
-  function flowSpeed(x) {
-    if (x < 165) return 70; if (x < 285) return 60; if (x < 400) return x < 375 ? 46 : 70;
-    if (x < 600) return x < 570 ? 26 : 70; if (x < 960) return 24; if (x < 1080) return 80; if (x < 1170) return 26;
-    if (x < 1310) return 55; return 34;
-  }
-  function flowSprite(x) { return x < 400 ? SP.raw : x < 600 ? SP.grey : x < 1080 ? SP.tan : x < 1170 ? SP.mid : x < 1300 ? SP.clean : SP.river; }
-  function seed() {
-    flow = []; for (let i = 0; i < N.flow; i++) flow.push({ x: -40 + R() * 1680, d: R(), ph: R() * 6.28, r: R() * .8 + .7 });
-    debris = []; for (let i = 0; i < 9; i++) debris.push({ x: -40 + R() * 200, y: 448, st: 0, u: 0, d: R(), ph: R() * 6 });
-    grit = []; for (let i = 0; i < 26; i++) grit.push(newGrit(true));
-    gritB = []; for (let i = 0; i < 22; i++) gritB.push({ x: 363 + R() * 8, y: lerp(T.grit.lv, 395, R()), v: 40 + R() * 30, ph: R() * 6 });
-    prim = []; for (let i = 0; i < 46; i++) prim.push(newPrim(true));
-    scum = []; for (let i = 0; i < 8; i++) scum.push({ x: 405 + R() * 145, ph: R() * 6 });
-    anF = []; for (let i = 0; i < 46; i++) anF.push({ a: R() * 6.28, rx: 12 + R() * 44, ry: 30 + R() * 74, w: .25 + R() * .25, r: R() * 1.4 + 1.6 });
-    n2 = []; for (let i = 0; i < 9; i++) n2.push({ x: 610 + R() * 100, y: lerp(T.anox.lv, 460, R()), v: 12 + R() * 10 });
-    aerB = []; for (let i = 0; i < N.aerB; i++) aerB.push(newBub(true));
-    aerF = []; for (let i = 0; i < N.aerF; i++) aerF.push({ x: 730 + R() * 225, y: lerp(T.aer.lv + 6, 460, R()), ph: R() * 6, r: R() * 1.4 + 1.6 });
-    clF = []; for (let i = 0; i < 54; i++) clF.push(newCl(true));
-    digP = []; for (let i = 0; i < 34; i++) digP.push({ a: R() * 6.28, k: .2 + R() * .7, w: .12 + R() * .1, r: R() * 1.2 + 1.4 });
-    digG = []; for (let i = 0; i < 16; i++) digG.push({ x: (R() - .5) * 110, y: lerp(560, 740, R()), v: 10 + R() * 12 });
-    fish = []; for (let i = 0; i < 3; i++) fish.push({ x: 1340 + R() * 240, y: 360 + R() * 70, dir: R() < .5 ? 1 : -1, ph: R() * 6, sp: 10 + R() * 8 });
-    kelp = []; for (let i = 0; i < 9; i++) kelp.push({ x: 1330 + i * 32 + R() * 14, h: 30 + R() * 46, ph: R() * 6 });
-  }
-  function newGrit(init) { return { x: 296 + R() * 72, y: init ? lerp(T.grit.lv + 4, 430, R()) : T.grit.lv + 4 + R() * 30, vy: 26 + R() * 22, st: 0, r: R() * .8 + 1.1 }; }
-  function newPrim(init) { return { x: 412 + R() * 150, y: init ? lerp(T.prim.lv + 4, 430, R()) : T.prim.lv + 4 + R() * 20, vy: 9 + R() * 9, st: 0, r: R() * 1 + 1.4 }; }
-  function newBub(init) { const n = Math.floor(R() * 15); return { x: 736 + n * 15 + (R() - .5) * 5, y: init ? lerp(T.aer.lv, 462, R()) : 462, v: 55 + R() * 55, ph: R() * 6, r: R() * .8 + .9 }; }
-  function newCl(init) { const s = R() < .5 ? -1 : 1; return { x: 1080 + s * R() * 4, y: init ? 300 + R() * 120 : 302, vx: s * (8 + R() * 20), vy: 7 + R() * 9, st: 0, r: R() * 1.2 + 1.5 }; }
-
-  /* pipes: polyline, sprite, speed, spacing, radius */
-  const PIPES = [
-    { id: 'ras', p: [[1080, 478], [1080, 505], [612, 505], [612, 466]], s: 'tan', v: () => 52 * (.7 + .3 * fx.qf), gap: 22, r: 4.4, w: 5 },
-    { id: 'ir', p: [[948, 452], [948, 490], [632, 490], [632, 466]], s: 'vio', v: () => 85, gap: 18, r: 4, w: 4 },
-    { id: 'was', p: [[1050, 505], [1050, 545], [540, 545], [540, 590]], s: 'brown', v: () => 30, gap: 46, r: 3.8, w: 3 },
-    { id: 'ps', p: [[430, 470], [430, 545], [505, 545], [505, 590]], s: 'brown', v: () => 26, gap: 40, r: 3.8, w: 3 },
-    { id: 'ml', p: [[958, 264], [1080, 264], [1080, 300]], s: 'tan', v: () => 0, gap: 1, r: 0, w: 7 },
-    { id: 'th', p: [[470, 622], [396, 622]], s: 'brown', v: () => 22, gap: 26, r: 4, w: 4 },
-    { id: 'gas', p: [[310, 538], [310, 522], [170, 522], [170, 640]], s: 'gold', v: () => 46, gap: 20, r: 4, w: 3.5 },
-    { id: 'gas2', p: [[126, 712], [112, 712]], s: 'gold', v: () => 30, gap: 10, r: 3.5, w: 3.5 },
-    { id: 'pow', p: [[64, 758], [64, 768], [830, 768], [830, 680]], s: 'grn', v: () => 150, gap: 34, r: 4, w: 1.6 },
-    { id: 'heat', p: [[112, 735], [230, 735]], s: 'orange', v: () => 40, gap: 22, r: 4, w: 3 },
-    { id: 'air', p: [[830, 600], [830, 476]], s: 'air', v: () => 110 * fx.ai, gap: 16, r: 3.6, w: 4 },
-    { id: 'dg', p: [[392, 706], [600, 716]], s: 'brown', v: () => 18, gap: 30, r: 3.6, w: 3.5 },
-    { id: 'grt', p: [[292, 437], [292, 146]], s: 'grit', v: () => 60, gap: 34, r: 2.6, w: 3 }
+  /* ---------------- labels ---------------- */
+  const LBL = [
+    { p: [-51.5, 6.6, 0], t: 'Screw lift', st: [1], ov: 1, n: 1 }, { p: [-42.6, 5.4, 0], t: 'Fine screens', st: [1], ov: 1 },
+    { p: [-42.5, 2.4, 4.6], t: 'Screenings skip', st: [1] }, { p: [-33.5, 4.6, 0], t: 'Grit', st: [2], ov: 1, n: 2 },
+    { p: [-29.2, 2.2, 4.6], t: 'Grit washer → reuse', st: [2] }, { p: [-34, 1.2, -1.7], t: 'Air roll', st: [2] },
+    { p: [-20, 5, 0], t: 'Primary clarifier', st: [3], ov: 1, n: 3 }, { p: [-20, 1.2, 4], t: 'Primary sludge', st: [3] },
+    { p: [-5.6, 5, 0], t: 'Anoxic', st: [4], ov: 1, n: 4 }, { p: [-7.5, 1.9, -2.6], t: 'Mixer', st: [4] },
+    { p: [8.4, 5.2, 0], t: 'Aerobic', st: [5], ov: 1, n: 5 }, { p: [10, .9, 3], t: 'Fine-bubble diffusers', st: [5] },
+    { p: [6, 4.6, -16.5], t: 'Blowers', st: [5, 8], ov: 1 }, { p: [11, 5.2, -6], t: 'Air', st: [5] },
+    { p: [4, 1, 6.8], t: 'Internal recycle · nitrate', st: [4, 5] }, { p: [10, 1, -9.2], t: 'Return sludge', st: [4, 6] },
+    { p: [30, 5, 0], t: 'Secondary clarifier', st: [6], ov: 1, n: 6 }, { p: [30, 1.4, 6.6], t: 'Sludge blanket', st: [6] },
+    { p: [8, 1, -11.8], t: 'Surplus sludge → thickening', st: [6] },
+    { p: [43.5, 4.4, 0], t: 'Effluent', st: [7], ov: 1, n: 7 }, { p: [43.5, 3.4, -3.6], t: 'Online analysers', st: [7] },
+    { p: [63, 1.6, 12], t: 'River', st: [7], ov: 1 },
+    { p: [-30, 18.6, -26], t: 'Digester', st: [8], ov: 1, n: 8 }, { p: [-42, 5.8, -24], t: 'Gas holder', st: [8] },
+    { p: [-52, 4.2, -20.5], t: 'CHP engine', st: [8] }, { p: [-14, 4.2, -22], t: 'Thickening', st: [8] },
+    { p: [-1, 3.6, -26], t: 'Dewatering', st: [8] }, { p: [-37, 11, -25], t: 'Biogas', st: [8] },
+    { p: [-22, 1, -15], t: 'Power → blowers', st: [8] }, { p: [-41, 2, -30], t: 'Heat → digester', st: [8] }
   ];
-  PIPES.forEach(pp => { pp.L = 0; pp.seg = []; for (let i = 1; i < pp.p.length; i++) { const a = pp.p[i - 1], b = pp.p[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); pp.seg.push([a, b, l]); pp.L += l; } pp.o = 0; });
-  function along(pp, d) { for (const [a, b, l] of pp.seg) { if (d <= l) { const k = d / l; return [lerp(a[0], b[0], k), lerp(a[1], b[1], k)]; } d -= l; } const e = pp.p[pp.p.length - 1]; return [e[0], e[1]]; }
-
-  /* ---------- drawing helpers ---------- */
-  const px = n => n / cam.s;
-  function water(path, x0, x1, lv, bot, c0, c1, amp) {
-    g.save(); path(); g.clip();
-    const gr = g.createLinearGradient(0, lv, 0, bot); gr.addColorStop(0, c0); gr.addColorStop(1, c1);
-    g.fillStyle = gr; g.beginPath(); g.moveTo(x0 - 4, bot + 60); g.lineTo(x0 - 4, lv);
-    for (let x = x0 - 4; x <= x1 + 4; x += 5) g.lineTo(x, lv + Math.sin(x * .09 + t * 2.2) * (amp || 1) + Math.sin(x * .031 - t * 1.3) * .8);
-    g.lineTo(x1 + 4, bot + 60); g.closePath(); g.fill();
-    // surface sheen
-    g.strokeStyle = 'rgba(200,240,255,.35)'; g.lineWidth = px(1.1); g.beginPath();
-    for (let x = x0; x <= x1; x += 5) { const y = lv + Math.sin(x * .09 + t * 2.2) * (amp || 1) + Math.sin(x * .031 - t * 1.3) * .8; x === x0 ? g.moveTo(x, y) : g.lineTo(x, y); }
-    g.stroke(); g.restore();
+  LBL.forEach(l => {
+    const el = document.createElement('div'); el.className = 'wx-lb' + (l.n ? ' wx-main' : '');
+    el.innerHTML = (l.n ? `<b>${l.n}</b>` : '') + l.t; lbsEl.appendChild(el); l.el = el; l.v = new THREE.Vector3(...l.p); l.w = 0; l.on = false;
+  });
+  let blocks = [];
+  function measureBlocks() {
+    const r = box.getBoundingClientRect();
+    blocks = ['.wx-clock', '#wx-wx'].map(s => box.parentElement.querySelector(s)).filter(Boolean).map(e => { const b = e.getBoundingClientRect(); return { l: b.left - r.left - 8, r: b.right - r.left + 8, t: b.top - r.top - 8, b: b.bottom - r.top + 8 }; }).filter(b => b.t < H && b.b > 0 && b.l < W);
+    LBL.forEach(l => { l.w = l.el.offsetWidth || l.t.length * 7 + 22; });
   }
-  function glassOver(path, x0, y0, x1, y1, hi) {
-    g.save(); path();
-    const sh = g.createLinearGradient(x0, 0, x1, 0);
-    sh.addColorStop(0, 'rgba(255,255,255,.10)'); sh.addColorStop(.08, 'rgba(255,255,255,.025)'); sh.addColorStop(.85, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(255,255,255,.05)');
-    g.fillStyle = sh; g.fill();
-    const st = g.createLinearGradient(0, y0, 0, y1); st.addColorStop(0, `rgba(255,255,255,${hi ? .75 : .42})`); st.addColorStop(1, `rgba(255,255,255,${hi ? .3 : .1})`);
-    g.strokeStyle = st; g.lineWidth = px(hi ? 1.6 : 1.1); g.stroke();
-    if (hi) { g.shadowColor = 'rgba(94,231,255,.7)'; g.shadowBlur = 18; g.strokeStyle = 'rgba(94,231,255,.35)'; g.stroke(); g.shadowBlur = 0; }
-    g.restore();
-    g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = px(1.2); g.beginPath(); g.moveTo(x0 + 6, y0 + .5); g.lineTo(x1 - 6, y0 + .5); g.stroke();
-  }
-  function pipeBase(pp) {
-    g.lineCap = 'round'; g.lineJoin = 'round';
-    g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = pp.w + 4; g.beginPath(); pp.p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke();
-    g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = px(.8); g.stroke();
-  }
-  function pipePulses(pp, dt) {
-    const v = pp.v(); if (!pp.r) return;
-    pp.o = (pp.o + v * dt) % pp.gap;
-    for (let d = pp.o; d < pp.L; d += pp.gap) { const [x, y] = along(pp, d); glow(SP[pp.s], x, y, pp.r * 2.4, .85); }
-  }
-  function fan(x, y, r, a, n, col) {
-    g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = col;
-    for (let i = 0; i < n; i++) { g.rotate(6.2832 / n); g.beginPath(); g.ellipse(r * .5, 0, r * .48, r * .17, 0, 0, 6.2832); g.fill(); }
-    g.restore();
-  }
-  const placed = [];
-  function tag(x, y, txt, n, strong) {
-    const X = sxp(x), Y = syp(y); if (X < -80 || X > W + 80 || Y < -20 || Y > H + 20) return;
-    if (!mob && stage && X < 372 && Y > 50) return; // hidden behind the info card
-    if (clockR && X > clockR.l - 60 && X < clockR.r + 60 && Y > clockR.t - 14 && Y < clockR.b + 14) return; // keep labels clear of the clock
-    g.font = `600 ${strong ? 12 : 11}px ${FONT}`; const w = g.measureText(txt).width;
-    const showTxt = cam.s > (mob ? .52 : .5);
-    if (!showTxt && !n) return;
-    const bw = showTxt ? w + (n ? 30 : 16) : 20, bh = 20, bx = clamp(X - bw / 2, 6, W - bw - 6); let by = Y - bh / 2;
-    const hit = yy => placed.some(q => bx < q.x + q.w + 4 && bx + bw + 4 > q.x && yy < q.y + q.h + 3 && yy + bh + 3 > q.y);
-    let tries = 0; while (hit(by) && tries < 3) { by -= bh + 4; tries++; }
-    if (hit(by)) return; placed.push({ x: bx, y: by, w: bw, h: bh }); const TY = by + bh / 2;
-    g.fillStyle = strong ? 'rgba(255,255,255,.14)' : 'rgba(255,255,255,.07)'; g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 1;
-    g.beginPath(); g.roundRect ? g.roundRect(bx, by, bw, bh, 10) : g.rect(bx, by, bw, bh); g.fill(); g.stroke();
-    g.textBaseline = 'middle'; g.textAlign = 'left';
-    if (n) { g.fillStyle = 'rgba(94,231,255,.95)'; g.font = `700 10px ${FONT}`; g.fillText(String(n), showTxt ? bx + 8 : bx + 7, TY + .5); }
-    if (showTxt) { g.fillStyle = strong ? '#fff' : 'rgba(245,245,247,.8)'; g.font = `600 ${strong ? 12 : 11}px ${FONT}`; g.fillText(txt, bx + (n ? 22 : 8), TY + .5); }
-  }
-
-  /* ---------- frame ---------- */
-  let last = 0, running = false, raf = 0, frames = 0, prevCam = { cx: 0, cy: 0 };
-  function step(ms) {
-    raf = requestAnimationFrame(step);
-    const dt = Math.min(.05, last ? (ms - last) / 1000 : .016); last = ms;
-    if (playing && now > holdUntil) { dwell += dt; if (dwell > DW(stage)) pick((stage + 1) % STAGES.length, false); }
-    $('wx-prog').style.width = (playing && now > holdUntil ? clamp(dwell / DW(stage), 0, 1) * 100 : 0) + '%';
-    draw(dt);
-  }
-  function draw(dt) {
-    now += dt; t += dt; frames++;
-    model(dt);
-    const ck = 1 - Math.exp(-dt * 2.4);
-    if (dt) { cam.s = Math.exp(lerp(Math.log(cam.s), Math.log(tgt.s), ck)); cam.cx = lerp(cam.cx, tgt.cx, ck); cam.cy = lerp(cam.cy, tgt.cy, ck); cam.sx = lerp(cam.sx, tgt.sx, ck); cam.sy = lerp(cam.sy, tgt.sy, ck); }
-
-    // ---- background (screen space)
-    g.setTransform(DPR, 0, 0, DPR, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
-    g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
-    const neb = g.createRadialGradient(W * .5, H * .15, 0, W * .5, H * .15, W * .7);
-    neb.addColorStop(0, 'rgba(41,151,255,.10)'); neb.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = neb; g.fillRect(0, 0, W, H);
-    for (const s of stars) {
-      const x = ((s.x - (cam.cx - 800) * s.z * .06) % W + W) % W, y = ((s.y - (cam.cy - 446) * s.z * .06) % H + H) % H;
-      g.globalAlpha = (.25 + .35 * Math.sin(t * .8 + s.p)) * s.z + .08; g.fillStyle = '#cfe8ff'; g.fillRect(x, y, s.r, s.r);
-    }
-    g.globalAlpha = 1;
-
-    // ---- world
-    g.setTransform(DPR * cam.s, 0, 0, DPR * cam.s, DPR * (cam.sx - cam.cx * cam.s), DPR * (cam.sy - cam.cy * cam.s));
-    // floor
-    const fl = g.createLinearGradient(0, FLOOR, 0, FLOOR + 60); fl.addColorStop(0, 'rgba(94,231,255,.10)'); fl.addColorStop(1, 'rgba(94,231,255,0)');
-    g.fillStyle = fl; g.fillRect(-400, FLOOR, 2400, 60);
-    g.strokeStyle = 'rgba(94,231,255,.35)'; g.lineWidth = px(1); g.beginPath(); g.moveTo(-400, FLOOR); g.lineTo(1300, FLOOR); g.stroke();
-    // structural columns (faint)
-    g.strokeStyle = 'rgba(255,255,255,.045)'; g.lineWidth = px(1);
-    [[200, 330], [250, 330], [380, 420], [575, 420], [605, 470], [955, 470], [1000, 410], [1160, 410], [1205, 360], [1285, 360]].forEach(([x, y]) => { g.beginPath(); g.moveTo(x, y); g.lineTo(x, FLOOR); g.stroke(); });
-
-    const foc = stage ? STAGES[stage].k : '';
-    // pipes (base)
-    PIPES.forEach(pipeBase);
-
-    /* --- 1. sewer + screw lift --- */
-    g.save();
-    rr(-80, 438, 128, 22, 11); g.fillStyle = 'rgba(176,146,102,.14)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = px(1); g.stroke();
-    g.restore();
-    { const ax = 45, ay = 448, bx = 152, by = 222, L = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / L, uy = (by - ay) / L, nx = -uy, ny = ux;
-      g.save(); g.lineCap = 'round';
-      g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 26; g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke();
-      g.strokeStyle = 'rgba(176,146,102,.22)'; g.lineWidth = 16; g.stroke();
-      g.strokeStyle = 'rgba(255,255,255,.3)'; g.lineWidth = px(1); g.beginPath(); g.moveTo(ax + nx * 13, ay + ny * 13); g.lineTo(bx + nx * 13, by + ny * 13); g.moveTo(ax - nx * 13, ay - ny * 13); g.lineTo(bx - nx * 13, by - ny * 13); g.stroke();
-      // helix flights moving up
-      const ph = (t * .55 * fx.qf) % 1;
-      for (let i = 0; i < 16; i++) { const u = (i + ph) / 16, cx = ax + (bx - ax) * u, cy = ay + (by - ay) * u;
-        g.strokeStyle = `rgba(220,235,255,${.18 + .22 * Math.sin(u * Math.PI)})`; g.lineWidth = px(1.3);
-        g.beginPath(); g.moveTo(cx + nx * 11 - ux * 3, cy + ny * 11 - uy * 3); g.lineTo(cx - nx * 11 + ux * 3, cy - ny * 11 + uy * 3); g.stroke(); }
-      // drive motor at top
-      rr(bx - 4, by - 22, 26, 16, 5); g.fillStyle = 'rgba(255,255,255,.08)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.3)'; g.stroke();
-      g.restore();
-      // trough into screen channel
-      g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = px(1); g.beginPath(); g.moveTo(150, 230); g.lineTo(166, 236); g.stroke();
-    }
-
-    /* --- water bodies --- */
-    water(P.screen, 165, 265, T.screen.lv, 330, 'rgba(150,120,80,.30)', 'rgba(120,95,60,.38)');
-    water(P.grit, 285, 375, T.grit.lv, 440, 'rgba(150,122,84,.28)', 'rgba(130,105,70,.36)', 1.6);
-    water(P.prim, 400, 570, T.prim.lv, 470, 'rgba(140,128,108,.24)', 'rgba(120,90,55,.40)');
-    water(P.bio, 600, 960, T.aer.lv, 470, 'rgba(165,115,62,.30)', 'rgba(120,80,40,.42)', 1.8);
-    { // clarifier: clear top, sludge blanket bottom
-      g.save(); P.clar(); g.clip();
-      const gr = g.createLinearGradient(0, T.clar.lv, 0, 478); gr.addColorStop(0, 'rgba(110,190,220,.20)'); gr.addColorStop(.42, 'rgba(110,170,190,.16)'); gr.addColorStop(.62, 'rgba(160,110,60,.30)'); gr.addColorStop(1, 'rgba(130,80,35,.55)');
-      g.fillStyle = gr; g.fillRect(985, T.clar.lv, 190, 230); g.restore();
-      water(P.clar, 990, 1170, T.clar.lv, 300, 'rgba(120,200,235,.0)', 'rgba(0,0,0,0)', .8);
-    }
-    water(P.eff, 1195, 1290, T.eff.lv, 360, 'rgba(110,205,245,.22)', 'rgba(60,160,230,.28)', .8);
-    // river
-    { g.save(); g.beginPath(); g.moveTo(1296, 290); g.lineTo(1296, 470); for (let x = 1296; x <= 1640; x += 8) g.lineTo(x, riverBed(x)); g.lineTo(1640, 290); g.closePath(); g.clip();
-      const gr = g.createLinearGradient(0, 300, 0, 500); gr.addColorStop(0, 'rgba(70,170,230,.26)'); gr.addColorStop(1, 'rgba(20,70,120,.40)');
-      g.fillStyle = gr; g.beginPath(); g.moveTo(1296, 520); for (let x = 1296; x <= 1640; x += 6) g.lineTo(x, 300 + Math.sin(x * .05 + t * 1.6) * 2 + Math.sin(x * .013 - t) * 1.5); g.lineTo(1640, 520); g.closePath(); g.fill();
-      // light shafts
-      g.globalCompositeOperation = 'lighter';
-      for (let i = 0; i < 5; i++) { const x = 1330 + i * 62 + Math.sin(t * .3 + i) * 10; const lg = g.createLinearGradient(0, 300, 0, 480); lg.addColorStop(0, 'rgba(140,220,255,.10)'); lg.addColorStop(1, 'rgba(140,220,255,0)'); g.fillStyle = lg; g.beginPath(); g.moveTo(x, 300); g.lineTo(x + 18, 300); g.lineTo(x + 46, 480); g.lineTo(x + 20, 480); g.closePath(); g.fill(); }
-      g.restore();
-      g.strokeStyle = 'rgba(160,140,110,.45)'; g.lineWidth = px(1.2); g.beginPath(); for (let x = 1300; x <= 1640; x += 8) x === 1300 ? g.moveTo(x, riverBed(x)) : g.lineTo(x, riverBed(x)); g.stroke();
-      g.strokeStyle = 'rgba(200,240,255,.45)'; g.lineWidth = px(1); g.beginPath(); for (let x = 1300; x <= 1640; x += 6) { const y = 300 + Math.sin(x * .05 + t * 1.6) * 2 + Math.sin(x * .013 - t) * 1.5; x === 1300 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke();
-      // kelp
-      for (const k of kelp) { const b = riverBed(k.x); g.strokeStyle = 'rgba(110,220,170,.38)'; g.lineWidth = px(1.6); g.beginPath(); g.moveTo(k.x, b); g.quadraticCurveTo(k.x + Math.sin(t + k.ph) * 9, b - k.h * .55, k.x + Math.sin(t * 1.2 + k.ph) * 12, b - k.h); g.stroke(); }
-    }
-    // digester / lower-tier bodies (fills)
-    { g.save(); P.dig(); const gr = g.createRadialGradient(285, 610, 10, 310, 650, 120); gr.addColorStop(0, 'rgba(150,100,55,.42)'); gr.addColorStop(1, 'rgba(70,40,15,.55)'); g.fillStyle = gr; g.fill(); g.restore(); }
-
-    // ---- additive particles
-    g.globalCompositeOperation = 'lighter';
-    // flow
-    for (const p of flow) {
-      p.x += flowSpeed(p.x) * fx.qf * dt; p.ph += dt * .6;
-      if (p.x > 1640) { p.x = -60 - R() * 30; p.d = R(); }
-      const y = streamY(p);
-      glow(flowSprite(p.x), p.x, y, 3.2 * p.r, p.x > 1080 && p.x < 1300 ? .55 : .7);
-    }
-    // debris → bar screen → rake → skip
-    const rakeU = (t % 6) / 6 < .82 ? ((t % 6) / 6) / .82 : 1 - ((t % 6) / 6 - .82) / .18;
-    for (const d of debris) {
-      if (d.st === 0) { d.x += flowSpeed(d.x) * fx.qf * dt; const y = streamY({ x: d.x, d: d.d, ph: d.ph }); d.y = y; if (d.x > 190 + (328 - y) / 190 * 50 - 2 && d.x > 175) { d.st = 1; d.u = (328 - y) / 190; } }
-      else if (d.st === 1) { if (rakeU > d.u - .02 && rakeU < d.u + .08) d.u = Math.min(1, rakeU + .02); d.x = lerp(190, 240, d.u) - 2; d.y = lerp(328, 138, d.u); if (d.u >= .99) d.st = 2; }
-      else { d.y += 60 * dt; d.x = lerp(d.x, 266, .05); if (d.y > 186) { d.st = 0; d.x = -60 - R() * 80; d.d = R(); } }
-      glow(SP.debris, d.x, d.y, 4.6, .9);
-    }
-    // grit chamber: air roll on right wall, grit settles to trough, airlift to classifier
-    for (const b of gritB) { b.y -= b.v * dt; b.ph += dt * 3; if (b.y < T.grit.lv + 2) { b.y = 395; b.x = 363 + R() * 8; } glow(SP.air, b.x + Math.sin(b.ph) * 2, b.y, 3, .55); }
-    for (const p of grit) {
-      if (p.st === 0) { p.y += p.vy * dt; p.x -= 10 * dt + Math.sin(p.y * .05 + t) * 4 * dt; const f = floorG(p.x); if (p.y >= f - 2) { p.y = f - 2; p.st = 1; } }
-      else { p.x -= 22 * dt; p.y = floorG(p.x) - 2; if (p.x < 292) Object.assign(p, newGrit(false)); }
-      glow(SP.grit, p.x, p.y, 3.4 * p.r, .8);
-    }
-    // primary clarifier: settling + hopper + scum
-    for (const p of prim) {
-      if (p.st === 0) { p.y += p.vy * dt; p.x += (Math.sin(t * .5 + p.y * .03) * 3 + (p.y > 380 ? -6 : 2)) * dt; const f = floorP(p.x); if (p.y >= f - 3) { p.y = f - 3; p.st = 1; } }
-      else { p.x += (430 - p.x) * dt * .8; p.y = floorP(p.x) - 3; if (Math.abs(p.x - 430) < 4) Object.assign(p, newPrim(false)); }
-      glow(SP.brown, p.x, p.y, 3.4 * p.r, .78);
-    }
-    const skimX = 404 + ((t * 18) % 150);
-    for (const s of scum) { s.x += 4 * dt; if (Math.abs(s.x - skimX) < 6) s.x = skimX + 4; if (s.x > 553) s.x = 405 + R() * 20; glow(SP.tan, s.x, T.prim.lv + 1.5 + Math.sin(t * 2 + s.ph) * .6, 3, .7); }
-    // anoxic: mixer circulation, flocs, sparse N2
-    for (const f of anF) { f.a += f.w * dt * 1.4; const x = 660 + Math.cos(f.a) * f.rx, y = 360 + Math.sin(f.a) * f.ry; glow(SP.tan, x, clamp(y, T.anox.lv + 6, 462), 3.2 * f.r, .82); }
-    for (const b of n2) { b.y -= b.v * dt; if (b.y < T.anox.lv + 2) { b.y = 455; b.x = 610 + R() * 100; } glow(SP.white, b.x + Math.sin(t * 2 + b.x) * 1.5, b.y, 1.8, .35); }
-    // aerobic: diffusers + bubble plumes + flocs
-    for (let i = 0; i < 15; i++) glow(SP.cy, 736 + i * 15, 463, 5 + 2 * fx.ai, .35 + .2 * Math.sin(t * 4 + i));
-    for (const b of aerB) { b.y -= b.v * (.6 + .5 * fx.ai) * dt; b.ph += dt * 4; if (b.y < T.aer.lv + 3) { glow(SP.white, b.x, T.aer.lv + 1, 4, .35); Object.assign(b, newBub(false)); } glow(SP.air, b.x + Math.sin(b.ph) * 2.2, b.y, 2.4 * b.r, .62); }
-    for (const f of aerF) {
-      f.x += (16 * Math.sin((f.y - 250) / 38 + t * .6 + f.ph) + 6) * dt * (.7 + .4 * fx.ai);
-      f.y += (16 * Math.cos((f.x - 700) / 46 + t * .5) - 2) * dt * (.7 + .4 * fx.ai);
-      if (f.x > 955) f.x = 730; if (f.x < 728) f.x = 954; f.y = clamp(f.y, T.aer.lv + 6, 460);
-      glow(SP.tan, f.x, f.y, 3.3 * f.r, .82);
-    }
-    // secondary clarifier: flocs leave the feed well, settle into blanket, slide to hopper
-    for (const p of clF) {
-      if (p.st === 0) { p.x += p.vx * dt; p.vx *= (1 - dt * .5); p.y += p.vy * dt; p.vy += dt * 2; if (p.x < 996) { p.x = 996; p.vx = 0; } if (p.x > 1164) { p.x = 1164; p.vx = 0; } const f = floorC(p.x); if (p.y >= f - 3) { p.y = f - 3; p.st = 1; } }
-      else { const dir = p.x < 1080 ? 1 : -1; p.x += dir * 24 * dt; p.y = floorC(p.x) - 3; if (Math.abs(p.x - 1080) < 4) Object.assign(p, newCl(false)); }
-      glow(SP.tan, p.x, p.y, 3.2 * p.r, .8);
-    }
-    // effluent sparkles + probe LED
-    for (let i = 0; i < 10; i++) { const a = Math.max(0, Math.sin(t * 2 + i * 2.1)); glow(SP.white, 1200 + 85 * ((i * .618) % 1), T.eff.lv + 8 + 80 * ((i * .382) % 1), 3.5, a * .45); }
-    glow(SP.grn, 1240, 318, 7, .6 + .4 * Math.sin(t * 3));
-    // fish
-    for (const f of fish) { f.x += f.dir * f.sp * dt; f.ph += dt * 6; if (f.x > 1600) f.dir = -1; if (f.x < 1330) f.dir = 1; const y = f.y + Math.sin(t * .7 + f.ph * .1) * 6;
-      glow(SP.cy, f.x, y, 9, .5); g.globalCompositeOperation = 'source-over'; g.fillStyle = 'rgba(170,235,255,.55)'; g.beginPath(); g.ellipse(f.x, y, 7, 2.6, 0, 0, 6.2832); g.fill();
-      g.beginPath(); g.moveTo(f.x - f.dir * 6, y); g.lineTo(f.x - f.dir * 11, y - 3 + Math.sin(f.ph)); g.lineTo(f.x - f.dir * 11, y + 3 + Math.sin(f.ph)); g.closePath(); g.fill(); g.globalCompositeOperation = 'lighter'; }
-    // digester: mixing loop, gas bubbles to dome, heating coil
-    for (const p of digP) { p.a += p.w * dt; const x = 310 + Math.cos(p.a) * 70 * p.k, y = 655 + Math.sin(p.a) * 92 * p.k; glow(SP.brown, x, y, 3.2 * p.r, .8); }
-    for (const b of digG) { b.y -= b.v * dt; const half = 85 * Math.sqrt(Math.max(0, 1 - ((b.y - 650) / 110) ** 2)) - 6; if (b.y < 552) { b.y = 735; b.x = (R() - .5) * 110; } glow(SP.gold, 310 + clamp(b.x, -half, half), b.y, 3.2, .7); }
-    for (let i = 0; i < 7; i++) glow(SP.orange, 250 + i * 20, 742 - Math.abs(i - 3) * 4, 6, .28 + .15 * Math.sin(t * 2 + i));
-    // pipe pulses
-    PIPES.forEach(pp => pipePulses(pp, dt));
-    // mixed-liquor feed + RAS entry glow
-    glow(SP.tan, 612, 462, 10, .35); glow(SP.vio, 632, 462, 9, .35);
-
-    // ---- glass + equipment (on top)
-    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
-    glassOver(P.screen, 165, 205, 265, 330, foc === 'Lift & screens');
-    glassOver(P.grit, 285, 205, 375, 440, foc === 'Grit');
-    glassOver(P.prim, 400, 205, 570, 470, foc === 'Primary');
-    glassOver(P.bio, 600, 205, 960, 470, foc === 'Anoxic' || foc === 'Aerobic');
-    glassOver(P.clar, 990, 205, 1170, 478, foc === 'Clarifier');
-    glassOver(P.eff, 1195, 225, 1290, 360, foc === 'Effluent');
-    // bar screen bars + rake + skip
-    g.strokeStyle = 'rgba(230,220,200,.5)'; g.lineWidth = px(1);
-    for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(186 + i * 3, 328); g.lineTo(236 + i * 3, 138); g.stroke(); }
-    { const rx = lerp(190, 240, rakeU), ry = lerp(328, 138, rakeU); g.strokeStyle = 'rgba(94,231,255,.9)'; g.lineWidth = px(2); g.beginPath(); g.moveTo(rx - 6, ry); g.lineTo(rx + 20, ry); g.stroke(); }
-    poly([[248, 162], [286, 162], [282, 198], [252, 198]]); g.fillStyle = 'rgba(230,220,205,.10)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = px(1); g.stroke();
-    // grit: classifier box + airlift
-    rr(292, 126, 62, 36, 7); g.fillStyle = 'rgba(200,185,160,.12)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.35)'; g.stroke();
-    // primary: skimmer flight + scum box + baffle
-    g.strokeStyle = 'rgba(94,231,255,.85)'; g.lineWidth = px(2); g.beginPath(); g.moveTo(skimX, T.prim.lv - 6); g.lineTo(skimX, T.prim.lv + 5); g.stroke();
-    rr(553, 230, 15, 18, 3); g.fillStyle = 'rgba(217,162,94,.25)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.3)'; g.lineWidth = px(1); g.stroke();
-    g.strokeStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.moveTo(412, 212); g.lineTo(412, 290); g.stroke();
-    // bioreactor: baffle (opening at mid-depth), mixer, diffuser grid, IR pump
-    g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = px(1.2); g.beginPath(); g.moveTo(722, 205); g.lineTo(722, 330); g.moveTo(722, 395); g.lineTo(722, 470); g.stroke();
-    rr(684, 410, 22, 14, 6); g.fillStyle = 'rgba(255,255,255,.14)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.35)'; g.stroke();
-    { const a = Math.sin(t * 9); g.fillStyle = 'rgba(94,231,255,.7)'; g.beginPath(); g.ellipse(680, 417, 2.4, 12 * Math.abs(a) + 1.5, 0, 0, 6.2832); g.fill(); }
-    g.strokeStyle = 'rgba(94,231,255,.5)'; g.lineWidth = px(1.4); g.beginPath(); g.moveTo(732, 465); g.lineTo(954, 465); g.stroke();
-    rr(940, 440, 16, 14, 4); g.fillStyle = 'rgba(181,156,255,.18)'; g.fill(); g.strokeStyle = 'rgba(181,156,255,.6)'; g.lineWidth = px(1); g.stroke();
-    // clarifier: feed well, weir teeth, scraper
-    rr(1070, 212, 20, 88, 3); g.strokeStyle = 'rgba(255,255,255,.32)'; g.lineWidth = px(1); g.stroke();
-    g.strokeStyle = 'rgba(94,231,255,.55)'; g.beginPath(); for (let x = 994; x < 1166; x += 8) { g.moveTo(x, T.clar.lv - 3); g.lineTo(x + 4, T.clar.lv + 2); g.lineTo(x + 8, T.clar.lv - 3); } g.stroke();
-    { const u = (Math.sin(t * .35) + 1) / 2, sxw = lerp(996, 1164, u); g.strokeStyle = 'rgba(255,210,122,.55)'; g.lineWidth = px(1.6); g.beginPath(); g.moveTo(sxw, floorC(sxw) - 2); g.lineTo(1080, 476); g.stroke(); }
-    // effluent: probe + V-notch
-    g.strokeStyle = 'rgba(255,255,255,.4)'; g.lineWidth = px(1.2); g.beginPath(); g.moveTo(1240, 214); g.lineTo(1240, 312); g.stroke();
-    rr(1232, 204, 16, 12, 3); g.fillStyle = 'rgba(255,255,255,.12)'; g.fill(); g.stroke();
-    // outfall pipe
-    g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = px(1); g.beginPath(); g.moveTo(1290, 258); g.lineTo(1306, 258); g.lineTo(1306, 314); g.stroke();
-    // lower tier equipment
-    { g.save(); P.dig(); g.globalCompositeOperation = 'source-over';
-      const sh = g.createLinearGradient(225, 0, 395, 0); sh.addColorStop(0, 'rgba(255,255,255,.14)'); sh.addColorStop(.15, 'rgba(255,255,255,.02)'); sh.addColorStop(1, 'rgba(255,255,255,.05)'); g.fillStyle = sh; g.fill();
-      g.strokeStyle = foc === 'Sludge & energy' ? 'rgba(255,220,170,.85)' : 'rgba(255,220,170,.42)'; g.lineWidth = px(foc === 'Sludge & energy' ? 1.6 : 1.1); g.stroke(); g.restore();
-      rr(296, 532, 28, 12, 5); g.fillStyle = 'rgba(255,210,122,.25)'; g.fill(); g.strokeStyle = 'rgba(255,210,122,.6)'; g.lineWidth = px(1); g.stroke(); // gas dome
-    }
-    P.hold(); g.fillStyle = 'rgba(255,210,122,.10)'; g.fill(); g.strokeStyle = 'rgba(255,210,122,.45)'; g.lineWidth = px(1.1); g.stroke();
-    P.chp(); g.fillStyle = 'rgba(124,240,176,.07)'; g.fill(); g.strokeStyle = 'rgba(124,240,176,.5)'; g.stroke();
-    fan(65, 717, 22, t * 7, 4, 'rgba(124,240,176,.45)');
-    P.thick(); g.fillStyle = 'rgba(168,112,60,.16)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.35)'; g.stroke();
-    g.save(); P.thick(); g.clip(); g.strokeStyle = 'rgba(217,162,94,.35)'; g.lineWidth = px(1); for (let i = 0; i < 10; i++) { const x = 470 + ((i * 14 + t * 14) % 140); g.beginPath(); g.moveTo(x, 590); g.lineTo(x - 18, 652); g.stroke(); } g.restore();
-    P.dew(); g.fillStyle = 'rgba(168,112,60,.14)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.35)'; g.stroke();
-    g.save(); P.dew(); g.clip(); g.strokeStyle = 'rgba(217,162,94,.3)'; for (let i = 0; i < 9; i++) { const x = 600 + ((i * 11 + t * 60) % 99); g.beginPath(); g.moveTo(x, 690); g.lineTo(x - 10, 740); g.stroke(); } g.restore();
-    poly([[698, 712], [748, 712], [744, 758], [702, 758]]); g.fillStyle = 'rgba(140,90,45,.35)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.3)'; g.stroke();
-    P.blow(); g.fillStyle = 'rgba(94,231,255,.06)'; g.fill(); g.strokeStyle = foc === 'Aerobic' ? 'rgba(94,231,255,.8)' : 'rgba(94,231,255,.4)'; g.lineWidth = px(1.1); g.stroke();
-    fan(805, 640, 22, t * 9 * fx.ai, 5, 'rgba(94,231,255,.45)'); fan(855, 640, 22, -t * 9 * fx.ai, 5, 'rgba(94,231,255,.45)');
-
-    // ---- focus vignette
-    g.setTransform(DPR, 0, 0, DPR, 0, 0);
-    if (stage) {
-      const [x, y, w, h] = STAGES[stage].r; const X = sxp(x), Y = syp(y), Wd = w * cam.s, Hd = h * cam.s;
-      g.fillStyle = 'rgba(0,0,0,.42)'; g.beginPath(); g.rect(0, 0, W, H); g.rect(X + Wd, Y, -Wd, Hd); g.fill('evenodd');
-    }
-    // side fades
-    const vg = g.createLinearGradient(0, 0, W, 0); vg.addColorStop(0, 'rgba(0,0,0,.7)'); vg.addColorStop(.05, 'rgba(0,0,0,0)'); vg.addColorStop(.95, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.7)');
-    g.fillStyle = vg; g.fillRect(0, 0, W, H);
-
-    // ---- labels (screen space)
-    placed.length = 0; tag(1460, 260, 'River', 0, true);
-    tag(90, 118, 'Screw lift', 1); tag(215, 104, 'Screens', 1); tag(323, 104, 'Grit', 2); tag(485, 160, 'Primary clarifier', 3);
-    tag(660, 160, 'Anoxic', 4); tag(842, 160, 'Aerobic', 5); tag(1080, 160, 'Secondary clarifier', 6); tag(1242, 170, 'Effluent', 7);
-    tag(310, 790, 'Digester', 8); tag(170, 790, 'Gas holder'); tag(65, 662, 'CHP'); tag(530, 575, 'Thickening'); tag(830, 700, 'Blowers'); tag(645, 680, 'Dewatering');
-    if (stage === 4) { tag(780, 498, 'Internal recycle (nitrate)'); tag(860, 518, 'Return sludge'); }
-    if (stage === 6) { tag(1080, 520, 'Return sludge →  anoxic'); tag(1010, 560, 'Surplus sludge'); }
-    if (stage === 8) { tag(450, 768 + 12, 'Power to blowers'); tag(240, 510, 'Biogas'); }
-
-    // ---- HUD
-    if (frames % 5 === 0) {
-      $('k-q').firstChild.nodeValue = Math.round(fx.q); $('k-do').firstChild.nodeValue = fx.do.toFixed(1);
-      $('k-nh').firstChild.nodeValue = fx.nh.toFixed(1); $('k-nt').firstChild.nodeValue = fx.nt.toFixed(1);
-      $('k-e').firstChild.nodeValue = fx.e.toFixed(2); $('k-bg').firstChild.nodeValue = Math.round(fx.bg);
-      $('k-es').textContent = 'self-supply ' + Math.round(fx.self) + '%';
-      $('k-qs').textContent = fx.qf > 1.15 ? 'peak hour' : fx.qf < .75 ? 'night low' : 'diurnal pattern';
-      const hh = Math.floor(hour), mm = Math.floor((hour - hh) * 60);
-      $('k-clock').textContent = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
-      $('k-phase').textContent = hour < 6 ? 'Night low flow' : hour < 12 ? 'Morning peak' : hour < 17.5 ? 'Daytime' : hour < 22.5 ? 'Evening peak' : 'Night low flow';
-      $('k-ring').setAttribute('stroke-dashoffset', (94.25 * (1 - hour / 24)).toFixed(2));
-      const sy = v => (27 - (v - 260) / (740 - 260) * 24).toFixed(1);
-      if (!sparkDone) { let d = ''; for (let i = 0; i <= 96; i++) d += (i ? 'L' : 'M') + i + ',' + sy(Qf(i / 4)); $('k-spark').setAttribute('d', d); sparkDone = true; }
-      $('k-dot').setAttribute('cx', (hour / 24 * 96).toFixed(1)); $('k-dot').setAttribute('cy', sy(Qf(hour)));
-      if (stage && frames % 30 === 0) renderFacts();
+  const V = new THREE.Vector3(), placed = [];
+  function updLabels() {
+    placed.length = 0;
+    const cardOn = !mob && stage;
+    const order = LBL.slice().sort((a, b) => (b.n ? 1 : 0) - (a.n ? 1 : 0));
+    for (const l of order) {
+      let show = stage ? l.st.includes(stage) : !!l.ov;
+      if (mob && !stage && !l.n) show = false;
+      let X = 0, Y = 0;
+      if (show) {
+        V.copy(l.v).project(camera);
+        if (V.z > 1 || V.x < -1.05 || V.x > 1.05 || V.y < -1.1 || V.y > 1.1) show = false;
+        X = (V.x * .5 + .5) * W; Y = (-V.y * .5 + .5) * H;
+      }
+      if (show) {
+        const w = l.w || 80, h = 24, x0 = clamp(X - w / 2, 6, W - w - 6), y0 = Y - h - 11;
+        if (cardOn && x0 < 400) show = false;
+        if (show && blocks.some(b => x0 < b.r && x0 + w > b.l && y0 < b.b && y0 + h > b.t)) show = false;
+        if (show && placed.some(q => x0 < q.x + q.w + 4 && x0 + w + 4 > q.x && y0 < q.y + q.h + 3 && y0 + h + 3 > q.y)) show = false;
+        if (show) { placed.push({ x: x0, y: y0, w, h }); l.el.style.transform = `translate3d(${x0.toFixed(1)}px,${y0.toFixed(1)}px,0)`; }
+      }
+      if (show !== l.on) { l.on = show; l.el.classList.toggle('wx-on', show); }
     }
   }
 
-  /* ---------- interaction ---------- */
+  /* ---------------- weather dial + chart ---------------- */
+  const dial = $('wx-dial'), knob = $('wx-knob');
+  const arcPt = (deg, r) => { const a = (deg - 90) * D2R; return [46 + Math.cos(a) * r, 46 + Math.sin(a) * r]; };
+  const arcPath = (a0, a1, r) => { const [x0, y0] = arcPt(a0, r), [x1, y1] = arcPt(a1, r); return `M${x0.toFixed(2)},${y0.toFixed(2)}A${r},${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(2)},${y1.toFixed(2)}`; };
+  $('wx-arc0').setAttribute('d', arcPath(-135, 135, 44));
+  { let s = ''; for (let i = 0; i <= 18; i++) { const a = -135 + i * 15, [x0, y0] = arcPt(a, 39.5), [x1, y1] = arcPt(a, i % 6 ? 37.5 : 35.5); s += `<line x1="${x0.toFixed(2)}" y1="${y0.toFixed(2)}" x2="${x1.toFixed(2)}" y2="${y1.toFixed(2)}" stroke="rgba(255,255,255,${i % 6 ? .18 : .45})" stroke-width="1"/>`; } $('wx-ticks').innerHTML = s; }
+  function setRain(v, user) {
+    rainT = clamp(v, 0, 1); const deg = -135 + rainT * 270;
+    knob.style.transform = `rotate(${deg}deg)`;
+    $('wx-arc').setAttribute('d', rainT > .004 ? arcPath(-135, deg, 44) : '');
+    const name = rainT < .06 ? 'Dry weather' : rainT < .4 ? 'Rain' : rainT < .75 ? 'Heavy rain' : 'Storm';
+    $('wx-wxv').textContent = name;
+    dial.setAttribute('aria-valuenow', Math.round(rainT * 100)); dial.setAttribute('aria-valuetext', name);
+    if (user) holdUntil = Math.max(holdUntil, now + 8);
+    if (reduce || !running) { fx.rain = rainT; model(0); hud(true); renderOnce(); }
+  }
+  let dragging = false;
+  function dialAngle(e) { const b = dial.getBoundingClientRect(); return Math.atan2(e.clientX - (b.left + b.width / 2), -(e.clientY - (b.top + b.height / 2))) / D2R; }
+  dial.addEventListener('pointerdown', e => { dragging = true; dial.setPointerCapture(e.pointerId); dial.style.cursor = 'grabbing'; const a = dialAngle(e); if (a > -150 && a < 150) setRain((clamp(a, -135, 135) + 135) / 270, true); e.preventDefault(); });
+  dial.addEventListener('pointermove', e => { if (!dragging) return; const a = dialAngle(e); if (Math.abs(a) > 160) return; setRain((clamp(a, -135, 135) + 135) / 270, true); });
+  const endDrag = () => { dragging = false; dial.style.cursor = ''; };
+  dial.addEventListener('pointerup', endDrag); dial.addEventListener('pointercancel', endDrag);
+  dial.addEventListener('dblclick', () => setRain(0, true));
+  dial.addEventListener('keydown', e => {
+    const k = e.key, step = e.shiftKey ? .2 : .05;
+    if (k === 'ArrowRight' || k === 'ArrowUp') setRain(rainT + step, true); else if (k === 'ArrowLeft' || k === 'ArrowDown') setRain(rainT - step, true);
+    else if (k === 'Home') setRain(0, true); else if (k === 'End') setRain(1, true); else return; e.preventDefault();
+  });
+  const cy = v => (48 - v / 1600 * 44).toFixed(1);
+  { let d = ''; for (let i = 0; i <= 96; i++) d += (i ? 'L' : 'M') + (i / 96 * 210).toFixed(1) + ',' + cy(Qf(i / 4)); $('wx-cdry').setAttribute('d', d); }
+  let chartRain = -1;
+  function hud(force) {
+    $('k-q').firstChild.nodeValue = Math.round(fx.q); $('k-do').firstChild.nodeValue = fx.do.toFixed(1);
+    $('k-nh').firstChild.nodeValue = fx.nh.toFixed(1); $('k-nt').firstChild.nodeValue = fx.nt.toFixed(1);
+    $('k-e').firstChild.nodeValue = fx.e.toFixed(2); $('k-bg').firstChild.nodeValue = Math.round(fx.bg);
+    $('k-es').textContent = 'self-supply ' + Math.round(fx.self) + '%';
+    $('k-qs').textContent = fx.rain > .25 ? 'rain weather flow' : fx.qf > 1.15 ? 'peak hour' : fx.qf < .75 ? 'night low' : 'diurnal pattern';
+    $('k-nhs').innerHTML = fx.nh < 1.5 ? '<b class="wx-ok">●</b> nitrified' : '<b class="wx-warn">●</b> higher in rain';
+    const hh = Math.floor(hour), mm = Math.floor((hour - hh) * 60);
+    $('k-clock').textContent = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
+    $('k-phase').textContent = fx.rain > .25 ? 'Rain weather' : hour < 6 ? 'Night low flow' : hour < 12 ? 'Morning peak' : hour < 17.5 ? 'Daytime' : hour < 22.5 ? 'Evening peak' : 'Night low flow';
+    $('k-ring').setAttribute('stroke-dashoffset', (94.25 * (1 - hour / 24)).toFixed(2));
+    $('wx-wxs').textContent = 'Inflow ' + Math.round(fx.q) + ' m³/h · × ' + (fx.q / Qf(hour)).toFixed(1) + ' of dry weather';
+    if (force || Math.abs(chartRain - fx.rain) > .004) {
+      chartRain = fx.rain; let d = '', f = 'M0,48';
+      for (let i = 0; i <= 96; i++) { const x = (i / 96 * 210).toFixed(1), y = cy(wetQ(i / 4, fx.rain)); d += (i ? 'L' : 'M') + x + ',' + y; f += 'L' + x + ',' + y; }
+      $('wx-cwet').setAttribute('d', d); $('wx-cwetf').setAttribute('d', f + 'L210,48Z');
+    }
+    const X = (hour / 24 * 210).toFixed(1); $('wx-cdot').setAttribute('cx', X); $('wx-cdot').setAttribute('cy', cy(wetQ(hour, fx.rain)));
+    $('wx-cnow').setAttribute('x1', X); $('wx-cnow').setAttribute('x2', X);
+    if (stage) renderFacts();
+  }
+
+  /* ---------------- hover / click ---------------- */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  let hoverSt = -1, downAt = null;
+  function hitStage(e) {
+    const r = box.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(picks, false); return h.length ? h[0].object.userData.st : -1;
+  }
+  box.addEventListener('pointermove', e => {
+    const r = box.getBoundingClientRect(); ptr.x = (e.clientX - r.left) / r.width * 2 - 1; ptr.y = (e.clientY - r.top) / r.height * 2 - 1;
+    if (e.pointerType === 'mouse') { hoverSt = hitStage(e); box.classList.toggle('wx-hov', hoverSt > 0); }
+  });
+  box.addEventListener('pointerleave', () => { ptr.x = ptr.y = 0; hoverSt = -1; box.classList.remove('wx-hov'); });
+  box.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
   box.addEventListener('click', e => {
-    const r = box.getBoundingClientRect(), x = wx(e.clientX - r.left), y = wy(e.clientY - r.top);
-    let i = 0;
-    if (y > 505) i = x > 760 && x < 900 ? 5 : x < 760 ? 8 : 0;
-    else if (x < 270) i = 1; else if (x < 390) i = 2; else if (x < 585) i = 3; else if (x < 722) i = 4; else if (x < 975) i = 5; else if (x < 1180) i = 6; else i = 7;
-    pick(i === stage ? 0 : i, true);
+    if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8) return;
+    const s = hitStage(e);
+    if (s > 0) pick(s === stage ? 0 : s, true); else if (stage) pick(0, true);
   });
 
-  /* ---------- run only when visible ---------- */
+  /* ---------------- frame ---------------- */
+  let last = 0, running = false, raf = 0, frames = 0;
+  function animateParts(dt) {
+    time += dt;
+    waters.forEach(m => { m.uniforms.uT.value = time; });
+    aer.surf.material.uniforms.uBoil.value = .55 + .45 * fx.ai;
+    pipes.forEach(m => { m.uniforms.uOff.value += m.uniforms.uSp.value * dt * (m === P.air.m.material ? fx.ai : 1) * (m === P.ras.m.material || m === P.ir.m.material ? .7 + .3 * fx.qf : 1); });
+    screw.userData.rot.rotation.x -= dt * 1.6 * fx.qf;
+    { const u = (Math.sin(time * .6) + 1) / 2; rake.position.set(-43.3 + u * 1.7, 1 + u * 3.6, 0); }
+    prim.br.rotation.y += dt * .05; clar.br.rotation.y -= dt * .04; thick.br.rotation.y += dt * .08;
+    mixers.forEach(m => { m.rotation.x += dt * 2.4; });
+    blowers.forEach((b, i) => { b.rotation.z += dt * (8 + i) * fx.ai; });
+    chpFans.forEach(f => { f.rotation.y += dt * 6; });
+    cent.rotation.x += dt * 9;
+    holder.scale.y = 1 + Math.sin(time * .3) * .03;
+    blanket.scale.y = fx.hb; blanket.position.y = .3 + fx.hb / 2;
+    // focus glow on rims
+    for (let s = 1; s < 9; s++) {
+      const f = stage === s ? 1.9 : hoverSt === s ? 1.6 : stage ? .5 : 1;
+      rims[s].forEach(m => { if (!m.userData.k) m.userData.k = 1; m.userData.k = lerp(m.userData.k, f, 1 - Math.exp(-dt * 4)); if (m.color && m.userData.base) m.color.copy(m.userData.base).multiplyScalar(m.userData.k); if (m.uniforms && m.uniforms.uK) m.uniforms.uK.value = m.userData.k; });
+    }
+    // word crossfade
+    wordPlanes.forEach((m, i) => { const to = i === wordA ? (mob ? .07 : .085) : 0; m.material.opacity = lerp(m.material.opacity, to, 1 - Math.exp(-dt * 2.2)); m.visible = m.material.opacity > .002; });
+  }
+  function step(ts) {
+    if (!running) return;
+    const dt = last ? Math.min(.05, (ts - last) / 1000) : .016; last = ts; now += dt; frames++;
+    if (playing && now >= holdUntil && !dragging) { dwell += dt; if (dwell > DW(stage)) pick((stage + 1) % STAGES.length, false); }
+    $('wx-prog').style.width = (playing && now >= holdUntil ? clamp(dwell / DW(stage), 0, 1) * 100 : 0) + '%';
+    model(dt); animateParts(dt); updParticles(dt); updRain(dt);
+    const k = 1 - Math.exp(-dt * 1.7);
+    for (const p of ['cx', 'cy', 'cz', 'd', 'el', 'az', 'ox', 'oy']) rig[p] = lerp(rig[p], tgt[p], k);
+    ptr.sx = lerp(ptr.sx, ptr.x, 1 - Math.exp(-dt * 2)); ptr.sy = lerp(ptr.sy, ptr.y, 1 - Math.exp(-dt * 2));
+    applyCam(); composer.render(); updLabels();
+    if (frames % 6 === 0) hud();
+    raf = requestAnimationFrame(step);
+  }
+  function renderOnce() { applyCam(); composer.render(); updLabels(); }
+
   function start() { if (running || reduce) return; running = true; last = 0; raf = requestAnimationFrame(step); }
   function stop() { running = false; cancelAnimationFrame(raf); }
-  seed();
-  new ResizeObserver(resize).observe(box);
+  new ResizeObserver(() => resize()).observe(box);
   resize();
-  if (reduce) { for (let i = 0; i < 300; i++) draw(.033); }
+  model(.016); animateParts(.016); updParticles(.016); hud(true);
+  if (reduce) { for (let i = 0; i < 120; i++) { model(.05); updParticles(.05); } animateParts(.016); }
+  setRain(0, false);
   pick(0, false);
+  loadEl.classList.add('wx-gone');
   if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stop()), { threshold: .05 }).observe(box);
   else start();
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); stop(); loadEl.textContent = 'The 3D view paused. Scroll away and back to restart it.'; loadEl.classList.remove('wx-gone'); });
+
+  function startUIOnly() { /* WebGL missing: chips + cards still explain each stage */ }
 })();
 </script>
 </body>
