@@ -24,38 +24,91 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Alireza Safarpour","jobTitle":"Process Engineer – Water & Wastewater","url":"https://alirezasafarpour.github.io/","address":{"@type":"PostalAddress","addressLocality":"Utrecht","addressCountry":"NL"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Politecnico di Milano"},{"@type":"CollegeOrUniversity","name":"Islamic Azad University"}],"knowsAbout":["Wastewater treatment","Anaerobic digestion","Biogas","Process optimisation","Resource recovery","Bipolar membrane electrodialysis"],"sameAs":["https://www.linkedin.com/in/alirezasafarpour/"]}
 </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Live WWTP simulation (restored original) */
-.sim-wrapper{--bg2:oklch(98.5% .002 247.839);--border:oklch(92.8% .006 264.531);--text:oklch(37.3% .034 259.733);--text-dim:oklch(55.1% .027 264.364);--text-dark:oklch(21% .034 264.665);--accent:#1d4ed8;--teal:#0f766e;--amber:#b45309;--mono:'IBM Plex Mono',monospace}
-@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.hero-hint{font-family:var(--mono);font-size:.69rem;color:var(--muted);opacity:0;animation:fadeIn .6s .8s forwards;margin-top:14px}
-.hero-hint em{color:#1d4ed8;font-style:normal}
-.hero{padding-bottom:0}
-.hero .sim-wrapper{margin-top:36px}
-.sim-wrapper{width:100%;height:340px;position:relative;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:linear-gradient(180deg,rgba(29,78,216,0.05) 0%,rgba(255,255,255,0.92) 28%,var(--bg2) 100%);opacity:0;animation:fadeIn .7s 1s forwards;overflow:hidden;cursor:crosshair}
-.sim-wrapper::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 18%,rgba(29,78,216,0.1),transparent 32%),radial-gradient(circle at 85% 85%,rgba(180,83,9,0.06),transparent 30%),linear-gradient(to right,rgba(229,231,235,0.4) 1px,transparent 1px),linear-gradient(to bottom,rgba(229,231,235,0.4) 1px,transparent 1px);background-size:auto,auto,80px 80px,80px 80px;opacity:.85}
-#wwtp-canvas{width:100%;height:100%;display:block;position:relative;z-index:1}
-.sim-overlay{position:absolute;top:16px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:5;flex-wrap:wrap;gap:12px}
-.sim-title{font-family:var(--mono);font-size:.68rem;color:var(--text-dark);font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,0.82);backdrop-filter:blur(8px);padding:6px 12px;border-radius:6px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(17,24,39,0.04)}
-.sim-title .sim-sub{color:var(--text-dim);font-weight:400;margin-left:6px;text-transform:none;letter-spacing:0}
-.sim-kpis{display:flex;gap:6px;flex-wrap:wrap}
-.sim-kpi{font-family:var(--mono);font-size:.6rem;background:rgba(255,255,255,0.82);backdrop-filter:blur(8px);padding:5px 10px;border-radius:5px;border:1px solid var(--border);display:flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(17,24,39,0.04)}
-.sim-kpi-label{color:var(--text-dim);letter-spacing:.05em}
-.sim-kpi-val{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
-.sim-kpi-val.amber{color:var(--amber)}
-.sim-kpi-val.teal{color:var(--teal)}
-.sim-legend{position:absolute;left:20px;bottom:16px;display:flex;gap:14px;font-family:var(--mono);font-size:.58rem;color:var(--text);background:rgba(255,255,255,0.82);backdrop-filter:blur(8px);padding:6px 12px;border-radius:6px;border:1px solid var(--border);z-index:5;box-shadow:0 2px 8px rgba(17,24,39,0.04);flex-wrap:wrap;pointer-events:none}
-.sim-legend-item{display:flex;align-items:center;gap:5px}
-.sim-legend-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
-#quality-canvas{position:absolute;right:20px;bottom:16px;width:220px;height:46px;background:rgba(255,255,255,0.82);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:6px;z-index:5;box-shadow:0 2px 8px rgba(17,24,39,0.04);pointer-events:none}
-@media(max-width:800px){
-  .sim-wrapper{height:300px}
-  .sim-overlay{top:10px;left:12px;right:12px;gap:6px}
-  .sim-title{font-size:.58rem;padding:4px 8px}
-  .sim-kpi{font-size:.54rem;padding:3px 7px}
-  .sim-legend{font-size:.5rem;padding:4px 8px;bottom:10px;left:12px;gap:8px}
-  #quality-canvas{display:none}
+/* Live WWTP simulation, cinematic version */
+.wx-show{
+  --sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;
+  --ink:#f5f5f7;--ink2:rgba(245,245,247,.72);--ink3:rgba(245,245,247,.46);
+  --cyan:#5ee7ff;--blue:#2997ff;--teal:#30d5b5;--amber:#ffb340;--gold:#ffd27a;
 }
+
+/* ───────── Showcase band ───────── */
+.wx-show{position:relative;background:#000;color:var(--ink);overflow:hidden;isolation:isolate}
+.wx-show-head{position:relative;z-index:3;text-align:center;padding:84px 24px 0}
+.wx-show-head .wx-eb{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 var(--sf);letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+.wx-live-dot{width:7px;height:7px;border-radius:50%;background:#30d158;box-shadow:0 0 0 0 rgba(48,209,88,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(48,209,88,.55)}70%{box-shadow:0 0 0 9px rgba(48,209,88,0)}100%{box-shadow:0 0 0 0 rgba(48,209,88,0)}}
+.wx-show-head h2{font:600 clamp(32px,5.4vw,64px)/1.05 var(--sf);letter-spacing:-.035em;margin:18px auto 14px;max-width:900px;
+  background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.62));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wx-show-head h2 span{background:linear-gradient(90deg,#5ee7ff,#2997ff 45%,#30d5b5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wx-show-head p{font:400 clamp(16px,1.6vw,20px)/1.5 var(--sf);color:var(--ink2);max-width:640px;margin:0 auto}
+
+.wx-stage{position:relative;height:640px;margin-top:8px;cursor:crosshair;touch-action:pan-y;transform-origin:50% 0;will-change:transform}
+.wx-persp{perspective:1400px}
+#plant{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* glass HUD */
+.wx-glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 40px rgba(0,0,0,.45);border-radius:18px}
+.wx-hud{position:absolute;left:0;right:0;top:22px;z-index:4;display:flex;justify-content:center;pointer-events:none;padding:0 24px}
+.wx-kpis{display:flex;gap:6px;padding:6px}
+.wx-kpi{min-width:112px;padding:10px 16px 11px;border-radius:13px;transition:background .3s}
+.wx-kpi .wx-l{font:500 11px/1 var(--sf);letter-spacing:.06em;color:var(--ink3);text-transform:uppercase}
+.wx-kpi .wx-v{font:600 24px/1.15 var(--sf);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:6px;white-space:nowrap}
+.wx-kpi .wx-v small{font:500 12px var(--sf);color:var(--ink3);margin-left:3px;letter-spacing:0}
+.wx-kpi + .wx-kpi{border-left:1px solid rgba(255,255,255,.08);border-radius:0}
+.wx-v.wx-c1{color:#fff}.wx-v.wx-c2{color:var(--cyan)}.wx-v.wx-c3{color:var(--teal)}.wx-v.wx-c4{color:#fff}.wx-v.wx-c5{color:var(--gold)}
+
+.wx-clock{position:absolute;left:28px;bottom:26px;z-index:4;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;pointer-events:none}
+.wx-clock svg{width:30px;height:30px;transform:rotate(-90deg)}
+.wx-clock .wx-t{font:600 17px/1 var(--sf);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.wx-clock .wx-s{font:500 11px/1.3 var(--sf);color:var(--ink3);margin-top:3px}
+.wx-legend{position:absolute;left:50%;transform:translateX(-50%);bottom:30px;z-index:4;display:flex;gap:18px;padding:10px 18px;font:500 12px/1 var(--sf);color:var(--ink2);pointer-events:none;white-space:nowrap}
+.wx-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:0}
+.wx-qual{position:absolute;right:28px;bottom:26px;z-index:4;width:236px;padding:12px 14px 10px;pointer-events:none}
+.wx-qual .wx-l{font:500 11px/1 var(--sf);letter-spacing:.06em;color:var(--ink3);text-transform:uppercase;display:flex;justify-content:space-between}
+.wx-qual .wx-l b{color:var(--teal);font-weight:600;letter-spacing:0}
+#qc{width:100%;height:44px;display:block;margin-top:8px}
+
+.wx-tip{position:absolute;z-index:6;width:268px;padding:16px 18px 15px;pointer-events:none;opacity:0;transform:translateY(8px) scale(.98);
+  transition:opacity .28s cubic-bezier(.2,.8,.2,1),transform .28s cubic-bezier(.2,.8,.2,1)}
+.wx-tip.wx-on{opacity:1;transform:none}
+.wx-tip .wx-n{font:600 11px/1 var(--sf);letter-spacing:.14em;color:var(--cyan)}
+.wx-tip h3{font:600 19px/1.2 var(--sf);letter-spacing:-.015em;margin:8px 0 6px}
+.wx-tip p{font:400 14px/1.45 var(--sf);color:var(--ink2)}
+.wx-tip .wx-m{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);font:500 12px/1 var(--sf);color:var(--ink3);display:flex;justify-content:space-between}
+.wx-tip .wx-m b{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.wx-hint{position:relative;z-index:3;text-align:center;color:var(--ink3);font:400 13px/1 var(--sf);padding:0 24px 56px;margin-top:-6px}
+
+/* reveal */
+.wx-rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s cubic-bezier(.2,.8,.2,1),transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.wx-rv.wx-in{opacity:1;transform:none}
+.wx-stage.wx-rv{transform:none;transition:opacity 1.2s ease}.wx-rv.wx-d1{transition-delay:.12s}.wx-rv.wx-d2{transition-delay:.24s}.wx-rv.wx-d3{transition-delay:.4s}
+
+@media (max-width:900px){
+  .wx-stage{height:520px}
+  .wx-kpi{min-width:0;padding:8px 10px}
+  .wx-kpi .wx-v{font-size:18px}
+  .wx-legend{display:none}
+  .wx-qual{width:180px}
+}
+@media (max-width:640px){
+  .wx-show-head{padding-top:64px}
+  .wx-stage{height:430px}
+  .wx-hud{position:relative;top:0;padding:0 14px;margin-top:22px}
+  .wx-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:0;width:100%}
+  .wx-kpi{border-left:0!important;text-align:center}
+  .wx-kpi .wx-v{font-size:17px}
+  .wx-clock{left:14px;bottom:14px;padding:8px 12px 8px 10px}
+  .wx-clock svg{width:24px;height:24px}
+  .wx-qual{right:14px;bottom:14px;width:150px;padding:10px 12px 8px}
+  .wx-tip{width:230px}
+}
+@media (prefers-reduced-motion:reduce){.wx-rv{opacity:1;transform:none;transition:none}.wx-live-dot{animation:none}}
+
+.wx-show{padding:0;font-family:var(--sf);-webkit-font-smoothing:antialiased}
 </style>
 </head>
 <body>
@@ -101,30 +154,45 @@
       <div class="kpi"><b>+5%</b><span>biogas yield on municipal digesters</span></div>
       <div class="kpi"><b>+12%</b><span>efficiency on a BPMED ammonia-recovery pilot</span></div>
     </div>
-    <p class="hero-hint">Move your cursor to interact with the <em>live wastewater treatment plant simulation</em> — operational KPIs update in real time</p>
-  </div>
-  <div class="sim-wrapper" id="process" style="position:relative">
-    <canvas id="wwtp-canvas"></canvas>
-    <div class="sim-overlay">
-      <div class="sim-title">Live WWTP <span class="sim-sub">municipal wastewater plant &middot; real-time KPIs</span></div>
-      <div class="sim-kpis">
-        <div class="sim-kpi"><span class="sim-kpi-label">Q</span><span class="sim-kpi-val" id="kpi-q">0</span><span class="sim-kpi-label">m&sup3;/h</span></div>
-        <div class="sim-kpi"><span class="sim-kpi-label">DO</span><span class="sim-kpi-val teal" id="kpi-do">0.0</span><span class="sim-kpi-label">mg/L</span></div>
-        <div class="sim-kpi"><span class="sim-kpi-label">TSS rem.</span><span class="sim-kpi-val amber" id="kpi-tss">0</span><span class="sim-kpi-label">%</span></div>
-        <div class="sim-kpi"><span class="sim-kpi-label">E</span><span class="sim-kpi-val" id="kpi-energy">0.00</span><span class="sim-kpi-label">kWh/m&sup3;</span></div>
-        <div class="sim-kpi"><span class="sim-kpi-label">Biogas</span><span class="sim-kpi-val teal" id="kpi-biogas">0</span><span class="sim-kpi-label">Nm&sup3;/h</span></div>
-      </div>
-    </div>
-    <div class="sim-legend">
-      <div class="sim-legend-item"><span class="sim-legend-dot" style="background:#64748b"></span>influent</div>
-      <div class="sim-legend-item"><span class="sim-legend-dot" style="background:#0f766e"></span>activated sludge</div>
-      <div class="sim-legend-item"><span class="sim-legend-dot" style="background:#b45309"></span>sludge</div>
-      <div class="sim-legend-item"><span class="sim-legend-dot" style="background:#1d4ed8"></span>clean effluent</div>
-      <div class="sim-legend-item"><span class="sim-legend-dot" style="background:#f59e0b;box-shadow:0 0 4px #f59e0b"></span>biogas</div>
-    </div>
-    <canvas id="quality-canvas"></canvas>
   </div>
 </section>
+
+<section class="wx-show" id="process" aria-label="Live wastewater treatment plant simulation">
+  <div class="wx-show-head">
+    <div class="wx-eb wx-rv"><span class="wx-live-dot"></span>Live simulation</div>
+    <h2 class="wx-rv wx-d1">From wastewater to <span>clean water.</span><br>In real time.</h2>
+    <p class="wx-rv wx-d2">A municipal treatment plant running through a full day. Hover a stage to look inside. Move near the aeration tank to raise the oxygen supply.</p>
+  </div>
+
+  <div class="wx-hud wx-rv wx-d3">
+    <div class="wx-kpis wx-glass">
+      <div class="wx-kpi"><div class="wx-l">Flow</div><div class="wx-v wx-c1"><span id="k-q">0</span><small>m³/h</small></div></div>
+      <div class="wx-kpi"><div class="wx-l">Dissolved O₂</div><div class="wx-v wx-c2"><span id="k-do">0.0</span><small>mg/L</small></div></div>
+      <div class="wx-kpi"><div class="wx-l">TSS removal</div><div class="wx-v wx-c3"><span id="k-tss">0</span><small>%</small></div></div>
+      <div class="wx-kpi"><div class="wx-l">Energy</div><div class="wx-v wx-c4"><span id="k-e">0.00</span><small>kWh/m³</small></div></div>
+      <div class="wx-kpi"><div class="wx-l">Biogas</div><div class="wx-v wx-c5"><span id="k-bg">0</span><small>Nm³/h</small></div></div>
+    </div>
+  </div>
+
+  <div class="wx-persp"><div class="wx-stage wx-rv wx-d3" id="stage">
+    <canvas id="plant"></canvas>
+    <div class="wx-clock wx-glass">
+      <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3"/><circle id="ring" cx="18" cy="18" r="15" fill="none" stroke="url(#rg)" stroke-width="3" stroke-linecap="round" stroke-dasharray="94.25" stroke-dashoffset="94.25"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#5ee7ff"/><stop offset="1" stop-color="#2997ff"/></linearGradient></defs></svg>
+      <div><div class="wx-t" id="k-clock">07:00</div><div class="wx-s" id="k-phase">Morning peak</div></div>
+    </div>
+    <div class="wx-legend wx-glass">
+      <span><i style="background:#a08a70"></i>Influent</span>
+      <span><i style="background:#30d5b5;box-shadow:0 0 8px #30d5b5"></i>Activated sludge</span>
+      <span><i style="background:#ffb340;box-shadow:0 0 8px #ffb340"></i>Sludge</span>
+      <span><i style="background:#5ee7ff;box-shadow:0 0 8px #5ee7ff"></i>Clean effluent</span>
+      <span><i style="background:#ffd27a;box-shadow:0 0 8px #ffd27a"></i>Biogas</span>
+    </div>
+    <div class="wx-qual wx-glass"><div class="wx-l">Effluent quality <b id="k-q2">TSS 0%</b></div><canvas id="qc"></canvas></div>
+    <div class="wx-tip wx-glass" id="tip"><div class="wx-n" id="t-n"></div><h3 id="t-h"></h3><p id="t-p"></p><div class="wx-m"><span id="t-ml"></span><b id="t-mv"></b></div></div>
+  </div></div>
+  <p class="wx-hint">Modelled values for illustration, not plant data.</p>
+</section>
+
 
 <section class="alt" id="about">
   <div class="wrap">
@@ -302,617 +370,475 @@
 </footer>
 
 <script>
-// A realistic visualisation of a municipal RWZI, directly inspired by the
-// plants Alireza worked on at AtkinsRéalis. Stages: Inlet → Screen → Aeration
-// → Secondary Clarifier → Membrane Filter → Treated Effluent. Includes:
-//   • Diurnal inflow pattern (morning peak, midday dip, evening peak)
-//   • Aeration with rising bubble diffusers & sludge flocs
-//   • Secondary clarifier with sludge settling + RAS recycle line
-//   • Membrane flux indicators
-//   • Water clarity gradient (murky → clear) driven by simulated TSS removal
-//   • Live KPIs: flow rate Q, dissolved oxygen DO, TSS removal %, specific
-//     energy E, biogas production (from sludge line digester)
-//   • Mini effluent-quality chart (rolling 60-sample window)
+(() => {
+'use strict';
+const stage = document.getElementById('stage');
+const cv = document.getElementById('plant');
+const ctx = cv.getContext('2d');
+const qc = document.getElementById('qc'), qx = qc.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DPR = Math.min(window.devicePixelRatio || 1, 2);
+let W = 0, H = 0, mob = false;
+const FONT = getComputedStyle(stage).fontFamily;
+let mx = -1e4, my = -1e4, cx = -1e4, cy = -1e4; // raw + eased cursor
 
-const canvas = document.getElementById('wwtp-canvas');
-const ctx = canvas.getContext('2d');
-const qualCanvas = document.getElementById('quality-canvas');
-const qualCtx = qualCanvas.getContext('2d');
-let W, H, mx = -999, my = -999;
-const dpr = Math.min(window.devicePixelRatio || 1, 2);
+// offscreen scene buffer (for floor reflection)
+const buf = document.createElement('canvas'), bx = buf.getContext('2d');
 
-function resize() {
-  const r = canvas.parentElement.getBoundingClientRect();
-  W = r.width; H = r.height;
-  canvas.width = W * dpr; canvas.height = H * dpr;
-  canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const qr = qualCanvas.getBoundingClientRect();
-  qualCanvas.width = qr.width * dpr; qualCanvas.height = qr.height * dpr;
-  qualCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+/* ---------- glow sprites ---------- */
+function sprite(rgb, size = 64) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const g = c.getContext('2d'), r = size / 2, gr = g.createRadialGradient(r, r, 0, r, r, r);
+  gr.addColorStop(0, `rgba(${rgb},1)`); gr.addColorStop(.18, `rgba(${rgb},.85)`);
+  gr.addColorStop(.42, `rgba(${rgb},.22)`); gr.addColorStop(1, `rgba(${rgb},0)`);
+  g.fillStyle = gr; g.fillRect(0, 0, size, size); return c;
 }
-resize(); window.addEventListener('resize', resize);
+const SP = {
+  murky: sprite('176,150,120'), grit: sprite('210,170,120'), teal: sprite('48,213,181'),
+  bubble: sprite('200,245,255'), amber: sprite('255,179,64'), cyan: sprite('94,231,255'),
+  blue: sprite('41,151,255'), gold: sprite('255,210,122'), white: sprite('255,255,255')
+};
+function glow(g, s, x, y, r, a) { g.globalAlpha = a; g.drawImage(s, x - r, y - r, r * 2, r * 2); }
 
-const simEl = canvas.parentElement;
-simEl.addEventListener('mousemove', e => { const r = simEl.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
-simEl.addEventListener('mouseleave', () => { mx = -999; my = -999; });
-simEl.addEventListener('touchmove', e => { const r = simEl.getBoundingClientRect(); mx = e.touches[0].clientX - r.left; my = e.touches[0].clientY - r.top; }, { passive: true });
-simEl.addEventListener('touchend', () => { mx = -999; my = -999; });
-
-// ─── Geometry (normalised fractions of canvas) ───
-const Y_TOP = 0.26, Y_BOT = 0.82;
-// 6 process stages, left-to-right
-const STAGES = [
-  { id: 'inlet',     label: 'INLET',       sub: 'raw',        x0: 0.02, x1: 0.10, color: 'rgba(100,116,139,0.05)' },
-  { id: 'screen',    label: 'SCREENING',   sub: 'primary',    x0: 0.12, x1: 0.22, color: 'rgba(180,83,9,0.04)' },
-  { id: 'aeration',  label: 'AERATION',    sub: 'biological', x0: 0.24, x1: 0.46, color: 'rgba(15,118,110,0.05)' },
-  { id: 'clarifier', label: 'CLARIFIER',   sub: 'secondary',  x0: 0.48, x1: 0.66, color: 'rgba(29,78,216,0.04)' },
-  { id: 'membrane',  label: 'MEMBRANE',    sub: 'polishing',  x0: 0.68, x1: 0.80, color: 'rgba(29,78,216,0.05)' },
-  { id: 'outlet',    label: 'EFFLUENT',    sub: 'to receiver',x0: 0.82, x1: 0.96, color: 'rgba(59,130,246,0.06)' }
+/* ---------- layout ---------- */
+const ST = [
+  { id:'inlet',  n:'01', name:'Inlet',      sub:'Raw influent', x0:.035, x1:.115, tint:[150,125,95],
+    h:'Raw influent', p:'Wastewater arrives from the sewer network. The flow follows the daily rhythm of the city.', ml:'Inflow' },
+  { id:'screen', n:'02', name:'Screening',  sub:'Bars & grit', x0:.135, x1:.225, tint:[140,120,95],
+    h:'Screening & grit removal', p:'Bar screens catch rags and plastics. Grit settles out before it can wear pumps and fill tanks.', ml:'Screen bars' },
+  { id:'aer',    n:'03', name:'Aeration',   sub:'Activated sludge', x0:.245, x1:.455, tint:[40,140,125],
+    h:'Activated sludge', p:'Bacteria break down organic matter while blowers hold oxygen at target. Move your cursor close to boost aeration.', ml:'Dissolved O₂' },
+  { id:'clar',   n:'04', name:'Clarifier',  sub:'Secondary', x0:.475, x1:.655, tint:[40,110,150],
+    h:'Secondary clarifier', p:'Biomass settles to the cone. Most returns to aeration (RAS); the surplus goes to the digester.', ml:'TSS removal' },
+  { id:'mem',    n:'05', name:'Membrane',   sub:'Polishing', x0:.675, x1:.785, tint:[40,120,190],
+    h:'Membrane polishing', p:'Ultrafiltration fibres hold back the last fine solids and bacteria.', ml:'Energy use' },
+  { id:'out',    n:'06', name:'Effluent',   sub:'To river', x0:.805, x1:.965, tint:[30,150,230],
+    h:'Clean effluent', p:'Treated water meets the discharge permit and flows back to the river.', ml:'Flow out' }
 ];
-
-// Water droplets flowing through the plant
-const N_DROPS = 180;
-const drops = [];
-function spawnDrop(fresh) {
-  return {
-    x: fresh ? 0.02 : (0.02 + Math.random() * 0.94),
-    y: Y_TOP + 0.04 + Math.random() * (Y_BOT - Y_TOP - 0.08),
-    vx: 0,
-    vy: 0,
-    r: 1.1 + Math.random() * 1.4,
-    phase: Math.random() * Math.PI * 2,
-    age: 0,
-    cleanliness: 0    // 0 = dirty (grey), 1 = clean (blue)
-  };
+const DIG = { id:'dig', n:'07', h:'Anaerobic digester', p:'Surplus sludge is digested without oxygen and turned into biogas, energy that powers the plant.', ml:'Biogas' };
+let T0, T1, FLOOR, RASY, DIGX, DIGY, DIGR, DEPTH;
+function layout() {
+  mob = W < 640;
+  T0 = H * (mob ? .2 : .2); T1 = H * (mob ? .52 : .54);
+  RASY = H * (mob ? .615 : .63);
+  DIGX = W * .175; DIGY = H * (mob ? .68 : .70); DIGR = Math.min(H * .075, W * .06);
+  FLOOR = H * (mob ? .78 : .8);
+  DEPTH = Math.max(5, Math.min(12, W * .008));
 }
-for (let i = 0; i < N_DROPS; i++) drops.push(spawnDrop(false));
-
-// Aeration bubbles (rise through aeration tank)
-const N_BUBBLES = 55;
-const bubbles = [];
-function spawnBubble() {
-  return {
-    x: 0.25 + Math.random() * 0.2,
-    y: Y_BOT - 0.02,
-    r: 0.6 + Math.random() * 2.3,
-    vy: 0.0012 + Math.random() * 0.0022,
-    wob: Math.random() * Math.PI * 2,
-    wobSpeed: 0.015 + Math.random() * 0.025
-  };
+function resize() {
+  const r = stage.getBoundingClientRect(); W = r.width; H = r.height;
+  for (const c of [cv, buf]) { c.width = W * DPR; c.height = H * DPR; }
+  cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); bx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const q = qc.getBoundingClientRect(); qc.width = q.width * DPR; qc.height = q.height * DPR; qx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  layout();
 }
-for (let i = 0; i < N_BUBBLES; i++) { const b = spawnBubble(); b.y = Y_TOP + Math.random() * (Y_BOT - Y_TOP); bubbles.push(b); }
 
-// Activated sludge flocs (darker, swirl in aeration tank)
-const N_FLOCS = 38;
-const flocs = [];
-function spawnFloc() {
-  return {
-    x: 0.25 + Math.random() * 0.2,
-    y: Y_TOP + 0.05 + Math.random() * (Y_BOT - Y_TOP - 0.1),
-    vx: 0, vy: 0,
-    r: 1.3 + Math.random() * 1.8,
-    phase: Math.random() * Math.PI * 2
-  };
-}
-for (let i = 0; i < N_FLOCS; i++) flocs.push(spawnFloc());
+/* ---------- particles (same system as the original, upgraded) ---------- */
+const rnd = (a, b) => a + Math.random() * (b - a);
+const drops = [], bubbles = [], flocs = [], sludge = [], gas = [], ras = [], ripples = [];
+function spawnDrop(fresh) { return { x: fresh ? ST[0].x0 + .005 : rnd(.04, .96), y: rnd(.08, .92), r: rnd(1.2, 2.6), ph: rnd(0, 6.28), cl: 0 }; }
+function spawnBubble() { return { x: rnd(.02, .98), y: 1, r: rnd(.9, 3.2), vy: rnd(.0022, .005), wb: rnd(0, 6.28), ws: rnd(.02, .05) }; }
+function spawnFloc() { return { x: rnd(.05, .95), y: rnd(.1, .9), r: rnd(1.6, 3.2), ph: rnd(0, 6.28) }; }
+function spawnSludge() { return { x: rnd(.08, .92), y: rnd(.05, .4), vy: rnd(.0006, .0016), wb: rnd(0, 6.28), r: rnd(1.3, 2.6) }; }
+function spawnGas() { return { x: rnd(-.5, .5), y: 0, vy: rnd(.5, 1.1), r: rnd(1, 2.6), a: rnd(.5, 1) }; }
+for (let i = 0; i < 230; i++) drops.push(spawnDrop(false));
+for (let i = 0; i < 70; i++) { const b = spawnBubble(); b.y = Math.random(); bubbles.push(b); }
+for (let i = 0; i < 46; i++) flocs.push(spawnFloc());
+for (let i = 0; i < 52; i++) { const s = spawnSludge(); s.y = rnd(.05, .95); sludge.push(s); }
+for (let i = 0; i < 26; i++) { const g = spawnGas(); g.y = rnd(0, 1) * 120; gas.push(g); }
+for (let i = 0; i < 14; i++) ras.push({ t: i / 14 });
 
-// Sludge particles settling in clarifier (sink to bottom, then recycled via RAS)
-const N_SLUDGE = 44;
-const sludgePts = [];
-function spawnSludge() {
-  return {
-    x: 0.49 + Math.random() * 0.15,
-    y: Y_TOP + 0.04 + Math.random() * (Y_BOT - Y_TOP - 0.08),
-    vy: 0.00018 + Math.random() * 0.00045,
-    wob: Math.random() * Math.PI * 2,
-    r: 1.0 + Math.random() * 1.7
-  };
-}
-for (let i = 0; i < N_SLUDGE; i++) sludgePts.push(spawnSludge());
-
-// Biogas particles (rising from digester icon in lower area)
-const N_GAS = 18;
-const gasParts = [];
-function spawnGas() {
-  return {
-    x: 0.28 + Math.random() * 0.14,
-    y: 0.90,
-    vy: 0.0015 + Math.random() * 0.0025,
-    r: 0.8 + Math.random() * 1.6,
-    op: 0.6 + Math.random() * 0.4
-  };
-}
-for (let i = 0; i < N_GAS; i++) { const g = spawnGas(); g.y = 0.84 + Math.random() * 0.12; gasParts.push(g); }
-
-// Ripples (click)
-const ripples = [];
-simEl.addEventListener('click', e => {
-  const r = simEl.getBoundingClientRect();
-  ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, rad: 0, op: 0.3 });
+stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+stage.addEventListener('pointerleave', () => { mx = my = -1e4; hideTip(); });
+stage.addEventListener('pointerdown', e => {
+  const r = stage.getBoundingClientRect();
+  ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 0, a: .55 });
 });
 
-// ─── Operating state — diurnal pattern ───
-let simHour = 7.0;
-const HOUR_PER_SEC = 0.5;
-let lastTime = performance.now();
-let frames = 0;
-
-// Flow rate varies with hour of day (realistic municipal profile)
-function flowAtHour(h) {
-  const morning = 280 * Math.exp(-Math.pow((h - 8) / 1.6, 2));
-  const evening = 240 * Math.exp(-Math.pow((h - 20) / 2.0, 2));
-  const nightLow = -140 * Math.exp(-Math.pow((h - 3.5) / 2.5, 2));
-  const base = 520;
-  return Math.max(180, base + morning + evening + nightLow);
+/* ---------- operating model (identical to original) ---------- */
+let hour = 7, frames = 0, last = performance.now();
+const HPS = .5;
+function flowAt(h) {
+  const m = 280 * Math.exp(-(((h - 8) / 1.6) ** 2)), ev = 240 * Math.exp(-(((h - 20) / 2) ** 2)), n = -140 * Math.exp(-(((h - 3.5) / 2.5) ** 2));
+  return Math.max(180, 520 + m + ev + n);
 }
+let sQ = 500, sDO = 2, sTSS = 92, sE = .45, sBG = 32, boostEase = 1;
+const hist = Array(80).fill(.92);
+const $ = id => document.getElementById(id);
+const K = { q: $('k-q'), do: $('k-do'), tss: $('k-tss'), e: $('k-e'), bg: $('k-bg'), clock: $('k-clock'), phase: $('k-phase'), q2: $('k-q2'), ring: $('ring') };
 
-// KPI DOM refs
-const kpiQ = document.getElementById('kpi-q');
-const kpiDO = document.getElementById('kpi-do');
-const kpiTSS = document.getElementById('kpi-tss');
-const kpiEnergy = document.getElementById('kpi-energy');
-const kpiBiogas = document.getElementById('kpi-biogas');
+/* ---------- drawing ---------- */
+function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function mixRGB(a, b, t) { return [lerp(a[0], b[0], t) | 0, lerp(a[1], b[1], t) | 0, lerp(a[2], b[2], t) | 0]; }
 
-// Rolling quality history for mini chart
-const QUAL_HISTORY = 60;
-const qualHist = Array(QUAL_HISTORY).fill(0.5);
-
-// Smoothed values
-let smQ = 500, smDO = 2.0, smTSS = 92, smE = 0.45, smBiogas = 32;
-
-// ─── Draw helpers ───
-function drawStageBoxes() {
-  const yT = H * Y_TOP, chH = H * (Y_BOT - Y_TOP);
-  STAGES.forEach((s, i) => {
-    const x0 = s.x0 * W, x1 = s.x1 * W;
-    // Fill
-    ctx.fillStyle = s.color;
-    ctx.fillRect(x0, yT, x1 - x0, chH);
-    // Border
-    ctx.strokeStyle = 'rgba(29,78,216,0.1)';
-    ctx.lineWidth = 0.8;
-    ctx.strokeRect(x0, yT, x1 - x0, chH);
-    // Label on top
-    ctx.fillStyle = 'rgba(55,65,81,0.55)';
-    ctx.font = '600 8.5px "IBM Plex Mono",monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText(s.label, (x0 + x1) / 2, yT - 10);
-    ctx.font = '400 7.2px "IBM Plex Mono",monospace';
-    ctx.fillStyle = 'rgba(107,114,128,0.62)';
-    ctx.fillText(s.sub, (x0 + x1) / 2, yT - 2);
-
-    // Stage-specific decorations
-    if (s.id === 'screen') {
-      // Vertical bar-screen lines
-      ctx.strokeStyle = 'rgba(180,83,9,0.25)';
-      ctx.lineWidth = 0.9;
-      for (let j = 1; j <= 5; j++) {
-        const lx = x0 + (x1 - x0) * j / 6;
-        ctx.beginPath(); ctx.moveTo(lx, yT + 6); ctx.lineTo(lx, yT + chH - 6); ctx.stroke();
-      }
-    }
-    if (s.id === 'aeration') {
-      // Diffuser manifold at bottom
-      ctx.strokeStyle = 'rgba(15,118,110,0.4)';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(x0 + 6, yT + chH - 4);
-      ctx.lineTo(x1 - 6, yT + chH - 4);
-      ctx.stroke();
-      // Diffuser dots
-      ctx.fillStyle = 'rgba(15,118,110,0.5)';
-      for (let j = 0; j < 8; j++) {
-        const dx = x0 + 10 + ((x1 - x0 - 20) / 7) * j;
-        ctx.beginPath(); ctx.arc(dx, yT + chH - 4, 1.3, 0, Math.PI * 2); ctx.fill();
-      }
-    }
-    if (s.id === 'clarifier') {
-      // Inverted triangle shape for settler
-      ctx.strokeStyle = 'rgba(29,78,216,0.18)';
-      ctx.lineWidth = 0.8;
-      ctx.beginPath();
-      ctx.moveTo(x0 + 6, yT + chH * 0.4);
-      ctx.lineTo((x0 + x1) / 2, yT + chH - 6);
-      ctx.lineTo(x1 - 6, yT + chH * 0.4);
-      ctx.stroke();
-    }
-    if (s.id === 'membrane') {
-      // Horizontal membrane sheets
-      ctx.strokeStyle = 'rgba(29,78,216,0.25)';
-      ctx.lineWidth = 0.8;
-      ctx.setLineDash([2, 2]);
-      for (let j = 1; j <= 3; j++) {
-        const ly = yT + (chH * j / 4);
-        ctx.beginPath(); ctx.moveTo(x0 + 4, ly); ctx.lineTo(x1 - 4, ly); ctx.stroke();
-      }
-      ctx.setLineDash([]);
-    }
-
-    // Connector arrow to next stage
-    if (i < STAGES.length - 1) {
-      const nx0 = STAGES[i + 1].x0 * W;
-      const ay = yT + chH / 2;
-      ctx.strokeStyle = 'rgba(29,78,216,0.12)';
-      ctx.lineWidth = 0.8;
-      ctx.setLineDash([2, 3]);
-      ctx.beginPath(); ctx.moveTo(x1 + 1, ay); ctx.lineTo(nx0 - 3, ay); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.beginPath();
-      ctx.moveTo(nx0 - 3, ay);
-      ctx.lineTo(nx0 - 6, ay - 2);
-      ctx.lineTo(nx0 - 6, ay + 2);
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(29,78,216,0.18)';
-      ctx.fill();
-    }
-  });
-}
-
-function drawRASLoop() {
-  // Sludge return line from clarifier bottom back to aeration inlet
-  const yT = H * Y_TOP, chH = H * (Y_BOT - Y_TOP);
-  const yBot = yT + chH + 10;
-  const xStart = 0.57 * W;
-  const xEnd = 0.30 * W;
-  ctx.strokeStyle = 'rgba(180,83,9,0.3)';
-  ctx.lineWidth = 1.0;
-  ctx.setLineDash([3, 2]);
-  ctx.beginPath();
-  ctx.moveTo(xStart, yT + chH - 3);
-  ctx.lineTo(xStart, yBot);
-  ctx.lineTo(xEnd, yBot);
-  ctx.lineTo(xEnd, yT + chH - 3);
-  ctx.stroke();
-  ctx.setLineDash([]);
-  // Label
-  ctx.fillStyle = 'rgba(180,83,9,0.65)';
-  ctx.font = 'italic 500 7px "IBM Plex Mono",monospace';
-  ctx.textAlign = 'center';
-  ctx.fillText('RAS recycle', (xStart + xEnd) / 2, yBot + 9);
-}
-
-function drawDigester() {
-  // Small circle representing digester below aeration (for biogas)
-  const cx = 0.35 * W, cy = H * 0.92;
-  ctx.strokeStyle = 'rgba(245,158,11,0.5)';
-  ctx.fillStyle = 'rgba(245,158,11,0.08)';
-  ctx.lineWidth = 0.9;
-  ctx.beginPath();
-  ctx.arc(cx, cy, 7, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-  ctx.fillStyle = 'rgba(180,83,9,0.55)';
-  ctx.font = 'italic 500 7px "IBM Plex Mono",monospace';
-  ctx.textAlign = 'right';
-  ctx.fillText('digester', cx - 12, cy + 2);
-}
-
-// Stage-dependent speed multiplier (slow in aeration + clarifier, fast in pipes)
-function stageSpeed(x) {
-  if (x < 0.10) return 1.1;         // inlet
-  if (x < 0.22) return 0.85;         // screen
-  if (x < 0.46) return 0.4;          // aeration (slow mixing)
-  if (x < 0.66) return 0.35;         // clarifier (very slow)
-  if (x < 0.80) return 0.55;         // membrane
-  return 1.2;                         // effluent
-}
-
-function stageColor(x, clean) {
-  // Grey (murky) upstream → teal (aerated) → blue (clean)
-  if (x < 0.22) return { r: 100, g: 116, b: 139 };       // grey
-  if (x < 0.46) return { r: 50 + clean * 0, g: 120 - clean * 20, b: 110 + clean * 10 };  // teal-ish
-  if (x < 0.66) return { r: 60, g: 90 + clean * 30, b: 160 + clean * 20 };
-  if (x < 0.80) return { r: 50, g: 100 + clean * 50, b: 200 };
-  return { r: 59, g: 130, b: 246 };                       // clean blue
-}
-
-function drawQualityChart() {
-  const qr = qualCanvas.getBoundingClientRect();
-  const w = qr.width, h = qr.height;
-  qualCtx.clearRect(0, 0, w, h);
-  qualCtx.fillStyle = 'rgba(255,255,255,0.5)';
-  qualCtx.fillRect(0, 0, w, h);
-
-  const padL = 6, padR = 6, padT = 10, padB = 8;
-  const cw = w - padL - padR, ch = h - padT - padB;
-
-  // Area
-  qualCtx.beginPath();
-  qualCtx.moveTo(padL, padT + ch);
-  for (let i = 0; i < QUAL_HISTORY; i++) {
-    const x = padL + (i / (QUAL_HISTORY - 1)) * cw;
-    const y = padT + ch - qualHist[i] * ch;
-    qualCtx.lineTo(x, y);
+function background(g, t) {
+  g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+  // overhead spotlight cone
+  const sx = W * .5, cone = g.createRadialGradient(sx, -H * .25, 0, sx, -H * .25, H * 1.15);
+  cone.addColorStop(0, 'rgba(70,140,255,.20)'); cone.addColorStop(.45, 'rgba(40,90,200,.07)'); cone.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = cone; g.fillRect(0, 0, W, H);
+  // floor glow pool
+  const pool = g.createRadialGradient(W * .5, FLOOR, 0, W * .5, FLOOR, W * .55);
+  pool.addColorStop(0, 'rgba(60,150,255,.12)'); pool.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = pool; g.fillRect(0, FLOOR - H * .3, W, H * .6);
+  // giant word behind the plant (parallax)
+  { const fs = Math.min(W * .2, H * .36), px = (cx > -1e3 ? (cx / W - .5) : 0) * -18;
+    g.save(); g.font = `700 ${fs}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    if ('letterSpacing' in g) g.letterSpacing = (-fs * .04) + 'px';
+    const tg = g.createLinearGradient(0, H * .2, 0, H * .62);
+    tg.addColorStop(0, 'rgba(120,180,255,.10)'); tg.addColorStop(1, 'rgba(120,180,255,.015)');
+    g.fillStyle = tg; g.fillText('WATER', W / 2 + px, H * .4); g.restore(); }
+  // cursor light
+  if (cx > -1e3) {
+    const cl = g.createRadialGradient(cx, cy, 0, cx, cy, 220);
+    cl.addColorStop(0, 'rgba(120,190,255,.10)'); cl.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = cl; g.fillRect(cx - 220, cy - 220, 440, 440);
   }
-  qualCtx.lineTo(padL + cw, padT + ch);
-  qualCtx.closePath();
-  const grad = qualCtx.createLinearGradient(0, padT, 0, padT + ch);
-  grad.addColorStop(0, 'rgba(29,78,216,0.26)');
-  grad.addColorStop(1, 'rgba(29,78,216,0.02)');
-  qualCtx.fillStyle = grad;
-  qualCtx.fill();
-
-  // Curve
-  qualCtx.beginPath();
-  for (let i = 0; i < QUAL_HISTORY; i++) {
-    const x = padL + (i / (QUAL_HISTORY - 1)) * cw;
-    const y = padT + ch - qualHist[i] * ch;
-    if (i === 0) qualCtx.moveTo(x, y);
-    else qualCtx.lineTo(x, y);
-  }
-  qualCtx.strokeStyle = 'rgba(29,78,216,0.78)';
-  qualCtx.lineWidth = 1.2;
-  qualCtx.stroke();
-
-  // Dot at the latest point
-  const lastX = padL + cw;
-  const lastY = padT + ch - qualHist[QUAL_HISTORY - 1] * ch;
-  qualCtx.beginPath();
-  qualCtx.arc(lastX, lastY, 3, 0, Math.PI * 2);
-  qualCtx.fillStyle = '#1d4ed8';
-  qualCtx.fill();
-  qualCtx.strokeStyle = '#fff';
-  qualCtx.lineWidth = 1.2;
-  qualCtx.stroke();
-
-  // Label
-  qualCtx.fillStyle = 'rgba(107,114,128,0.75)';
-  qualCtx.font = '500 7px "IBM Plex Mono",monospace';
-  qualCtx.textAlign = 'left';
-  qualCtx.fillText('effluent TSS removal', padL, 7);
 }
 
-// ─── Main loop ───
-function draw() {
+function pipe(g, x0, y0, x1, y1, rgb, a, w = 1.4) {
+  g.strokeStyle = `rgba(${rgb},${a * .35})`; g.lineWidth = w + 3; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+  g.strokeStyle = `rgba(${rgb},${a})`; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+}
+
+function tankShell(g, s, hov, clean, t) {
+  const x = s.x0 * W, w = (s.x1 - s.x0) * W, y = T0, h = T1 - T0, d = DEPTH, rad = Math.min(14, w * .12);
+  const lv = y + h * .16; // liquid level
+  // back top face (depth)
+  g.fillStyle = `rgba(255,255,255,${hov ? .07 : .035})`;
+  g.beginPath(); g.moveTo(x + rad * .4, y); g.lineTo(x + d + rad * .4, y - d); g.lineTo(x + w + d - rad * .4, y - d); g.lineTo(x + w - rad * .4, y); g.closePath(); g.fill();
+  // side face
+  g.fillStyle = `rgba(255,255,255,${hov ? .05 : .025})`;
+  g.beginPath(); g.moveTo(x + w, y + rad * .5); g.lineTo(x + w + d, y - d + rad * .5); g.lineTo(x + w + d, y + h - d - rad); g.lineTo(x + w, y + h - rad * .3); g.closePath(); g.fill();
+  // liquid body
+  const tint = mixRGB(s.tint, [30, 160, 255], clean);
+  g.save(); rr(g, x, y, w, h, rad); g.clip();
+  const lg = g.createLinearGradient(0, lv, 0, y + h);
+  lg.addColorStop(0, `rgba(${tint},${.32 + (hov ? .08 : 0)})`); lg.addColorStop(1, `rgba(${tint.map(v => v * .35 | 0)},.55)`);
+  g.fillStyle = lg;
+  g.beginPath(); g.moveTo(x, y + h);
+  for (let i = 0; i <= 24; i++) { const px = x + w * i / 24; g.lineTo(px, lv + Math.sin(t * 1.6 + px * .045 + s.x0 * 20) * 2.2 + Math.sin(t * 2.7 + px * .09) * 1.1); }
+  g.lineTo(x + w, y + h); g.closePath(); g.fill();
+  // surface sheen
+  g.strokeStyle = `rgba(${mixRGB(tint, [255, 255, 255], .55)},.55)`; g.lineWidth = 1.2; g.beginPath();
+  for (let i = 0; i <= 24; i++) { const px = x + w * i / 24, py = lv + Math.sin(t * 1.6 + px * .045 + s.x0 * 20) * 2.2 + Math.sin(t * 2.7 + px * .09) * 1.1; i ? g.lineTo(px, py) : g.moveTo(px, py); }
+  g.stroke();
+  // glass reflection streak
+  const st = g.createLinearGradient(x, 0, x + w, 0);
+  st.addColorStop(0, 'rgba(255,255,255,.10)'); st.addColorStop(.18, 'rgba(255,255,255,0)'); st.addColorStop(.8, 'rgba(255,255,255,0)'); st.addColorStop(1, 'rgba(255,255,255,.05)');
+  g.fillStyle = st; g.fillRect(x, y, w, h);
+  g.restore();
+  // glass edge
+  const eg = g.createLinearGradient(0, y, 0, y + h);
+  eg.addColorStop(0, `rgba(255,255,255,${hov ? .7 : .42})`); eg.addColorStop(1, `rgba(255,255,255,${hov ? .2 : .08})`);
+  g.strokeStyle = eg; g.lineWidth = hov ? 1.4 : 1; rr(g, x + .5, y + .5, w - 1, h - 1, rad); g.stroke();
+  if (hov) { g.shadowColor = `rgba(${tint},.9)`; g.shadowBlur = 28; g.strokeStyle = `rgba(${tint},.5)`; rr(g, x, y, w, h, rad); g.stroke(); g.shadowBlur = 0; }
+  return { x, w, y, h, lv };
+}
+
+function labels(g, hovId) {
+  g.textAlign = 'center';
+  for (const s of ST) {
+    const x = (s.x0 + s.x1) / 2 * W, hov = s.id === hovId;
+    g.font = `600 ${mob ? 9 : 10.5}px ${FONT}`;
+    g.fillStyle = hov ? 'rgba(94,231,255,1)' : 'rgba(94,231,255,.7)';
+    if ('letterSpacing' in g) g.letterSpacing = '2px';
+    g.fillText(s.n, x, T0 - (mob ? 24 : 34));
+    if ('letterSpacing' in g) g.letterSpacing = '0px';
+    g.font = `600 ${mob ? 10 : 14}px ${FONT}`;
+    g.fillStyle = hov ? '#fff' : 'rgba(245,245,247,.86)';
+    g.fillText(mob ? s.name.slice(0, 5) + (s.name.length > 5 ? '.' : '') : s.name, x, T0 - (mob ? 11 : 17));
+  }
+}
+
+function draw(now) {
   frames++;
-  const now = performance.now();
-  const dt = Math.min(0.1, (now - lastTime) / 1000);
-  lastTime = now;
-  simHour = (simHour + HOUR_PER_SEC * dt) % 24;
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const t = now / 1000;
+  hour = (hour + HPS * dt) % 24;
+  cx = cx < -1e3 ? mx : lerp(cx, mx, .14); cy = cy < -1e3 ? my : lerp(cy, my, .14);
+  if (mx < -1e3) { cx = cy = -1e4; }
 
-  // Instantaneous operating parameters
-  const Q = flowAtHour(simHour);               // m³/h
-  const flowScale = Q / 500;                    // drives particle speed
-  const aerationIntensity = Math.min(1.3, 0.6 + flowScale * 0.5);  // DO control
-  const DO_target = 1.5 + aerationIntensity * 0.8;
-  const DO = 1.2 + aerationIntensity * 0.9 + Math.sin(frames * 0.04) * 0.08;
-  const energy = 0.18 + aerationIntensity * 0.35 + flowScale * 0.08;  // kWh/m³
-  const biogas = 22 + flowScale * 18 + Math.sin(frames * 0.015) * 3;
-  const tssRemoval = 91 + aerationIntensity * 3 + Math.sin(frames * 0.02) * 0.8;
+  // model
+  const Q = flowAt(hour), fs = Q / 500;
+  const ai = Math.min(1.3, .6 + fs * .5);
+  let boost = 1;
+  if (mx > -1e3) { const ax = (ST[2].x0 + ST[2].x1) / 2 * W, ay = (T0 + T1) / 2; boost = 1 + Math.max(0, Math.min(.6, 110 / Math.max(50, Math.hypot(mx - ax, my - ay)) - .5)); }
+  boostEase = lerp(boostEase, boost, .06);
+  const DO = 1.2 + ai * .9 * boostEase + Math.sin(frames * .04) * .08;
+  const E = .18 + ai * .35 * boostEase + fs * .08;
+  const BG = 22 + fs * 18 + Math.sin(frames * .015) * 3;
+  const TSS = Math.min(99.4, 91 + ai * 3 * Math.min(1.25, boostEase) + Math.sin(frames * .02) * .8);
+  sQ = sQ * .92 + Q * .08; sDO = sDO * .88 + DO * .12; sTSS = sTSS * .92 + TSS * .08; sE = sE * .9 + E * .1; sBG = sBG * .92 + BG * .08;
 
-  // Smooth for display
-  smQ = smQ * 0.92 + Q * 0.08;
-  smDO = smDO * 0.88 + DO * 0.12;
-  smTSS = smTSS * 0.92 + tssRemoval * 0.08;
-  smE = smE * 0.9 + energy * 0.1;
-  smBiogas = smBiogas * 0.92 + biogas * 0.08;
-
-  // Cursor boost — increases local aeration
-  let cursorBoost = 1;
-  if (mx > 0) {
-    cursorBoost = 1 + Math.max(0, Math.min(0.4, 70 / Math.max(40, Math.hypot(mx - W * 0.35, my - H * 0.5)) - 0.4));
+  // hover
+  let hovId = null;
+  if (mx > -1e3) {
+    if (my > T0 - 46 && my < T1 + 6) for (const s of ST) if (mx > s.x0 * W - 6 && mx < s.x1 * W + 6) hovId = s.id;
+    if (Math.hypot(mx - DIGX, my - DIGY) < DIGR * 1.5) hovId = 'dig';
   }
 
-  ctx.clearRect(0, 0, W, H);
+  const g = bx;
+  background(g, t);
 
-  // 1. Stage backgrounds
-  drawStageBoxes();
-  drawRASLoop();
-  drawDigester();
+  // floor line
+  const fl = g.createLinearGradient(0, 0, W, 0);
+  fl.addColorStop(0, 'rgba(255,255,255,0)'); fl.addColorStop(.5, 'rgba(255,255,255,.22)'); fl.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = fl; g.fillRect(0, FLOOR, W, 1);
 
-  // 2. Flow-direction arrows at top (subtle, pulsing with flow rate)
-  const arrowAlpha = 0.08 + Math.min(1, flowScale) * 0.1;
-  ctx.strokeStyle = `rgba(29,78,216,${arrowAlpha})`;
-  ctx.fillStyle = `rgba(29,78,216,${arrowAlpha})`;
-  ctx.lineWidth = 0.8;
-  const ayLine = H * Y_TOP - 22;
-  for (let i = 0; i < 6; i++) {
-    const ax0 = W * (0.04 + i * 0.16);
-    const ax1 = ax0 + W * 0.05;
-    ctx.beginPath(); ctx.moveTo(ax0, ayLine); ctx.lineTo(ax1, ayLine); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(ax1, ayLine); ctx.lineTo(ax1 - 3, ayLine - 2); ctx.lineTo(ax1 - 3, ayLine + 2); ctx.closePath(); ctx.fill();
+  // connecting pipes (main line)
+  const pY = lerp(T0, T1, .55);
+  for (let i = 0; i < ST.length - 1; i++) {
+    const a = ST[i], b = ST[i + 1], c = i / (ST.length - 1);
+    pipe(g, a.x1 * W, pY, b.x0 * W, pY, mixRGB([170, 150, 120], [94, 231, 255], c).join(','), .55);
   }
-  ctx.fillStyle = 'rgba(107,114,128,0.6)';
-  ctx.font = 'italic 500 7px "IBM Plex Mono",monospace';
-  ctx.textAlign = 'left';
-  ctx.fillText(`Q = ${Math.round(smQ)} m³/h`, 8, ayLine + 2);
+  pipe(g, W * .005, pY, ST[0].x0 * W, pY, '170,150,120', .4);
+  pipe(g, ST[5].x1 * W, pY, W * .995, pY, '94,231,255', .55);
 
-  // 3. Water droplets
-  drops.forEach((d) => {
-    d.age++;
-    d.phase += 0.04;
-    const spd = stageSpeed(d.x);
-    const baseVx = 0.0018 * spd * flowScale;
-    // Aeration zone: add vertical turbulence
-    let turb_y = 0;
-    if (d.x >= 0.24 && d.x <= 0.46) {
-      turb_y = Math.sin(d.phase * 1.5 + d.x * 40) * 0.00055 * aerationIntensity * cursorBoost;
+  // RAS + WAS lines
+  const clarBot = (ST[3].x0 + ST[3].x1) / 2 * W, aerX = (ST[2].x0 + ST[2].x1) / 2 * W;
+  g.lineJoin = 'round';
+  const rasPath = [[clarBot, T1], [clarBot, RASY], [aerX, RASY], [aerX, T1]];
+  const wasPath = [[clarBot, RASY], [clarBot, RASY], [W * .26, RASY + (DIGY - RASY) * 0], [DIGX + DIGR * 1.15, DIGY - DIGR * .2]];
+  function poly(p, rgb, a, w) {
+    g.strokeStyle = `rgba(${rgb},${a * .3})`; g.lineWidth = w + 4; g.beginPath(); p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke();
+    g.strokeStyle = `rgba(${rgb},${a})`; g.lineWidth = w; g.beginPath(); p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke();
+  }
+  poly(rasPath, '255,179,64', .5, 1.3);
+  poly([[aerX - 4, RASY], [W * .27, RASY], [W * .245, DIGY], [DIGX + DIGR * 1.05, DIGY]], '255,179,64', .32, 1.1);
+
+  // stage shells
+  const geo = {};
+  ST.forEach((s, i) => { geo[s.id] = tankShell(g, s, hovId === s.id, i / (ST.length - 1), t); });
+
+  g.globalCompositeOperation = 'lighter';
+  // RAS pulses
+  const rasLen = [(RASY - T1), (clarBot - aerX), (RASY - T1)];
+  const tot = rasLen.reduce((a, b) => a + b, 0);
+  for (const p of ras) {
+    p.t = (p.t + dt * .09) % 1;
+    let d = p.t * tot, x, y;
+    if (d < rasLen[0]) { x = clarBot; y = T1 + d; }
+    else if ((d -= rasLen[0]) < rasLen[1]) { x = clarBot - d; y = RASY; }
+    else { d -= rasLen[1]; x = aerX; y = RASY - d; }
+    glow(g, SP.amber, x, y, 7, .75);
+  }
+  // main-line pulses
+  for (let k = 0; k < 18; k++) {
+    const u = ((t * .05 * fs + k / 18) % 1);
+    const x = lerp(W * .005, W * .995, u);
+    let inTank = ST.some(s => x > s.x0 * W && x < s.x1 * W);
+    if (!inTank) glow(g, u > .7 ? SP.cyan : u > .4 ? SP.blue : SP.murky, x, pY, 6, .7);
+  }
+
+  // drops flowing through the plant
+  for (const d of drops) {
+    const st = ST.find(s => d.x >= s.x0 && d.x <= s.x1);
+    const sp = .00055 * fs * (st && st.id === 'aer' ? .55 : st && st.id === 'clar' ? .6 : 1);
+    d.x += sp; d.ph += .03;
+    if (d.x > .985) Object.assign(d, spawnDrop(true));
+    const idx = st ? ST.indexOf(st) : -1;
+    if (idx >= 0) d.cl = Math.max(d.cl, idx / 5);
+    let x = d.x * W, y;
+    if (st) {
+      const gm = geo[st.id];
+      const turb = st.id === 'aer' ? Math.sin(d.ph * 1.6 + d.x * 40) * 8 * ai * boostEase : Math.sin(d.ph) * 2;
+      y = lerp(gm.lv + 6, gm.y + gm.h - 6, d.y) + turb;
+    } else { y = lerp(y = pY, pY, 0) + Math.sin(d.ph * 2) * 1.2; d.y = lerp(d.y, .55, .08); }
+    // cursor repulsion
+    const dx = x - cx, dy = y - cy, md = Math.hypot(dx, dy);
+    if (md < 60 && md > 0) { x += dx / md * (60 - md) * .35; y += dy / md * (60 - md) * .35; }
+    const spr = d.cl < .25 ? SP.murky : d.cl < .55 ? SP.teal : d.cl < .8 ? SP.blue : SP.cyan;
+    glow(g, spr, x, y, d.r * 3.2, d.cl < .25 ? .45 : .62);
+  }
+
+  // inlet grit
+  { const gm = geo.inlet; for (let i = 0; i < 10; i++) { const x = gm.x + gm.w * ((i * .37 + t * .02) % 1), y = gm.y + gm.h - 8 - (i % 3) * 4; glow(g, SP.grit, x, y, 4, .35); } }
+  // screening bars
+  { const gm = geo.screen; g.globalCompositeOperation = 'source-over';
+    for (let i = 1; i < 6; i++) { const x = gm.x + gm.w * i / 6; const lgb = g.createLinearGradient(0, gm.lv, 0, gm.y + gm.h);
+      lgb.addColorStop(0, 'rgba(255,200,140,.55)'); lgb.addColorStop(1, 'rgba(255,200,140,.12)'); g.fillStyle = lgb; g.fillRect(x - .7, gm.lv - 6, 1.4, gm.y + gm.h - gm.lv); }
+    g.globalCompositeOperation = 'lighter'; }
+  // aeration: diffusers, bubbles, flocs
+  { const gm = geo.aer;
+    for (let i = 0; i < 9; i++) glow(g, SP.cyan, gm.x + gm.w * (i + .5) / 9, gm.y + gm.h - 7, 5 + 2 * ai * boostEase, .35 + .25 * Math.sin(t * 4 + i));
+    for (const b of bubbles) {
+      b.y -= b.vy * ai * boostEase * (1 + .6 * (boostEase - 1)); b.wb += b.ws;
+      if (b.y < 0) Object.assign(b, spawnBubble());
+      const x = gm.x + b.x * gm.w + Math.sin(b.wb) * 3, y = lerp(gm.lv + 2, gm.y + gm.h - 6, b.y);
+      glow(g, SP.bubble, x, y, b.r * 2.6, .5);
     }
-    // Clarifier: gentle downward + slight spread
-    if (d.x >= 0.48 && d.x <= 0.66) {
-      turb_y = 0.00015;
+    for (const f of flocs) {
+      f.ph += .012 * ai * boostEase;
+      f.x += Math.sin(f.y * 6.28 + f.ph) * .0016; f.y += Math.cos(f.x * 6.28 + f.ph) * .0016;
+      f.x = (f.x + 1) % 1; f.y = Math.min(.95, Math.max(.05, f.y));
+      glow(g, SP.teal, gm.x + f.x * gm.w, lerp(gm.lv + 4, gm.y + gm.h - 4, f.y), f.r * 3, .7);
     }
-    d.vx = d.vx * 0.86 + baseVx * 0.14 + (Math.random() - 0.5) * 0.00012;
-    d.vy = d.vy * 0.85 + turb_y * 0.15 + (Math.random() - 0.5) * 0.00018;
-
-    // Cursor interaction
-    const px = d.x * W, py = d.y * H;
-    const mdx = px - mx, mdy = py - my;
-    const md = Math.hypot(mdx, mdy);
-    if (md < 55 && md > 0 && mx > 0) {
-      const f = (55 - md) / 55;
-      d.vx += (mdx / md) * f * 0.0006;
-      d.vy += (mdy / md) * f * 0.0006;
+  }
+  // clarifier: cone + settling sludge + clear zone
+  { const gm = geo.clar; g.globalCompositeOperation = 'source-over';
+    const cxm = gm.x + gm.w / 2, cb = gm.y + gm.h - 3, ct = gm.y + gm.h * .45;
+    const cone = g.createLinearGradient(0, ct, 0, cb); cone.addColorStop(0, 'rgba(255,179,64,0)'); cone.addColorStop(1, 'rgba(255,179,64,.28)');
+    g.fillStyle = cone; g.beginPath(); g.moveTo(gm.x + 4, ct); g.lineTo(cxm, cb); g.lineTo(gm.x + gm.w - 4, ct); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 1; g.beginPath(); g.moveTo(gm.x + 4, ct); g.lineTo(cxm, cb); g.lineTo(gm.x + gm.w - 4, ct); g.stroke();
+    // weir
+    g.strokeStyle = 'rgba(94,231,255,.45)'; g.beginPath(); g.moveTo(gm.x + 6, gm.lv + 7); g.lineTo(gm.x + gm.w - 6, gm.lv + 7); g.stroke();
+    g.globalCompositeOperation = 'lighter';
+    for (const s of sludge) {
+      s.y += s.vy * (1.1 - .3 * Math.min(1, fs)); s.wb += .03;
+      const funnel = Math.max(0, (s.y - .45) / .55);
+      let x = lerp(gm.x + 6 + s.x * (gm.w - 12), cxm, funnel * .9) + Math.sin(s.wb) * 1.5;
+      let y = lerp(gm.lv + 10, cb - 2, s.y);
+      if (s.y > .98) Object.assign(s, spawnSludge());
+      glow(g, SP.amber, x, y, s.r * 3, .35 + s.y * .45);
     }
-
-    d.x += d.vx;
-    d.y += d.vy;
-
-    // Confine vertically to channel
-    if (d.y < Y_TOP + 0.02) { d.y = Y_TOP + 0.02; d.vy = Math.abs(d.vy) * 0.3; }
-    if (d.y > Y_BOT - 0.02) { d.y = Y_BOT - 0.02; d.vy = -Math.abs(d.vy) * 0.3; }
-
-    // Update cleanliness as it progresses through the plant
-    if (d.x > 0.22 && d.x < 0.46) d.cleanliness = Math.min(1, d.cleanliness + 0.005 * aerationIntensity);
-    else if (d.x > 0.48 && d.x < 0.66) d.cleanliness = Math.min(1, d.cleanliness + 0.004);
-    else if (d.x > 0.68 && d.x < 0.80) d.cleanliness = Math.min(1, d.cleanliness + 0.008);
-
-    // Respawn when past the end
-    if (d.x > 0.97) Object.assign(d, spawnDrop(true));
-
-    // Draw
-    const col = stageColor(d.x, d.cleanliness);
-    const drawX = d.x * W, drawY = d.y * H;
-    // Halo
-    ctx.beginPath();
-    ctx.arc(drawX, drawY, d.r + 1.2, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(${col.r},${col.g},${col.b},0.14)`;
-    ctx.fill();
-    // Core
-    ctx.beginPath();
-    ctx.arc(drawX, drawY, d.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(${col.r},${col.g},${col.b},0.68)`;
-    ctx.fill();
-    // Highlight
-    ctx.beginPath();
-    ctx.arc(drawX - d.r * 0.3, drawY - d.r * 0.3, d.r * 0.35, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255,255,255,0.4)';
-    ctx.fill();
-  });
-
-  // 4. Activated sludge flocs (swirl in aeration)
-  flocs.forEach((f) => {
-    f.phase += 0.03;
-    const orbitCx = 0.35, orbitCy = (Y_TOP + Y_BOT) / 2;
-    const dxo = f.x - orbitCx, dyo = f.y - orbitCy;
-    // gentle swirl
-    f.vx = f.vx * 0.88 + (-dyo * 0.002 * aerationIntensity) * 0.12 + (Math.random() - 0.5) * 0.0002;
-    f.vy = f.vy * 0.88 + (dxo * 0.002 * aerationIntensity) * 0.12 + (Math.random() - 0.5) * 0.00022;
-    // cursor
-    const px = f.x * W, py = f.y * H;
-    const mdx = px - mx, mdy = py - my;
-    const md = Math.hypot(mdx, mdy);
-    if (md < 50 && md > 0 && mx > 0) {
-      const ff = (50 - md) / 50;
-      f.vx += (mdx / md) * ff * 0.0007;
-      f.vy += (mdy / md) * ff * 0.0007;
+  }
+  // membrane fibres
+  { const gm = geo.mem; const n = mob ? 6 : 10;
+    for (let i = 0; i < n; i++) {
+      const x = gm.x + gm.w * (i + .5) / n;
+      g.globalCompositeOperation = 'source-over';
+      g.strokeStyle = 'rgba(150,200,255,.22)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x, gm.lv + 8); g.lineTo(x, gm.y + gm.h - 8); g.stroke();
+      g.globalCompositeOperation = 'lighter';
+      const u = (t * .35 + i * .13) % 1; glow(g, SP.blue, x, lerp(gm.y + gm.h - 8, gm.lv + 8, u), 6, .8 * Math.sin(u * Math.PI));
     }
-    f.x += f.vx;
-    f.y += f.vy;
-    // Confine to aeration tank
-    if (f.x < 0.25) { f.x = 0.25; f.vx = Math.abs(f.vx) * 0.5; }
-    if (f.x > 0.45) { f.x = 0.45; f.vx = -Math.abs(f.vx) * 0.5; }
-    if (f.y < Y_TOP + 0.03) { f.y = Y_TOP + 0.03; f.vy = Math.abs(f.vy) * 0.4; }
-    if (f.y > Y_BOT - 0.03) { f.y = Y_BOT - 0.03; f.vy = -Math.abs(f.vy) * 0.4; }
-
-    const drawX = f.x * W, drawY = f.y * H;
-    ctx.beginPath();
-    ctx.arc(drawX, drawY, f.r + 1.5, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(15,118,110,0.09)';
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(drawX, drawY, f.r, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(15,118,110,0.55)';
-    ctx.fill();
-  });
-
-  // 5. Aeration bubbles rising
-  bubbles.forEach((b) => {
-    b.wob += b.wobSpeed;
-    b.y -= b.vy * aerationIntensity * cursorBoost;
-    const drawX = b.x * W + Math.sin(b.wob) * 2.5;
-    const drawY = b.y * H;
-    if (b.y < Y_TOP + 0.02) Object.assign(b, spawnBubble());
-    ctx.beginPath();
-    ctx.arc(drawX, drawY, b.r, 0, Math.PI * 2);
-    const depth = (b.y - Y_TOP) / (Y_BOT - Y_TOP);
-    ctx.fillStyle = `rgba(29,78,216,${0.1 + (1 - depth) * 0.15})`;
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(drawX - b.r * 0.3, drawY - b.r * 0.3, b.r * 0.3, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255,255,255,0.45)';
-    ctx.fill();
-  });
-
-  // 6. Sludge particles in clarifier (settle then RAS-recycle)
-  sludgePts.forEach((s) => {
-    s.wob += 0.02;
-    s.y += s.vy;
-    const drawX = s.x * W + Math.sin(s.wob) * 1.2;
-    const drawY = s.y * H;
-    // Cursor lift
-    const mdx = drawX - mx, mdy = drawY - my;
-    const md = Math.hypot(mdx, mdy);
-    if (md < 45 && md > 0 && mx > 0) {
-      s.y -= s.vy * 5;
-      s.x += (mdx / md) * 0.0012;
+  }
+  // effluent caustics + sparkles
+  { const gm = geo.out;
+    g.save(); rr(g, gm.x, gm.y, gm.w, gm.h, 12); g.clip();
+    for (let i = 0; i < 7; i++) {
+      g.strokeStyle = `rgba(140,230,255,${.07 + .05 * Math.sin(t + i)})`; g.lineWidth = 1.2; g.beginPath();
+      for (let k = 0; k <= 20; k++) { const x = gm.x + gm.w * k / 20, y = gm.lv + 14 + i * (gm.h - 24) / 7 + Math.sin(k * .9 + t * 1.3 + i * 1.7) * 5; k ? g.lineTo(x, y) : g.moveTo(x, y); }
+      g.stroke();
     }
-    if (s.y > Y_BOT - 0.02) Object.assign(s, spawnSludge());
-    ctx.beginPath();
-    ctx.arc(drawX, drawY, s.r, 0, Math.PI * 2);
-    const depth = (s.y - Y_TOP) / (Y_BOT - Y_TOP);
-    ctx.fillStyle = `rgba(180,83,9,${0.15 + depth * 0.35})`;
-    ctx.fill();
-  });
+    g.restore();
+    for (let i = 0; i < 12; i++) { const a = Math.max(0, Math.sin(t * 2 + i * 2.1)); glow(g, SP.white, gm.x + gm.w * ((i * .618) % 1), gm.lv + 10 + (gm.h - 20) * ((i * .382) % 1), 5, a * .5); }
+  }
 
-  // 7. Biogas particles rising above digester
-  gasParts.forEach((g) => {
-    g.y -= g.vy;
-    const drawX = g.x * W + Math.sin(frames * 0.05 + g.y * 10) * 1.4;
-    const drawY = g.y * H;
-    if (g.y < 0.82) Object.assign(g, spawnGas());
-    ctx.beginPath();
-    ctx.arc(drawX, drawY, g.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(245,158,11,${g.op * 0.5})`;
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(drawX, drawY, g.r + 1.2, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(245,158,11,${g.op * 0.15})`;
-    ctx.fill();
-  });
+  // digester (glass egg) + biogas
+  { g.globalCompositeOperation = 'source-over';
+    const hv = hovId === 'dig';
+    g.save(); g.translate(DIGX, DIGY);
+    const eg = g.createRadialGradient(-DIGR * .3, -DIGR * .4, DIGR * .1, 0, 0, DIGR * 1.2);
+    eg.addColorStop(0, `rgba(255,200,120,${hv ? .5 : .32})`); eg.addColorStop(.6, 'rgba(160,90,20,.22)'); eg.addColorStop(1, 'rgba(60,30,5,.1)');
+    g.fillStyle = eg; g.beginPath(); g.ellipse(0, 0, DIGR * .82, DIGR, 0, 0, 6.283); g.fill();
+    g.strokeStyle = `rgba(255,220,170,${hv ? .8 : .45})`; g.lineWidth = hv ? 1.4 : 1; g.stroke();
+    if (hv) { g.shadowColor = 'rgba(255,179,64,.9)'; g.shadowBlur = 30; g.stroke(); g.shadowBlur = 0; }
+    g.fillStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.ellipse(-DIGR * .32, -DIGR * .45, DIGR * .14, DIGR * .28, -.5, 0, 6.283); g.fill();
+    g.restore();
+    g.font = `600 ${mob ? 9 : 10.5}px ${FONT}`; g.textAlign = 'center';
+    g.fillStyle = 'rgba(255,210,122,.85)'; g.fillText(mob ? 'Digester' : 'Digester  ·  biogas', DIGX, DIGY + DIGR + (mob ? 14 : 18));
+    g.globalCompositeOperation = 'lighter';
+    glow(g, SP.amber, DIGX, DIGY, DIGR * 1.6, .18 + .06 * Math.sin(t * 2));
+    for (const p of gas) {
+      p.y += p.vy * (.6 + fs * .4);
+      if (p.y > DIGR * 3) Object.assign(p, spawnGas());
+      const x = DIGX + p.x * DIGR * .8 + Math.sin(t * 3 + p.y * .1) * 3, y = DIGY - DIGR * .9 - p.y;
+      glow(g, SP.gold, x, y, p.r * 3, p.a * (1 - p.y / (DIGR * 3)) * .8);
+    }
+  }
 
-  // 8. Click ripples
+  // ripples
+  g.globalCompositeOperation = 'source-over';
   for (let i = ripples.length - 1; i >= 0; i--) {
-    const r = ripples[i];
-    r.rad += 1.2; r.op -= 0.008;
-    if (r.op <= 0) { ripples.splice(i, 1); continue; }
-    ctx.beginPath();
-    ctx.arc(r.x, r.y, r.rad, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(29,78,216,${r.op})`;
-    ctx.lineWidth = 0.8;
-    ctx.stroke();
+    const r = ripples[i]; r.r += 2.2; r.a -= .012;
+    if (r.a <= 0) { ripples.splice(i, 1); continue; }
+    g.strokeStyle = `rgba(94,231,255,${r.a})`; g.lineWidth = 1.2; g.beginPath(); g.arc(r.x, r.y, r.r, 0, 6.283); g.stroke();
+    g.strokeStyle = `rgba(94,231,255,${r.a * .4})`; g.beginPath(); g.arc(r.x, r.y, r.r * .6, 0, 6.283); g.stroke();
   }
+  g.globalAlpha = 1;
+  labels(g, hovId);
 
-  // 9. Cursor glow
-  if (mx > 0 && my > 0) {
-    const gg = ctx.createRadialGradient(mx, my, 0, mx, my, 55);
-    gg.addColorStop(0, 'rgba(29,78,216,0.06)');
-    gg.addColorStop(1, 'rgba(29,78,216,0)');
-    ctx.fillStyle = gg;
-    ctx.beginPath(); ctx.arc(mx, my, 55, 0, Math.PI * 2); ctx.fill();
+  // ---- composite: scene + water reflection below floor ----
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.drawImage(buf, 0, 0, W, H);
+  const reflH = H - FLOOR, srcTop = FLOOR - reflH;
+  ctx.save(); ctx.globalAlpha = .22;
+  const rows = Math.ceil(reflH / 2);
+  for (let i = 0; i < rows; i++) {
+    const yy = i * 2, off = Math.sin(t * 2.2 + i * .35) * (1 + i * .05);
+    const sy = (FLOOR - yy - 2) * DPR;
+    ctx.drawImage(buf, 0, sy, W * DPR, 2 * DPR, off, FLOOR + yy, W, 2);
   }
+  ctx.restore();
+  const fade = ctx.createLinearGradient(0, FLOOR, 0, H);
+  fade.addColorStop(0, 'rgba(0,0,0,.25)'); fade.addColorStop(1, 'rgba(0,0,0,1)');
+  ctx.fillStyle = fade; ctx.fillRect(0, FLOOR, W, H - FLOOR);
+  // side vignettes
+  const vg = ctx.createLinearGradient(0, 0, W, 0);
+  vg.addColorStop(0, 'rgba(0,0,0,.75)'); vg.addColorStop(.06, 'rgba(0,0,0,0)'); vg.addColorStop(.94, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.75)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
 
-  // 10. Update KPIs (smoothed)
-  if (frames % 5 === 0) {
-    kpiQ.textContent = Math.round(smQ);
-    kpiDO.textContent = smDO.toFixed(1);
-    kpiTSS.textContent = smTSS.toFixed(0);
-    kpiEnergy.textContent = smE.toFixed(2);
-    kpiBiogas.textContent = Math.round(smBiogas);
+  // ---- HUD ----
+  if (frames % 4 === 0) {
+    K.q.textContent = Math.round(sQ); K.do.textContent = sDO.toFixed(1); K.tss.textContent = sTSS.toFixed(1);
+    K.e.textContent = sE.toFixed(2); K.bg.textContent = Math.round(sBG);
+    const hh = Math.floor(hour), mm = Math.floor((hour - hh) * 60);
+    K.clock.textContent = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
+    K.phase.textContent = hour < 5.5 ? 'Night low flow' : hour < 11 ? 'Morning peak' : hour < 17 ? 'Daytime' : hour < 22.5 ? 'Evening peak' : 'Night low flow';
+    K.ring.setAttribute('stroke-dashoffset', (94.25 * (1 - hour / 24)).toFixed(2));
+    K.q2.textContent = 'TSS ' + sTSS.toFixed(1) + '%';
   }
-
-  // 11. Shift quality history + draw chart
-  if (frames % 12 === 0) {
-    qualHist.shift();
-    qualHist.push(smTSS / 100);
-    drawQualityChart();
-  }
-
-  requestAnimationFrame(draw);
+  if (frames % 10 === 0) { hist.shift(); hist.push(sTSS / 100); chart(); }
+  updateTip(hovId, geo);
+  if (running) requestAnimationFrame(draw);
 }
 
-draw();
+function chart() {
+  const w = qc.width / DPR, h = qc.height / DPR; qx.clearRect(0, 0, w, h);
+  const lo = .88, hi = 1.0, pts = hist.map((v, i) => [i / (hist.length - 1) * w, h - 3 - (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo) * (h - 8)]);
+  const ag = qx.createLinearGradient(0, 0, 0, h); ag.addColorStop(0, 'rgba(48,213,181,.35)'); ag.addColorStop(1, 'rgba(48,213,181,0)');
+  qx.beginPath(); qx.moveTo(0, h); pts.forEach(p => qx.lineTo(p[0], p[1])); qx.lineTo(w, h); qx.closePath(); qx.fillStyle = ag; qx.fill();
+  qx.beginPath(); pts.forEach((p, i) => i ? qx.lineTo(p[0], p[1]) : qx.moveTo(p[0], p[1])); qx.strokeStyle = '#30d5b5'; qx.lineWidth = 1.6; qx.lineJoin = 'round'; qx.stroke();
+  const e = pts[pts.length - 1]; qx.beginPath(); qx.arc(e[0] - 2, e[1], 3, 0, 6.283); qx.fillStyle = '#fff'; qx.shadowColor = '#30d5b5'; qx.shadowBlur = 8; qx.fill(); qx.shadowBlur = 0;
+}
+
+/* ---------- tooltip ---------- */
+const tip = $('tip'), tn = $('t-n'), th = $('t-h'), tp = $('t-p'), tml = $('t-ml'), tmv = $('t-mv');
+let tipId = null;
+function hideTip() { tip.classList.remove('wx-on'); tipId = null; }
+function metric(id) {
+  return { inlet: Math.round(sQ) + ' m³/h', screen: '6 mm spacing', aer: sDO.toFixed(1) + ' mg/L', clar: sTSS.toFixed(1) + ' %', mem: sE.toFixed(2) + ' kWh/m³', out: Math.round(sQ * .98) + ' m³/h', dig: Math.round(sBG) + ' Nm³/h' }[id];
+}
+function updateTip(id, geo) {
+  if (!id) { if (tipId) hideTip(); return; }
+  const s = id === 'dig' ? DIG : ST.find(x => x.id === id);
+  if (tipId !== id) { tn.textContent = 'STAGE ' + s.n; th.textContent = s.h; tp.textContent = s.p; tml.textContent = s.ml; tipId = id; }
+  tmv.textContent = metric(id);
+  const tw = tip.offsetWidth, tH = tip.offsetHeight;
+  let x, y;
+  if (id === 'dig') { x = DIGX + DIGR * 1.4; y = DIGY - tH / 2; }
+  else { const g = geo[id]; x = g.x + g.w / 2 - tw / 2; y = T1 + 14; if (y + tH > H - 8) y = T0 - tH - 50; }
+  x = Math.max(10, Math.min(W - tw - 10, x)); y = Math.max(8, Math.min(H - tH - 8, y));
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  tip.classList.add('wx-on');
+}
+
+/* ---------- scroll-driven camera (tilts flat as it comes into view) ---------- */
+function onScroll() {
+  if (reduce) return;
+  const r = stage.parentElement.getBoundingClientRect(), vh = innerHeight;
+  const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * .75)));
+  const e = 1 - Math.pow(1 - p, 3);
+  stage.style.transform = `rotateX(${(1 - e) * 18}deg) scale(${.9 + e * .1})`;
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+/* ---------- run / pause / reveal ---------- */
+let running = false;
+function start() { if (running) return; running = true; last = performance.now(); requestAnimationFrame(draw); }
+function stop() { running = false; }
+resize();
+window.addEventListener('resize', resize);
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.target === stage) { e.isIntersecting ? (reduce ? (running = false, draw(performance.now())) : start()) : stop(); }
+  else if (e.isIntersecting) e.target.classList.add('wx-in');
+}), { threshold: .15 });
+io.observe(stage); document.querySelectorAll('.wx-rv').forEach(el => io.observe(el));
+if (reduce) { for (let i = 0; i < 90; i++) { running = false; draw(performance.now() + i * 16); } }
+})();
 </script>
 </body>
 </html>
