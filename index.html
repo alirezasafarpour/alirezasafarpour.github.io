@@ -59,6 +59,25 @@ strong,b{color:var(--text-dark);font-weight:600}
 .nav-toggle{display:none;width:40px;height:40px;border:1px solid var(--border);border-radius:9px;background:#fff;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .nav-toggle span{width:16px;height:1.5px;background:var(--text-dark);transition:transform .2s,opacity .2s}
 
+
+/* statement band (Landdding-inspired) */
+.stmt{position:relative;padding:96px 48px 104px;background:var(--bg);overflow:hidden}
+.stmt-in{max-width:1120px;margin:0 auto;position:relative}
+.stmt-top,.stmt-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim)}
+.stmt-top{margin-bottom:34px}.stmt-bot{margin-top:40px}
+.stmt-top b{color:var(--accent);font-weight:500}
+.stmt-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:8px;box-shadow:0 0 0 0 rgba(15,118,110,.5);animation:stmtPulse 2.4s infinite}
+@keyframes stmtPulse{0%{box-shadow:0 0 0 0 rgba(15,118,110,.45)}70%{box-shadow:0 0 0 9px rgba(15,118,110,0)}100%{box-shadow:0 0 0 0 rgba(15,118,110,0)}}
+.stmt-text{margin:0;font-size:clamp(1.9rem,4.6vw,3.7rem);font-weight:600;letter-spacing:-.055em;line-height:1.12;color:var(--text-dark)}
+.stmt-text .w{color:rgba(17,24,39,.13);transition:color .35s ease}
+.stmt-text .w.on{color:var(--text-dark)}
+.stmt-text .w.k.on{background:linear-gradient(120deg,var(--accent) 10%,var(--teal) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stmt-cta{display:inline-flex;align-items:center;gap:8px;color:var(--text-dark);font-weight:500;letter-spacing:.06em;border-bottom:1px solid var(--border-strong);padding-bottom:3px;transition:color .2s,border-color .2s}
+.stmt-cta:hover{color:var(--accent);border-color:var(--accent)}
+.stmt-cta span{display:inline-block;transition:transform .25s}
+.stmt-cta:hover span{transform:translate(3px,-3px)}
+@media (max-width:800px){.stmt{padding:64px 20px 72px}.stmt-top,.stmt-bot{flex-direction:column;align-items:flex-start;gap:8px}}
+@media (prefers-reduced-motion:reduce){.stmt-text .w{color:var(--text-dark)}.stmt-dot{animation:none}}
 /* hero */
 .hero{position:relative;padding:136px 48px 72px;overflow:hidden;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(900px 520px at 8% 0%,rgba(29,78,216,.10),transparent 62%),radial-gradient(700px 420px at 95% 20%,rgba(15,118,110,.08),transparent 60%)}
@@ -478,6 +497,14 @@ a.contact-card:hover{transform:translateY(-2px);border-color:var(--accent-border
   </div>
 </section>
 
+
+<section class="stmt" id="statement" aria-label="What I do">
+  <div class="stmt-in">
+    <div class="stmt-top"><span><span class="stmt-dot" aria-hidden="true"></span>Open to <b>Process Engineer</b> and <b>Procestechnoloog</b> roles</span><span>Utrecht · Netherlands</span></div>
+    <p class="stmt-text" id="stmtText">I help water and wastewater teams get more out of the treatment process: <span class="k">lower energy use,</span> <span class="k">more biogas</span> and <span class="k">cleaner effluent.</span></p>
+    <div class="stmt-bot"><span>Plant data · Anaerobic digestion · Resource recovery</span><a class="stmt-cta" href="#contact">Get in touch <span aria-hidden="true">↗</span></a></div>
+  </div>
+</section>
 <div class="wx-fade wx-fade-in" aria-hidden="true"></div>
 <section class="wx-show" id="process" aria-label="Animated 3D model of a wastewater treatment plant">
   <div class="wx-head">
@@ -1770,6 +1797,34 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); stop(); loadEl.textContent = 'The 3D view paused. Scroll away and back to restart it.'; loadEl.classList.remove('wx-gone'); });
 
   function startUIOnly() { /* WebGL missing: chips + cards still explain each stage */ }
+})();
+</script>
+
+<script>
+(function(){
+  var p=document.getElementById('stmtText'); if(!p) return;
+  var out=[];
+  p.childNodes.forEach(function(n){
+    var key=n.nodeType===1&&n.classList.contains('k');
+    var t=n.textContent;
+    t.split(/(\s+)/).forEach(function(s){
+      if(!s) return;
+      if(/^\s+$/.test(s)){out.push(document.createTextNode(s));return;}
+      var e=document.createElement('span'); e.className='w'+(key?' k':''); e.textContent=s; out.push(e);
+    });
+  });
+  p.textContent=''; out.forEach(function(n){p.appendChild(n)});
+  var words=p.querySelectorAll('.w');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){words.forEach(function(w){w.classList.add('on')});return;}
+  function tick(){
+    var r=p.getBoundingClientRect(), vh=innerHeight;
+    var start=vh*0.88, end=vh*0.38;
+    var f=(start-r.top)/(start-end+r.height*0.6);
+    f=Math.max(0,Math.min(1,f));
+    var n=Math.round(f*words.length);
+    for(var i=0;i<words.length;i++) words[i].classList.toggle('on',i<n);
+  }
+  addEventListener('scroll',tick,{passive:true}); addEventListener('resize',tick); tick();
 })();
 </script>
 </body>
