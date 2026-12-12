@@ -15,12 +15,228 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b2e4f">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Site layout in the style of the original 2026 site (IBM Plex Mono, white, blue accent) */
+:root{
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --bg:#fff;--bg2:oklch(98.5% .002 247.839);
+  --text:oklch(37.3% .034 259.733);--text-dark:oklch(21% .034 264.665);--text-dim:oklch(55.1% .027 264.364);
+  --accent:#1d4ed8;--accent2:#1e40af;--accent-light:rgba(29,78,216,.07);--accent-border:rgba(29,78,216,.28);
+  --teal:#0f766e;--teal-light:rgba(15,118,110,.08);--amber:#b45309;--amber-light:rgba(180,83,9,.08);--slate:#475569;
+  --border:oklch(92.8% .006 264.531);--border-light:oklch(96.7% .003 264.542);--border-strong:oklch(87.2% .01 258.338);
+  --shadow:0 16px 40px rgba(17,24,39,.06);--r:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--mono);font-size:15.4px;line-height:1.74;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent2)}
+img{max-width:100%}
+strong,b{color:var(--text-dark);font-weight:600}
+.skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--accent);color:#fff;padding:8px 14px;border-radius:8px}
+.skip:focus{left:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 48px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s}
+.nav.scrolled{border-bottom-color:var(--border);box-shadow:0 6px 24px rgba(17,24,39,.04)}
+.brand{display:flex;align-items:center;gap:11px;color:var(--text-dark);font-weight:600;font-size:.86rem;letter-spacing:-.02em}
+.brand:hover{color:var(--text-dark)}
+.brand-mark{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:.72rem;font-weight:600;letter-spacing:.02em;background:linear-gradient(135deg,var(--accent),var(--teal));box-shadow:0 6px 16px rgba(29,78,216,.22)}
+.brand small{display:block;font-size:.64rem;font-weight:400;color:var(--text-dim);letter-spacing:.02em;line-height:1.2}
+.nav-links{display:flex;align-items:center;gap:22px}
+.nav-links a{white-space:nowrap}
+@media (max-width:1100px){.brand small{display:none}.nav-links{gap:18px}}
+.nav-links a{font-size:.8rem;color:var(--text-dim);transition:color .2s}
+.nav-links a:hover,.nav-links a.on{color:var(--text-dark)}
+.nav-links a.nav-cv{color:var(--accent);border:1px solid var(--accent-border);padding:6px 13px;border-radius:999px;background:var(--accent-light)}
+.nav-links a.nav-cv:hover{background:var(--accent);color:#fff}
+.nav-toggle{display:none;width:40px;height:40px;border:1px solid var(--border);border-radius:9px;background:#fff;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.nav-toggle span{width:16px;height:1.5px;background:var(--text-dark);transition:transform .2s,opacity .2s}
+
+/* hero */
+.hero{position:relative;padding:136px 48px 72px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(900px 520px at 8% 0%,rgba(29,78,216,.10),transparent 62%),radial-gradient(700px 420px at 95% 20%,rgba(15,118,110,.08),transparent 60%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--border-light) 1px,transparent 1px),linear-gradient(90deg,var(--border-light) 1px,transparent 1px);background-size:90px 90px;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}
+.hero-in{max-width:1120px;margin:0 auto}
+.hero-code{font-size:.68rem;color:var(--text-dim);letter-spacing:.08em;margin-bottom:20px;user-select:none}
+.hero-code span{color:var(--accent);opacity:.72}
+.hero-greeting{font-size:.94rem;color:var(--text-dim);margin-bottom:6px}
+.hero-name-row{display:flex;align-items:center;flex-wrap:wrap;gap:22px 40px}
+.hero-name{margin:0;font-size:clamp(2.9rem,6.25vw,4.95rem);font-weight:600;letter-spacing:-.065em;line-height:1.02;color:var(--text-dark)}
+.hero-name .grad{background:linear-gradient(120deg,var(--accent) 10%,var(--teal) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-logos{display:flex;align-items:center;flex-wrap:wrap;gap:22px}
+.logo-item{height:28px;display:flex;align-items:center;opacity:.62;filter:grayscale(15%);transition:opacity .28s,filter .28s,transform .28s}
+.logo-item:hover{opacity:1;filter:none;transform:translateY(-1px)}
+.logo-item img{height:100%;width:auto;max-height:28px;max-width:120px;object-fit:contain;display:block}
+.logo-sep{width:1px;height:20px;background:var(--border-strong);opacity:.45}
+.hero-role{margin:22px 0 4px;line-height:1.4;font-size:1.06rem;font-weight:500;color:var(--text-dark);letter-spacing:-.02em}
+.hero-focus{margin:0;font-size:.84rem;color:var(--text-dim)}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:.74rem;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.8);color:var(--text)}
+.chip svg{width:13px;height:13px}
+.chip.ok{border-color:rgba(15,118,110,.25);background:var(--teal-light);color:var(--teal)}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:.8rem;font-weight:500;padding:10px 18px;border-radius:10px;border:1px solid var(--border-strong);background:#fff;color:var(--text-dark);transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(17,24,39,.08);color:var(--text-dark)}
+.btn svg{width:15px;height:15px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(29,78,216,.22)}
+.btn.primary:hover{background:var(--accent2);color:#fff}
+.hero-socials{display:flex;gap:8px;margin-left:6px}
+.hero-socials a{width:38px;height:38px;border-radius:9px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-dim);background:rgba(255,255,255,.74);transition:all .2s}
+.hero-socials a:hover{border-color:var(--accent-border);color:var(--accent);box-shadow:0 12px 24px rgba(29,78,216,.08)}
+.hero-socials svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:44px}
+.kpi{padding:16px 18px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.86);box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:1.32rem;letter-spacing:-.04em;color:var(--accent);line-height:1.2}
+.kpi:nth-child(2) b{color:var(--teal)}.kpi:nth-child(3) b{color:var(--amber)}.kpi:nth-child(4) b{color:var(--slate)}
+.kpi span{display:block;margin-top:4px;font-size:.72rem;line-height:1.5;color:var(--text-dim)}
+.hero-hint{margin:26px 0 0;font-size:.74rem;color:var(--text-dim)}
+.hero-hint a{color:var(--text-dim);border-bottom:1px dashed var(--border-strong)}
+.hero-hint a:hover{color:var(--accent)}
+
+/* sections */
+.section{padding:84px 48px;border-top:1px solid var(--border-light);background:linear-gradient(180deg,#fff,var(--bg2))}
+.section.plain{background:#fff}
+.section-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:220px 1fr;gap:48px}
+.section-side{position:sticky;top:100px;align-self:start}
+.section-label{font-size:.67rem;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-weight:500;margin-bottom:8px}
+.section-title{margin:0;font-size:clamp(1.12rem,2.3vw,1.56rem);font-weight:600;letter-spacing:-.045em;line-height:1.25;color:var(--text-dark)}
+.section-underline{width:32px;height:2px;background:var(--accent);margin-top:14px;border-radius:2px}
+.section-note{margin:14px 0 0;font-size:.74rem;line-height:1.6;color:var(--text-dim)}
+
+/* about */
+.about-text p{margin:0 0 14px;font-size:.94rem}
+.about-text p:first-child{font-size:1.02rem;color:var(--text-dark)}
+.sub-h{margin:26px 0 10px;font-size:.67rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-dim);font-weight:500}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pills span{font-size:.74rem;padding:4px 11px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--text)}
+.pills.blue span{border-color:rgba(29,78,216,.18);background:var(--accent-light);color:var(--accent2)}
+.pills.teal span{border-color:rgba(15,118,110,.2);background:var(--teal-light);color:var(--teal)}
+.pills.amber span{border-color:rgba(180,83,9,.2);background:var(--amber-light);color:var(--amber)}
+
+/* experience */
+.exp-item{display:flex;gap:20px;padding:28px 0;border-bottom:1px solid var(--border-light)}
+.exp-item:first-child{padding-top:0}
+.exp-item:last-child{border-bottom:0}
+.exp-logo{flex:0 0 48px;width:48px;height:48px;border-radius:11px;border:1px solid var(--border);background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 4px 12px rgba(17,24,39,.04)}
+.exp-logo img{width:36px;height:36px;object-fit:contain}
+.exp-logo.ini{font-size:.78rem;font-weight:600;color:#fff;border:0;background:linear-gradient(135deg,var(--teal),var(--accent))}
+.exp-logo.ini.gray{background:linear-gradient(135deg,var(--slate),#94a3b8)}
+.exp-body{flex:1;min-width:0}
+.exp-header{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+.exp-company{font-size:.94rem;font-weight:600;color:var(--text-dark);letter-spacing:-.02em}
+.exp-period{font-size:.68rem;color:var(--text-dim);white-space:nowrap;border:1px solid var(--border);border-radius:999px;padding:2px 10px;background:#fff}
+.exp-role{margin-top:2px;font-size:.84rem;color:var(--accent);font-weight:500}
+.exp-context{margin:12px 0 0;padding:10px 14px;font-size:.78rem;line-height:1.65;background:var(--bg2);border-left:2px solid var(--accent);border-radius:0 8px 8px 0}
+.exp-bullets{list-style:none;margin:14px 0 0;padding:0}
+.exp-bullets li{position:relative;padding-left:18px;margin-bottom:8px;font-size:.84rem;line-height:1.68}
+.exp-bullets li::before{content:"–";position:absolute;left:0;color:var(--accent);font-weight:600}
+.hl{color:var(--amber);font-weight:600}
+.exp-skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--border)}
+.exp-skills span{font-size:.68rem;padding:3px 9px;border-radius:6px;background:var(--accent-light);color:var(--accent2)}
+.exp-fit{margin-top:12px;padding:9px 13px;font-size:.74rem;line-height:1.6;border-radius:8px;background:var(--teal-light);color:var(--teal)}
+.exp-fit strong{color:var(--teal)}
+
+/* selected work */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.proj-card{--c:var(--accent);--cl:var(--accent-light);position:relative;display:flex;flex-direction:column;padding:24px 22px 20px;border:1px solid var(--border);border-radius:var(--r);background:linear-gradient(180deg,var(--cl),#fff 46%);box-shadow:var(--shadow);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.proj-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c)}
+.proj-card:hover{transform:translateY(-3px);box-shadow:0 22px 48px rgba(17,24,39,.09)}
+.proj-card:nth-child(2){--c:var(--teal);--cl:var(--teal-light)}
+.proj-card:nth-child(3){--c:var(--amber);--cl:var(--amber-light)}
+.proj-card:nth-child(4){--c:var(--slate);--cl:rgba(71,85,105,.07)}
+.proj-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.proj-icon{font-size:1.3rem;line-height:1}
+.proj-where{font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;color:var(--c);font-weight:500;text-align:right}
+.proj-card h3{margin:0 0 8px;font-size:.98rem;font-weight:600;letter-spacing:-.03em;line-height:1.38;color:var(--text-dark)}
+.proj-card p{margin:0 0 12px;font-size:.8rem;line-height:1.66}
+.proj-result{margin-top:auto;padding:9px 12px;border-radius:8px;font-size:.76rem;font-weight:500;color:var(--text-dark);background:#fff;border:1px solid var(--border)}
+.proj-result::before{content:"✓ ";color:var(--c);font-weight:600}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.proj-tags span{font-size:.66rem;padding:2px 8px;border-radius:6px;border:1px solid var(--border);color:var(--text-dim);background:#fff}
+.proj-more{display:inline-block;margin-top:12px;font-size:.76rem;font-weight:500}
+
+/* skills */
+.skill-groups{display:grid;gap:22px}
+.skill-group h3{margin:0 0 10px;font-size:.84rem;font-weight:600;color:var(--text-dark);letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.skill-group h3 i{width:8px;height:8px;border-radius:2px;background:var(--accent)}
+.skill-group:nth-child(2) h3 i{background:var(--teal)}.skill-group:nth-child(3) h3 i{background:var(--amber)}
+
+/* education */
+.edu-item{display:flex;gap:18px;padding:22px;border:1px solid var(--border);border-radius:var(--r);background:#fff;box-shadow:var(--shadow);margin-bottom:14px}
+.edu-logos{display:flex;flex-direction:column;gap:8px}
+.edu-name{font-size:.94rem;font-weight:600;color:var(--text-dark);letter-spacing:-.02em}
+.edu-meta{font-size:.72rem;color:var(--text-dim);margin-top:2px}
+.edu-body p{margin:10px 0 0;font-size:.8rem;line-height:1.66}
+.edu-thesis{margin-top:12px;padding:10px 14px;border-radius:8px;background:var(--accent-light);font-size:.78rem;line-height:1.6}
+.edu-thesis em{color:var(--text-dark);font-style:normal;font-weight:600}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fact{padding:20px 22px;border:1px solid var(--border);border-radius:var(--r);background:#fff}
+.fact h3{margin:0 0 10px;font-size:.84rem;font-weight:600;color:var(--text-dark)}
+.fact p{margin:0;font-size:.8rem}
+.langs{list-style:none;margin:0;padding:0}
+.langs li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--border);font-size:.8rem}
+.langs li:last-child{border:0}
+.langs li span{color:var(--text-dim)}
+
+/* contact */
+.contact-lead{margin:0 0 22px;font-size:.94rem}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contact-card{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--border);border-radius:12px;background:#fff;color:var(--text);transition:transform .2s,box-shadow .2s,border-color .2s;min-width:0}
+a.contact-card:hover{transform:translateY(-2px);border-color:var(--accent-border);box-shadow:0 14px 30px rgba(29,78,216,.08);color:var(--text)}
+.contact-icon{flex:0 0 34px;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--accent-light);color:var(--accent)}
+.contact-icon svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
+.contact-card small{display:block;font-size:.64rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim)}
+.contact-card span{display:block;font-size:.8rem;color:var(--text-dark);font-weight:500;overflow-wrap:anywhere}
+
+/* footer */
+.footer{padding:36px 48px;border-top:1px solid var(--border);font-size:.72rem;color:var(--text-dim)}
+.footer-in{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.footer a{color:var(--text-dim)}.footer a:hover{color:var(--accent)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+
+/* small screens */
+@media (max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:800px){
+  .nav{padding:0 18px}
+  .nav-toggle{display:flex}
+  .nav-links{position:fixed;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 18px 18px;background:#fff;border-bottom:1px solid var(--border);box-shadow:0 18px 30px rgba(17,24,39,.06);display:none}
+  .nav.open .nav-links{display:flex}
+  .nav.open .nav-toggle span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+  .nav.open .nav-toggle span:nth-child(2){opacity:0}
+  .nav.open .nav-toggle span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+  .nav-links a{padding:12px 4px;font-size:.86rem;border-bottom:1px solid var(--border-light)}
+  .nav-links a.nav-cv{margin-top:12px;text-align:center;border-radius:10px}
+  .hero{padding:104px 20px 52px}
+  .hero-name-row{gap:16px}
+  .hero-logos{gap:14px}
+  .logo-item{height:22px}.logo-item img{max-height:22px;max-width:96px}
+  .logo-sep{display:none}
+  .hero-socials{margin-left:0}
+  .section{padding:60px 20px}
+  .section-inner{grid-template-columns:1fr;gap:22px}
+  .section-side{position:static}
+  .proj-grid,.facts,.contact-grid{grid-template-columns:1fr}
+  .exp-item{gap:14px}
+  .exp-logo{flex-basis:40px;width:40px;height:40px}
+  .exp-logo img{width:30px;height:30px}
+  .edu-item{flex-direction:column;padding:18px}
+  .edu-logos{flex-direction:row}
+  .footer{padding:28px 20px}
+}
+@media (max-width:420px){.kpis{gap:8px}.kpi{padding:13px 14px}.kpi b{font-size:1.14rem}}
+.proj-tags em{flex-basis:100%;font-style:normal;font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim)}
+</style>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -160,39 +376,56 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Alireza Safarpour, home">
-      <img class="brand-mark" src="assets/favicon.svg" alt="" width="32" height="32">
-      <span>Alireza Safarpour</span>
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#process">Process</a>
-      <a href="#experience">Experience</a>
-      <a href="#cases">Case studies</a>
-      <a href="#skills">Skills</a>
-      <a href="research.html" class="keep">Research</a>
-      <a href="#contact" class="cta">Contact</a>
-    </nav>
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="brand" href="#top" aria-label="Alireza Safarpour, home">
+    <span class="brand-mark" aria-hidden="true">AS</span>
+    <span>Alireza Safarpour<small>Process Engineer · Water &amp; Wastewater</small></span>
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#process">Process</a>
+    <a href="#experience">Experience</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="research.html">Research</a>
+    <a href="#contact">Contact</a>
+    <a class="nav-cv" href="cv/Alireza_Safarpour_CV_Process_Engineer_EN.pdf" download>CV (PDF)</a>
   </div>
-</header>
+</nav>
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="wrap">
-    <div class="eyebrow">Process engineering · water &amp; wastewater</div>
-    <h1>Alireza Safarpour</h1>
-    <div class="role">Process Engineer – Water &amp; Wastewater</div>
-    <p class="focus">Anaerobic digestion · biogas · biological treatment · industrial wastewater · resource recovery</p>
-    <div class="meta">
+  <div class="hero-in">
+    <div class="hero-code" aria-hidden="true"><span>H&#8322;O</span> &rarr; <span>[ ]</span> &#10230; <span>&asymp;</span> :: <span>&#9678;</span> &rarr; <span>&#10003;</span></div>
+    <div class="hero-greeting">Hello! &#128075;</div>
+    <div class="hero-name-row">
+      <h1 class="hero-name">This is <span class="grad">Alireza</span></h1>
+      <div class="hero-logos" aria-label="Where I have worked and studied">
+        <div class="logo-item" title="AtkinsRéalis"><img src="https://upload.wikimedia.org/wikipedia/commons/7/72/AtkinsR%C3%A9alis_logo.svg" alt="AtkinsRéalis" loading="lazy"></div>
+        <div class="logo-sep"></div>
+        <div class="logo-item" title="TU Delft"><img src="https://upload.wikimedia.org/wikipedia/en/b/b5/TU_Delft_Logo.svg" alt="TU Delft" loading="lazy" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/de/b/b5/TU_Delft_Logo.svg'"></div>
+        <div class="logo-sep"></div>
+        <div class="logo-item" title="Politecnico di Milano"><img src="data:image/jpeg;base64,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" alt="Politecnico di Milano"></div>
+        <div class="logo-sep"></div>
+        <div class="logo-item" title="FHNW"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/FHNW_Logo.svg" alt="FHNW" loading="lazy"></div>
+      </div>
+    </div>
+    <p class="hero-role">Process Engineer – Water &amp; Wastewater</p>
+    <p class="hero-focus">Anaerobic digestion · biogas · biological treatment · industrial wastewater · resource recovery</p>
+    <div class="hero-chips">
       <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Utrecht, Netherlands</span>
       <span class="chip ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>EU Permanent Resident</span>
       <span class="chip">Open to Process Engineer and Procestechnoloog roles</span>
     </div>
-    <div class="btns">
+    <div class="hero-actions">
       <a class="btn primary" href="#experience">View experience</a>
-      <a class="btn ghost" href="cv/Alireza_Safarpour_CV_Process_Engineer_EN.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Download CV (PDF)</a>
-      <a class="btn ghost" href="#contact">Contact</a>
+      <a class="btn" href="cv/Alireza_Safarpour_CV_Process_Engineer_EN.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Download CV (PDF)</a>
+      <div class="hero-socials">
+        <a href="mailto:alireza.safarpoor11@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+        <a href="https://www.linkedin.com/in/alirezasafarpour/" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="tel:+31683486623" aria-label="Phone"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+      </div>
     </div>
     <div class="kpis" aria-label="Key results">
       <div class="kpi"><b>3+ yrs</b><span>process engineering in water and wastewater</span></div>
@@ -200,6 +433,7 @@
       <div class="kpi"><b>+5%</b><span>biogas yield on municipal digesters</span></div>
       <div class="kpi"><b>+12%</b><span>efficiency on a BPMED ammonia-recovery pilot</span></div>
     </div>
+    <p class="hero-hint">Scroll down for the <a href="#process">live 3D model of a wastewater plant</a>: every flow and number follows real process logic.</p>
   </div>
 </section>
 
@@ -278,181 +512,237 @@
   <p class="wx-foot">Illustrative model with typical design values for a Dutch municipal plant of about 80,000 population equivalent. Not measured data from a specific plant. In real storms, flow above the plant’s capacity is held or overflows in the sewer system before it reaches the plant.</p>
 </section>
 
-
-<section class="alt" id="about">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">About</div>
-      <h2>Getting more out of the treatment process</h2>
+<section class="section plain" id="about">
+  <div class="section-inner">
+    <div class="section-side reveal">
+      <div class="section-label">About</div>
+      <h2 class="section-title">Getting more out of the treatment process</h2>
+      <div class="section-underline"></div>
     </div>
-    <div class="prose">
-      <p>I am a process engineer in water and wastewater treatment. I help treatment plants and industrial sites get more out of their process: <strong>higher biogas yield, lower operating cost, and effluent that meets the permit</strong>. Since 2024 I have run my own consultancy, <strong>NavyStream Consulting</strong>, advising on biological treatment, nutrient removal, process performance and technical documentation.</p>
-      <p>At <strong>AtkinsRéalis</strong> in Toronto I led anaerobic digestion optimisation across several municipal treatment plants, saving about CAD 45,000 per year and raising biogas yield by 5%. I also carried out process design and hydraulic checks, supported commissioning, and prepared Environmental Compliance Approval (ECA) applications, specifications, tender documents and O&amp;M manuals.</p>
+    <div class="about-text reveal">
+      <p>I am a process engineer in water and wastewater treatment. I help treatment plants and industrial sites get more out of their process: <strong>higher biogas yield, lower operating cost, and effluent that meets the permit</strong>.</p>
+      <p>Since 2024 I have run my own consultancy, <strong>NavyStream Consulting</strong>, advising on biological treatment, nutrient removal, process performance and technical documentation.</p>
+      <p>At <strong>AtkinsRéalis</strong> in Toronto I led anaerobic digestion optimisation across several municipal treatment plants, saving <span class="hl">about CAD 45,000 per year</span> and raising biogas yield by <span class="hl">5%</span>. I also carried out process design and hydraulic checks, supported commissioning, and prepared Environmental Compliance Approval (ECA) applications, specifications, tender documents and O&amp;M manuals.</p>
       <p>For my MSc thesis at <strong>TU Delft</strong> (NoChemNAR project) I designed and validated a bipolar membrane electrodialysis (BPMED) pilot that recovers ammonia from industrial scrubber effluent. My first engineering role was sewer network operation and hydraulic analysis at Sailab Jonoub.</p>
-      <p>MSc Environmental and Land Planning Engineering, Politecnico di Milano (thesis at TU Delft, Erasmus exchange at FHNW). English fluent, Dutch B1 and working towards B2.</p>
+      <div class="sub-h">Core focus</div>
+      <div class="pills blue"><span>Anaerobic digestion</span><span>Biogas</span><span>Activated sludge</span><span>MBBR / SBR</span><span>Nutrient removal</span><span>Industrial wastewater</span><span>Resource recovery</span><span>Process optimisation</span></div>
     </div>
   </div>
 </section>
 
 
-<section class="alt" id="experience">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Experience</div>
-      <h2>Consultancy, municipal plants and pilot research</h2>
+<section class="section" id="experience">
+  <div class="section-inner">
+    <div class="section-side reveal">
+      <div class="section-label">Experience</div>
+      <h2 class="section-title">Consultancy, municipal plants and pilot research</h2>
+      <div class="section-underline"></div>
     </div>
-    <div class="timeline">
-      <article class="job">
-        <header><div><h3>Independent Water &amp; Wastewater Process Consultant</h3><div class="org">NavyStream Consulting, Netherlands</div></div><div class="when">Aug 2024 – Present</div></header>
-        <p class="note">Registered in the Netherlands (KVK) since May 2025; before that, as a freelance engineer registered in Italy.</p>
-        <ul>
-          <li>Advise clients on wastewater treatment process performance and optimisation, covering biological treatment (MBBR, SBR) and nutrient removal.</li>
-          <li>Review plant designs and operational data and turn findings into practical process improvements, supported by process calculations in Python and MATLAB.</li>
-          <li>Prepare process descriptions, O&amp;M manuals and permit-supporting documentation, aligned with EU and Dutch frameworks (NEN-EN, STOWA).</li>
-          <li>Deliver remote engineering consultancy for Sailab Jonoub Co. on water and wastewater projects.</li>
-        </ul>
-        <div class="tags"><span>process optimisation</span><span>MBBR / SBR</span><span>nutrient removal</span><span>technical documentation</span></div>
-      </article>
-      <article class="job">
-        <header><div><h3>Environmental Process Engineer</h3><div class="org">AtkinsRéalis, Toronto, Canada</div></div><div class="when">Feb 2024 – Jan 2026</div></header>
-        <ul>
-          <li>Led anaerobic digestion optimisation across several municipal wastewater treatment plants, saving about CAD 45,000 per year and increasing biogas yield by 5%.</li>
-          <li>Cut process reaction time by 8% through structured root-cause analysis of plant water-quality data (COD, BOD, nitrogen, phosphorus, TSS).</li>
-          <li>Carried out process design checks, hydraulic checks and troubleshooting for activated sludge, MBBR and SBR systems.</li>
-          <li>Prepared Environmental Compliance Approval (ECA) applications under Ontario MECP rules, technical specifications, tender documents and O&amp;M manuals; supported commissioning and effluent monitoring.</li>
-        </ul>
-        <div class="tags"><span>anaerobic digestion</span><span>biogas</span><span>root-cause analysis</span><span>permitting</span><span>commissioning</span></div>
-      </article>
-      <article class="job">
-        <header><div><h3>Graduate Researcher – NoChemNAR Pilot (MSc thesis)</h3><div class="org">TU Delft, Department of Water Management, Delft</div></div><div class="when">Nov 2021 – Aug 2023</div></header>
-        <ul>
-          <li>Designed and validated a bench-to-pilot bipolar membrane electrodialysis (BPMED) system that recovers ammonia from industrial scrubber effluent.</li>
-          <li>Improved system efficiency by 12% by optimising operating conditions (current density, flow rate).</li>
-          <li>Ran pilot monitoring, ion chromatography analysis, mass-balance modelling and data analysis in Python; reported results to supervisors and project partners.</li>
-        </ul>
-        <div class="tags"><span>BPMED</span><span>resource recovery</span><span>pilot plant</span><span>ion chromatography</span><span>Python</span></div>
-      </article>
-      <article class="job">
-        <header><div><h3>Civil Engineer</h3><div class="org">Sailab Jonoub Co., Tehran, Iran</div></div><div class="when">Mar 2018 – Jul 2019</div></header>
-        <ul>
-          <li>Sewer network operation and maintenance: inspection planning, CCTV surveys, fault finding and rehabilitation follow-up.</li>
-          <li>Hydraulic analysis, technical site reports and contractor coordination on site.</li>
-        </ul>
-        <div class="tags"><span>sewer systems</span><span>CCTV inspection</span><span>hydraulic analysis</span></div>
-      </article>
+    <div>
+      <div class="exp-item reveal">
+        <div class="exp-logo ini" aria-hidden="true">NS</div>
+        <div class="exp-body">
+          <div class="exp-header"><span class="exp-company">NavyStream Consulting, Netherlands</span><span class="exp-period">Aug 2024 – Present</span></div>
+          <div class="exp-role">Independent Water &amp; Wastewater Process Consultant</div>
+          <div class="exp-context">My own consultancy. Registered in the Netherlands (KVK) since May 2025; before that, as a freelance engineer registered in Italy.</div>
+          <ul class="exp-bullets">
+            <li><strong>Process performance:</strong> advise clients on wastewater treatment process performance and optimisation, covering biological treatment (MBBR, SBR) and nutrient removal.</li>
+            <li><strong>Design and data reviews:</strong> review plant designs and operational data and turn findings into practical process improvements, supported by process calculations in Python and MATLAB.</li>
+            <li><strong>Documentation:</strong> prepare process descriptions, O&amp;M manuals and permit-supporting documentation, aligned with EU and Dutch frameworks (NEN-EN, STOWA).</li>
+            <li><strong>Remote engineering:</strong> deliver consultancy for Sailab Jonoub Co. on water and wastewater projects.</li>
+          </ul>
+          <div class="exp-skills"><span>process optimisation</span><span>MBBR / SBR</span><span>nutrient removal</span><span>technical documentation</span></div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-logo"><img src="https://www.google.com/s2/favicons?domain=atkinsrealis.com&amp;sz=128" alt="AtkinsRéalis logo" loading="lazy"></div>
+        <div class="exp-body">
+          <div class="exp-header"><span class="exp-company">AtkinsRéalis, Toronto, Canada</span><span class="exp-period">Feb 2024 – Jan 2026</span></div>
+          <div class="exp-role">Environmental Process Engineer</div>
+          <div class="exp-context">Global engineering and project management consultancy (formerly SNC-Lavalin). I worked on municipal water and wastewater infrastructure in Ontario.</div>
+          <ul class="exp-bullets">
+            <li><strong>Digester optimisation:</strong> led anaerobic digestion optimisation across several municipal wastewater treatment plants, saving <span class="hl">about CAD 45,000 per year</span> and increasing biogas yield by <span class="hl">5%</span>.</li>
+            <li><strong>Root-cause analysis:</strong> cut process reaction time by <span class="hl">8%</span> through structured analysis of plant water-quality data (COD, BOD, nitrogen, phosphorus, TSS).</li>
+            <li><strong>Process design:</strong> carried out design checks, hydraulic checks and troubleshooting for activated sludge, MBBR and SBR systems.</li>
+            <li><strong>Permitting and delivery:</strong> prepared Environmental Compliance Approval (ECA) applications under Ontario MECP rules, technical specifications, tender documents and O&amp;M manuals; supported commissioning and effluent monitoring.</li>
+          </ul>
+          <div class="exp-skills"><span>anaerobic digestion</span><span>biogas</span><span>root-cause analysis</span><span>permitting</span><span>commissioning</span></div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-logo"><img src="https://www.google.com/s2/favicons?domain=tudelft.nl&amp;sz=128" alt="TU Delft logo" loading="lazy"></div>
+        <div class="exp-body">
+          <div class="exp-header"><span class="exp-company">TU Delft, Department of Water Management</span><span class="exp-period">Nov 2021 – Aug 2023</span></div>
+          <div class="exp-role">Graduate Researcher – NoChemNAR Pilot (MSc thesis)</div>
+          <div class="exp-context">NoChemNAR is an EU Horizon 2020 research project on industrial wastewater treatment and resource recovery.</div>
+          <ul class="exp-bullets">
+            <li><strong>Pilot design:</strong> designed and validated a bench-to-pilot bipolar membrane electrodialysis (BPMED) system that recovers ammonia from industrial scrubber effluent.</li>
+            <li><strong>Optimisation:</strong> improved system efficiency by <span class="hl">12%</span> by optimising operating conditions (current density, flow rate).</li>
+            <li><strong>Analysis and reporting:</strong> ran pilot monitoring, ion chromatography analysis, mass-balance modelling and data analysis in Python; reported results to supervisors and project partners.</li>
+          </ul>
+          <div class="exp-skills"><span>BPMED</span><span>resource recovery</span><span>pilot plant</span><span>ion chromatography</span><span>Python</span></div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-logo ini gray" aria-hidden="true">SJ</div>
+        <div class="exp-body">
+          <div class="exp-header"><span class="exp-company">Sailab Jonoub Co., Tehran, Iran</span><span class="exp-period">Mar 2018 – Jul 2019</span></div>
+          <div class="exp-role">Civil Engineer</div>
+          <ul class="exp-bullets">
+            <li><strong>Sewer networks:</strong> operation and maintenance, inspection planning, CCTV surveys, fault finding and rehabilitation follow-up.</li>
+            <li><strong>Site engineering:</strong> hydraulic analysis, technical site reports and contractor coordination on site.</li>
+          </ul>
+          <div class="exp-skills"><span>sewer systems</span><span>CCTV inspection</span><span>hydraulic analysis</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="cases">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Case studies</div>
-      <h2>Selected work</h2>
+<section class="section plain" id="work">
+  <div class="section-inner">
+    <div class="section-side reveal">
+      <div class="section-label">Selected work</div>
+      <h2 class="section-title">Projects and results</h2>
+      <div class="section-underline"></div>
+      <p class="section-note">What I did, what it achieved, and where it is relevant for your team.</p>
     </div>
-    <div class="grid">
-      <article class="card">
-        <div class="k">AtkinsRéalis · municipal WWTPs</div>
+    <div class="proj-grid">
+      <article class="proj-card reveal">
+        <div class="proj-top"><span class="proj-icon" aria-hidden="true">&#128293;</span><span class="proj-where">AtkinsRéalis · municipal WWTPs</span></div>
         <h3>Anaerobic digestion and biogas optimisation</h3>
         <p>Reviewed digester operation with plant data across several municipal wastewater treatment plants and adjusted operation to improve gas production and cut operating cost.</p>
-        <div class="result">About CAD 45,000 saved per year and 5% higher biogas yield.</div>
-        <p class="fit"><b>Relevant for:</b> procestechnoloog rwzi, industrial anaerobic treatment and biogas plants.</p>
+        <div class="proj-result">About CAD 45,000 saved per year and 5% higher biogas yield.</div>
+        <div class="proj-tags"><em>Relevant for</em><span>procestechnoloog rwzi</span><span>industrial anaerobic treatment</span><span>biogas plants</span></div>
       </article>
-      <article class="card">
-        <div class="k">TU Delft · NoChemNAR</div>
+      <article class="proj-card reveal">
+        <div class="proj-top"><span class="proj-icon" aria-hidden="true">&#9879;&#65039;</span><span class="proj-where">TU Delft · NoChemNAR</span></div>
         <h3>Ammonia recovery from industrial effluent by BPMED</h3>
         <p>Designed and validated a bench-to-pilot bipolar membrane electrodialysis system and tested operating conditions such as current density and flow rate. Ion chromatography, mass balance and Python data analysis.</p>
-        <div class="result">12% higher system efficiency.</div>
-        <p class="fit"><b>Relevant for:</b> resource recovery, industrial water treatment, technology suppliers.</p>
-        <a class="more" href="research.html">Read about the research →</a>
+        <div class="proj-result">12% higher system efficiency.</div>
+        <div class="proj-tags"><em>Relevant for</em><span>resource recovery</span><span>industrial water treatment</span><span>technology suppliers</span></div>
+        <a class="proj-more" href="research.html">Read about the research →</a>
       </article>
-      <article class="card">
-        <div class="k">NavyStream Consulting</div>
+      <article class="proj-card reveal">
+        <div class="proj-top"><span class="proj-icon" aria-hidden="true">&#128167;</span><span class="proj-where">NavyStream Consulting</span></div>
         <h3>Process consultancy for water and wastewater projects</h3>
         <p>Process performance reviews of biological treatment and nutrient removal, and technical documentation such as process descriptions and O&amp;M manuals, including remote consultancy for Sailab Jonoub Co.</p>
-        <p class="fit"><b>Relevant for:</b> engineering consultancies, industrial water companies, water authorities.</p>
+        <div class="proj-tags"><em>Relevant for</em><span>engineering consultancies</span><span>industrial water companies</span><span>water authorities</span></div>
       </article>
-      <article class="card">
-        <div class="k">AtkinsRéalis · plant data</div>
+      <article class="proj-card reveal">
+        <div class="proj-top"><span class="proj-icon" aria-hidden="true">&#128202;</span><span class="proj-where">AtkinsRéalis · plant data</span></div>
         <h3>Root-cause analysis of water-quality data</h3>
         <p>Structured analysis of influent and effluent data (COD, BOD, nitrogen, phosphorus, TSS) to find what was slowing the process down, followed by targeted operational changes.</p>
-        <div class="result">8% shorter process reaction time.</div>
-        <p class="fit"><b>Relevant for:</b> process optimisation, operations support, data-driven plant management.</p>
+        <div class="proj-result">8% shorter process reaction time.</div>
+        <div class="proj-tags"><em>Relevant for</em><span>process optimisation</span><span>operations support</span><span>data-driven plant management</span></div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="alt" id="skills">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Skills</div>
-      <h2>What I bring to a process team</h2>
+<section class="section" id="skills">
+  <div class="section-inner">
+    <div class="section-side reveal">
+      <div class="section-label">Skills</div>
+      <h2 class="section-title">What I bring to a process team</h2>
+      <div class="section-underline"></div>
     </div>
-    <div class="skills">
-      <div><h3>Process</h3><div class="pill-list"><span>Anaerobic digestion</span><span>Biogas</span><span>Sludge treatment</span><span>Activated sludge</span><span>MBBR</span><span>SBR</span><span>Nutrient removal</span><span>Industrial wastewater</span><span>Resource recovery</span><span>Electrodialysis (BPMED)</span><span>Mass balance</span><span>Hydraulic analysis</span></div></div>
-      <div><h3>Engineering &amp; projects</h3><div class="pill-list"><span>Process optimisation</span><span>Root-cause analysis</span><span>Process design checks</span><span>Commissioning support</span><span>Technical specifications</span><span>Tender documents</span><span>O&amp;M manuals</span><span>Environmental permitting</span><span>Sewer systems</span><span>CCTV inspection</span></div></div>
-      <div><h3>Data, tools &amp; standards</h3><div class="pill-list"><span>Python</span><span>MATLAB</span><span>R</span><span>QGIS</span><span>ArcGIS</span><span>Ion chromatography</span><span>AutoCAD (basic)</span><span>NEN-EN standards</span><span>STOWA guidelines</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="education">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Education &amp; languages</div>
-      <h2>Background</h2>
-    </div>
-    <div class="facts">
-      <div class="card fact">
-        <h3>MSc Environmental and Land Planning Engineering</h3>
-        <div class="when">Politecnico di Milano · Oct 2019 – Oct 2023</div>
-        <p>Thesis research at TU Delft (Nov 2021 – Aug 2023): <em>Ammonia Recovery from Industrial Scrubbing Effluent by BPMED</em>. Supervised by Prof. Jules van Lier and Dr. Henri Spanjers (TU Delft) and Dr. Saverio Latorrata (Politecnico di Milano).</p>
-        <p>Erasmus exchange semester at FHNW, Switzerland (Feb – Jul 2021, SEMP scholarship).</p>
-        <h3 style="margin-top:16px">BSc Civil Engineering</h3>
-        <div class="when">Islamic Azad University, Tehran · 2014 – 2018</div>
-      </div>
-      <div class="card fact">
-        <h3>Languages</h3>
-        <ul class="langs">
-          <li>English <span>Full professional</span></li>
-          <li>Dutch <span>B1, working towards B2</span></li>
-          <li>Persian <span>Native</span></li>
-        </ul>
-        <h3 style="margin-top:16px">Work authorisation</h3>
-        <p>EU Permanent Resident, living in the Netherlands. No sponsorship needed.</p>
-      </div>
+    <div class="skill-groups reveal">
+      <div class="skill-group"><h3><i></i>Process</h3><div class="pills blue"><span>Anaerobic digestion</span><span>Biogas</span><span>Sludge treatment</span><span>Activated sludge</span><span>MBBR</span><span>SBR</span><span>Nutrient removal</span><span>Industrial wastewater</span><span>Resource recovery</span><span>Electrodialysis (BPMED)</span><span>Mass balance</span><span>Hydraulic analysis</span></div></div>
+      <div class="skill-group"><h3><i></i>Engineering &amp; projects</h3><div class="pills teal"><span>Process optimisation</span><span>Root-cause analysis</span><span>Process design checks</span><span>Commissioning support</span><span>Technical specifications</span><span>Tender documents</span><span>O&amp;M manuals</span><span>Environmental permitting</span><span>Sewer systems</span><span>CCTV inspection</span></div></div>
+      <div class="skill-group"><h3><i></i>Data, tools &amp; standards</h3><div class="pills amber"><span>Python</span><span>MATLAB</span><span>R</span><span>QGIS</span><span>ArcGIS</span><span>Ion chromatography</span><span>AutoCAD (basic)</span><span>NEN-EN standards</span><span>STOWA guidelines</span></div></div>
     </div>
   </div>
 </section>
 
-<section id="contact" style="padding-top:20px">
-  <div class="wrap">
-    <div class="contact">
-      <div>
-        <div class="eyebrow" style="color:#7ee0d3">Contact</div>
-        <h2>Looking for a process engineer?</h2>
-        <p>I am open to Process Engineer and Procestechnoloog roles with technology suppliers, industrial water companies, engineering consultancies and waterschappen. Based in Utrecht and happy to relocate within the Netherlands.</p>
-        <a class="btn primary" href="mailto:alireza.safarpoor11@gmail.com">Email me</a>
+<section class="section plain" id="education">
+  <div class="section-inner">
+    <div class="section-side reveal">
+      <div class="section-label">Education &amp; languages</div>
+      <h2 class="section-title">Background</h2>
+      <div class="section-underline"></div>
+    </div>
+    <div>
+      <div class="edu-item reveal">
+        <div class="edu-logos">
+          <div class="exp-logo"><img src="data:image/jpeg;base64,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" alt="Politecnico di Milano logo"></div>
+          <div class="exp-logo"><img src="https://www.google.com/s2/favicons?domain=tudelft.nl&amp;sz=128" alt="TU Delft logo" loading="lazy"></div>
+        </div>
+        <div class="edu-body">
+          <div class="edu-name">MSc Environmental and Land Planning Engineering</div>
+          <div class="edu-meta">Politecnico di Milano · Oct 2019 – Oct 2023</div>
+          <div class="edu-thesis">Thesis research at TU Delft (Nov 2021 – Aug 2023): <em>Ammonia Recovery from Industrial Scrubbing Effluent by BPMED</em>. Supervised by Prof. Jules van Lier and Dr. Henri Spanjers (TU Delft) and Dr. Saverio Latorrata (Politecnico di Milano).</div>
+          <p>Erasmus exchange semester at FHNW, Switzerland (Feb – Jul 2021, SEMP scholarship).</p>
+        </div>
       </div>
-      <dl>
-        <dt>Email</dt><dd><a href="mailto:alireza.safarpoor11@gmail.com">alireza.safarpoor11@gmail.com</a></dd>
-        <dt>Phone</dt><dd><a href="tel:+31683486623">+31 6 83 48 66 23</a></dd>
-        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/alirezasafarpour/" rel="noopener">linkedin.com/in/alirezasafarpour</a></dd>
-        <dt>Location</dt><dd>Utrecht, Netherlands</dd>
-        <dt>CV</dt><dd><a href="cv/Alireza_Safarpour_CV_Process_Engineer_EN.pdf" download>Download (PDF, English)</a></dd>
-      </dl>
+      <div class="edu-item reveal">
+        <div class="edu-logos"><div class="exp-logo ini gray" aria-hidden="true">IAU</div></div>
+        <div class="edu-body">
+          <div class="edu-name">BSc Civil Engineering</div>
+          <div class="edu-meta">Islamic Azad University, Tehran · 2014 – 2018</div>
+        </div>
+      </div>
+      <div class="facts reveal">
+        <div class="fact">
+          <h3>Languages</h3>
+          <ul class="langs">
+            <li>English <span>Full professional</span></li>
+            <li>Dutch <span>B1, working towards B2</span></li>
+            <li>Persian <span>Native</span></li>
+          </ul>
+        </div>
+        <div class="fact">
+          <h3>Work authorisation</h3>
+          <p>EU Permanent Resident, living in the Netherlands. No sponsorship needed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="section-inner">
+    <div class="section-side reveal">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Looking for a process engineer?</h2>
+      <div class="section-underline"></div>
+    </div>
+    <div class="reveal">
+      <p class="contact-lead">I am open to Process Engineer and Procestechnoloog roles with technology suppliers, industrial water companies, engineering consultancies and waterschappen. Based in Utrecht and happy to relocate within the Netherlands.</p>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:alireza.safarpoor11@gmail.com"><span class="contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span><div><small>Email</small><span>alireza.safarpoor11@gmail.com</span></div></a>
+        <a class="contact-card" href="tel:+31683486623"><span class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div><small>Phone</small><span>+31 6 83 48 66 23</span></div></a>
+        <a class="contact-card" href="https://www.linkedin.com/in/alirezasafarpour/" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span><div><small>LinkedIn</small><span>linkedin.com/in/alirezasafarpour</span></div></a>
+        <a class="contact-card" href="cv/Alireza_Safarpour_CV_Process_Engineer_EN.pdf" download><span class="contact-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg></span><div><small>CV</small><span>Download (PDF, English)</span></div></a>
+      </div>
     </div>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Alireza Safarpour</span>
-    <span><a href="research.html">Research</a> · <a href="https://www.linkedin.com/in/alirezasafarpour/" rel="noopener">LinkedIn</a></span>
+<footer class="footer">
+  <div class="footer-in">
+    <span>© 2026 Alireza Safarpour · Utrecht, Netherlands</span>
+    <span><a href="research.html">Research</a> · <a href="https://www.linkedin.com/in/alirezasafarpour/" rel="noopener">LinkedIn</a> · <a href="#top">Back to top ↑</a></span>
   </div>
 </footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),t=document.getElementById('navToggle'),links=document.getElementById('navLinks');
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>8)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  t.addEventListener('click',function(){var o=nav.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false')});
+  links.addEventListener('click',function(e){if(e.target.closest('a')){nav.classList.remove('open');t.setAttribute('aria-expanded','false')}});
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('vis')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
 
 <script type="module">
 import * as THREE from 'three';
