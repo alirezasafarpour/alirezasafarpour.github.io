@@ -2,231 +2,461 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alireza Safarpour — Portfolio</title>
-<meta name="description" content="Environmental Engineer — Water & Wastewater Treatment. Portfolio for academic (PhD/research) and industry applications.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alireza Safarpour | Process Engineer – Water &amp; Wastewater</title>
+<meta name="description" content="Alireza Safarpour, process engineer in water and wastewater treatment based in Utrecht. Anaerobic digestion and biogas, biological treatment, industrial wastewater and resource recovery (BPMED, TU Delft). EU Permanent Resident.">
+<meta name="author" content="Alireza Safarpour">
+<link rel="canonical" href="https://alirezasafarpour.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Alireza Safarpour | Process Engineer – Water & Wastewater">
+<meta property="og:description" content="Anaerobic digestion and biogas, biological treatment, industrial wastewater and resource recovery. Based in Utrecht, EU Permanent Resident.">
+<meta property="og:url" content="https://alirezasafarpour.github.io/">
+<meta property="og:image" content="https://alirezasafarpour.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b2e4f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#ffffff;
-  --bg2:oklch(98.5% .002 247.839);
-  --border:oklch(92.8% .006 264.531);
-  --border-strong:oklch(87.2% .01 258.338);
-  --text:oklch(37.3% .034 259.733);
-  --text-dim:oklch(55.1% .027 264.364);
-  --text-dark:oklch(21% .034 264.665);
-  --accent:#1d4ed8;
-  --accent2:#1e40af;
-  --accent-light:rgba(29,78,216,0.08);
-  --accent-border:rgba(29,78,216,0.18);
-  --teal:#0f766e;
-  --teal-light:rgba(15,118,110,0.08);
-  --teal-border:rgba(15,118,110,0.2);
-  --amber:#b45309;
-  --amber-light:rgba(180,83,9,0.08);
-  --amber-border:rgba(180,83,9,0.2);
-  --mono:'IBM Plex Mono',monospace;
-  --shadow:0 16px 40px rgba(17,24,39,0.06);
-}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
-
-/* ─── Ambient background ─── */
-.ambient{position:fixed;inset:0;pointer-events:none;z-index:-1;background:
-  radial-gradient(ellipse 1000px 800px at 15% 20%,rgba(29,78,216,0.15) 0%,transparent 55%),
-  radial-gradient(ellipse 900px 700px at 85% 85%,rgba(15,118,110,0.08) 0%,transparent 55%),
-  linear-gradient(180deg,#fff 0%,#fafbfc 100%)}
-.ambient::before{content:'';position:absolute;inset:0;background-image:
-  linear-gradient(to right,rgba(229,231,235,0.5) 1px,transparent 1px),
-  linear-gradient(to bottom,rgba(229,231,235,0.5) 1px,transparent 1px);
-  background-size:90px 90px;mask-image:radial-gradient(80% 80% at 50% 50%,#fff,transparent);opacity:.55}
-
-/* ─── Top bar ─── */
-.topbar{padding:22px 48px;display:flex;justify-content:space-between;align-items:center;opacity:0;animation:fadeIn .6s .1s forwards}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent) 0%,var(--teal) 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:.78rem;letter-spacing:-.02em}
-.brand-name{font-size:.9rem;color:var(--text-dark);font-weight:600;letter-spacing:-.02em}
-.brand-sub{font-size:.62rem;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;margin-top:1px}
-.top-links{display:flex;gap:16px;align-items:center}
-.top-link{font-size:.78rem;color:var(--text-dim);text-decoration:none;transition:color .2s;display:flex;align-items:center;gap:5px}
-.top-link:hover{color:var(--accent)}
-.top-link svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.6}
-
-/* ─── Main ─── */
-main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px 48px 60px;position:relative}
-
-.intro{text-align:center;margin-bottom:56px;max-width:720px;opacity:0;animation:fadeIn .7s .3s forwards}
-.intro-tag{font-family:var(--mono);font-size:.66rem;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px;display:inline-flex;align-items:center;gap:8px}
-.intro-tag::before,.intro-tag::after{content:'';width:24px;height:1px;background:var(--accent-border)}
-.intro h1{font-family:var(--mono);font-size:clamp(2.2rem,5vw,3.6rem);color:var(--text-dark);font-weight:600;letter-spacing:-.06em;line-height:1.05;margin-bottom:20px}
-.intro h1 .accent{color:var(--accent);font-style:italic;font-weight:500}
-.intro-sub{font-size:.98rem;color:var(--text);line-height:1.75;max-width:560px;margin:0 auto}
-.intro-sub strong{color:var(--text-dark);font-weight:500}
-.intro-logos{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:28px;flex-wrap:wrap;opacity:.6}
-.intro-logos img{height:22px;width:auto;filter:grayscale(25%)}
-.intro-logo-sep{width:1px;height:16px;background:var(--border-strong);opacity:.45}
-
-/* ─── Choice cards ─── */
-.choice{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:960px;width:100%;opacity:0;animation:fadeIn .7s .55s forwards}
-.card{position:relative;padding:34px 32px;border:1px solid var(--border);border-radius:18px;background:rgba(255,255,255,0.86);backdrop-filter:blur(10px);transition:all .35s cubic-bezier(.23,1,.32,1);text-decoration:none;color:inherit;overflow:hidden;display:flex;flex-direction:column;min-height:380px}
-.card::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--card-accent);transform:scaleX(.3);transform-origin:left;transition:transform .4s ease}
-.card:hover::before{transform:scaleX(1)}
-.card:hover{transform:translateY(-4px);box-shadow:0 24px 56px rgba(17,24,39,0.08);border-color:var(--card-border)}
-.card.academic{--card-accent:var(--accent);--card-border:var(--accent-border);--card-bg:var(--accent-light)}
-.card.industry{--card-accent:var(--teal);--card-border:var(--teal-border);--card-bg:var(--teal-light)}
-.card-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
-.card-icon{width:46px;height:46px;border-radius:12px;background:var(--card-bg);display:flex;align-items:center;justify-content:center;transition:transform .3s}
-.card:hover .card-icon{transform:scale(1.06) rotate(-3deg)}
-.card-icon svg{width:22px;height:22px;stroke:var(--card-accent);fill:none;stroke-width:1.5}
-.card-tag{font-family:var(--mono);font-size:.58rem;color:var(--card-accent);letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--card-border);border-radius:999px;background:var(--card-bg);font-weight:500}
-.card h2{font-family:var(--mono);font-size:1.55rem;color:var(--text-dark);font-weight:600;letter-spacing:-.04em;margin-bottom:8px;line-height:1.2}
-.card h2 .em{color:var(--card-accent);font-style:italic;font-weight:500}
-.card-lead{font-size:.88rem;color:var(--text);line-height:1.78;margin-bottom:20px;font-weight:400}
-.card-points{list-style:none;margin-bottom:22px;flex:1}
-.card-points li{font-size:.8rem;color:var(--text);line-height:1.72;padding-left:18px;position:relative;margin-bottom:6px;font-weight:400}
-.card-points li::before{content:'';position:absolute;left:0;top:9px;width:8px;height:1px;background:var(--card-accent);opacity:.65}
-.card-points li strong{color:var(--text-dark);font-weight:500}
-.card-cta{display:flex;justify-content:space-between;align-items:center;padding-top:18px;border-top:1px dashed var(--border-strong)}
-.card-cta-label{font-family:var(--mono);font-size:.72rem;color:var(--card-accent);font-weight:500;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
-.card-cta-label .kbd{font-size:.56rem;padding:2px 6px;border:1px solid var(--card-border);border-radius:4px;color:var(--card-accent);background:var(--card-bg);font-weight:600;letter-spacing:.04em}
-.card-arrow{width:30px;height:30px;border-radius:50%;border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center;transition:all .3s;background:rgba(255,255,255,0.7)}
-.card:hover .card-arrow{background:var(--card-accent);border-color:var(--card-accent);transform:translateX(4px)}
-.card-arrow svg{width:12px;height:12px;stroke:var(--card-accent);fill:none;stroke-width:2;transition:stroke .3s}
-.card:hover .card-arrow svg{stroke:#fff}
-
-/* ─── Footer ─── */
-footer{padding:28px 48px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);background:rgba(255,255,255,0.6);backdrop-filter:blur(8px);flex-wrap:wrap;gap:12px;opacity:0;animation:fadeIn .6s .9s forwards}
-.foot-copy{font-family:var(--mono);font-size:.66rem;color:var(--text-dim)}
-.foot-links{display:flex;gap:16px}
-.foot-link{font-size:.74rem;color:var(--text-dim);text-decoration:none;transition:color .2s;display:flex;align-items:center;gap:5px}
-.foot-link:hover{color:var(--accent)}
-.foot-link svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.6}
-
-@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-
-@media(max-width:800px){
-  .topbar{padding:16px 20px}
-  main{padding:16px 20px 40px}
-  .intro{margin-bottom:32px}
-  .intro h1{font-size:2rem}
-  .choice{grid-template-columns:1fr;gap:14px}
-  .card{padding:26px 22px;min-height:auto}
-  footer{padding:20px 20px;flex-direction:column;text-align:center}
-  .top-links .top-link span{display:none}
-  .intro-logos{gap:14px}
-  .intro-logo-sep{display:none}
-}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Alireza Safarpour","jobTitle":"Process Engineer – Water & Wastewater","url":"https://alirezasafarpour.github.io/","address":{"@type":"PostalAddress","addressLocality":"Utrecht","addressCountry":"NL"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Politecnico di Milano"},{"@type":"CollegeOrUniversity","name":"Islamic Azad University"}],"knowsAbout":["Wastewater treatment","Anaerobic digestion","Biogas","Process optimisation","Resource recovery","Bipolar membrane electrodialysis"],"sameAs":["https://www.linkedin.com/in/alirezasafarpour/"]}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="ambient"></div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Alireza Safarpour, home">
+      <img class="brand-mark" src="assets/favicon.svg" alt="" width="32" height="32">
+      <span>Alireza Safarpour</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#process">Process</a>
+      <a href="#experience">Experience</a>
+      <a href="#cases">Case studies</a>
+      <a href="#skills">Skills</a>
+      <a href="research.html" class="keep">Research</a>
+      <a href="#contact" class="cta">Contact</a>
+    </nav>
+  </div>
+</header>
 
-<div class="topbar">
-  <div class="brand">
-    <div class="brand-mark">AS</div>
-    <div>
-      <div class="brand-name">Alireza Safarpour</div>
-      <div class="brand-sub">Environmental Engineer</div>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">Process engineering · water &amp; wastewater</div>
+    <h1>Alireza Safarpour</h1>
+    <div class="role">Process Engineer – Water &amp; Wastewater</div>
+    <p class="focus">Anaerobic digestion · biogas · biological treatment · industrial wastewater · resource recovery</p>
+    <div class="meta">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Utrecht, Netherlands</span>
+      <span class="chip ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>EU Permanent Resident</span>
+      <span class="chip">Open to Process Engineer and Procestechnoloog roles</span>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="#experience">View experience</a>
+      <a class="btn ghost" href="cv/Alireza_Safarpour_CV_Process_Engineer_EN.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Download CV (PDF)</a>
+      <a class="btn ghost" href="#contact">Contact</a>
+    </div>
+    <div class="kpis" aria-label="Key results">
+      <div class="kpi"><b>3+ yrs</b><span>process engineering in water and wastewater</span></div>
+      <div class="kpi"><b>~CAD 45k</b><span>saved per year through digester optimisation</span></div>
+      <div class="kpi"><b>+5%</b><span>biogas yield on municipal digesters</span></div>
+      <div class="kpi"><b>+12%</b><span>efficiency on a BPMED ammonia-recovery pilot</span></div>
     </div>
   </div>
-  <div class="top-links">
-    <a class="top-link" href="mailto:Alireza.safarpour@mail.polimi.it">
-      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      <span>Email</span>
-    </a>
-    <a class="top-link" href="https://www.linkedin.com/in/alirezasafarpour/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-      <span>LinkedIn</span>
-    </a>
-  </div>
-</div>
+</section>
 
-<main>
-
-  <div class="intro">
-    <div class="intro-tag">Select your path</div>
-    <h1>Hello — I'm Alireza.</h1>
-    <p class="intro-sub">Environmental Engineer with an M.Sc. from <strong>TU Delft</strong>, <strong>Politecnico di Milano</strong>, and <strong>FHNW</strong>, with industry experience at <strong>AtkinsRéalis</strong> — bridging <strong>water &amp; wastewater research</strong> and <strong>full-scale engineering practice</strong>. Choose the lens you'd like to see my profile through.</p>
-    <div class="intro-logos">
-      <img src="https://upload.wikimedia.org/wikipedia/en/b/b5/TU_Delft_Logo.svg" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/de/b/b5/TU_Delft_Logo.svg'" alt="TU Delft">
-      <span class="intro-logo-sep"></span>
-      <img src="data:image/jpeg;base64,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" alt="Politecnico di Milano">
-      <span class="intro-logo-sep"></span>
-      <img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/FHNW_Logo.svg" onerror="this.onerror=null;this.src='https://logo.clearbit.com/fhnw.ch'" alt="FHNW">
-      <span class="intro-logo-sep"></span>
-      <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/AtkinsR%C3%A9alis_logo.svg" onerror="this.onerror=null;this.src='https://logo.clearbit.com/atkinsrealis.com'" alt="AtkinsRéalis">
+<section class="alt" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">About</div>
+      <h2>Getting more out of the treatment process</h2>
+    </div>
+    <div class="prose">
+      <p>I am a process engineer in water and wastewater treatment. I help treatment plants and industrial sites get more out of their process: <strong>higher biogas yield, lower operating cost, and effluent that meets the permit</strong>. Since 2024 I have run my own consultancy, <strong>NavyStream Consulting</strong>, advising on biological treatment, nutrient removal, process performance and technical documentation.</p>
+      <p>At <strong>AtkinsRéalis</strong> in Toronto I led anaerobic digestion optimisation across several municipal treatment plants, saving about CAD 45,000 per year and raising biogas yield by 5%. I also carried out process design and hydraulic checks, supported commissioning, and prepared Environmental Compliance Approval (ECA) applications, specifications, tender documents and O&amp;M manuals.</p>
+      <p>For my MSc thesis at <strong>TU Delft</strong> (NoChemNAR project) I designed and validated a bipolar membrane electrodialysis (BPMED) pilot that recovers ammonia from industrial scrubber effluent. My first engineering role was sewer network operation and hydraulic analysis at Sailab Jonoub.</p>
+      <p>MSc Environmental and Land Planning Engineering, Politecnico di Milano (thesis at TU Delft, Erasmus exchange at FHNW). English fluent, Dutch B1 and working towards B2.</p>
     </div>
   </div>
+</section>
 
-  <div class="choice">
+<section id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Interactive</div>
+      <h2>Where my experience sits in a treatment plant</h2>
+      <p>A simplified municipal wastewater treatment plant, plus a resource-recovery side stream. Select a stage to see what it does and the work I have done on it. Stages with a teal dot are ones I have worked on directly.</p>
+    </div>
+    <div class="process">
+      <div class="diagram">
+        <svg viewBox="0 0 1000 410" role="group" aria-label="Process flow diagram of a wastewater treatment plant">
+          <defs>
+            <linearGradient id="wfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcecfb"/><stop offset="1" stop-color="#b9d8f5"/></linearGradient>
+            <linearGradient id="sfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1e6d4"/><stop offset="1" stop-color="#dcc6a2"/></linearGradient>
+          </defs>
+          <text x="18" y="26" class="pipe-label" style="font-size:11px;letter-spacing:.12em">WATER LINE</text>
+          <text x="18" y="236" class="pipe-label" style="font-size:11px;letter-spacing:.12em">SLUDGE LINE</text>
 
-    <a class="card academic" href="academic.html" aria-label="Open academic portfolio">
-      <div class="card-head">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg>
+          <!-- water pipes -->
+          <path class="pipe water" d="M120 110 H150"/>
+          <path class="pipe water" d="M250 110 H280"/>
+          <path class="pipe water" d="M390 110 H420"/>
+          <path class="pipe water" d="M600 110 H630"/>
+          <path class="pipe water" d="M740 110 H770"/>
+          <path class="pipe water" d="M880 110 H905"/>
+          <!-- return and surplus sludge -->
+          <path class="pipe ras" d="M662 150 V180 H452 V152"/>
+          <text x="470" y="174" class="pipe-label">return sludge (RAS)</text>
+          <path class="pipe sludge" d="M335 150 V205"/>
+          <path class="pipe sludge" d="M688 150 V205 H285 V262"/>
+          <text x="440" y="222" class="pipe-label">surplus (WAS) + primary sludge</text>
+          <!-- sludge pipes -->
+          <path class="pipe sludge" d="M340 300 H412"/>
+          <path class="pipe gas" d="M516 262 H590"/>
+          <path class="pipe sludge" d="M516 330 H590"/>
+          <path class="pipe gas" d="M720 261 H760"/>
+          <text x="726" y="250" class="pipe-label">energy</text>
+          <path class="pipe sludge" d="M720 330 H760"/>
+          <text x="724" y="350" class="pipe-label">biosolids</text>
+
+          <!-- river -->
+          <path d="M908 98 q12 -8 24 0 t24 0 t24 0" fill="none" stroke="#2a7fd4" stroke-width="2.5"/>
+          <path d="M908 112 q12 -8 24 0 t24 0 t24 0" fill="none" stroke="#2a7fd4" stroke-width="2.5" opacity=".6"/>
+          <path d="M908 126 q12 -8 24 0 t24 0 t24 0" fill="none" stroke="#2a7fd4" stroke-width="2.5" opacity=".35"/>
+          <text x="912" y="150" class="pipe-label">surface water</text>
+
+          <!-- Stage: sewer -->
+          <g class="stage" data-stage="sewer" tabindex="0" role="button" aria-label="Sewer network and influent">
+            <text class="tag" x="70" y="58" text-anchor="middle">Sewer &amp; influent</text>
+            <rect class="box" x="20" y="70" width="100" height="80" rx="10" fill="#fff" stroke="#9fb3c8" stroke-width="1.5"/>
+            <circle cx="70" cy="110" r="24" fill="url(#wfill)" stroke="#2a7fd4" stroke-width="2"/>
+            <path d="M46 110 H94" stroke="#fff" stroke-width="2" opacity=".7"/>
+            <circle class="dot" cx="112" cy="78" r="5"/>
+          </g>
+          <!-- Stage: screening -->
+          <g class="stage" data-stage="screen" tabindex="0" role="button" aria-label="Screening and grit removal">
+            <text class="tag" x="200" y="58" text-anchor="middle">Screening &amp; grit</text>
+            <rect class="box" x="150" y="70" width="100" height="80" rx="10" fill="url(#wfill)" stroke="#9fb3c8" stroke-width="1.5"/>
+            <g stroke="#0b2e4f" stroke-width="2.5" opacity=".7"><path d="M178 80 V140"/><path d="M190 80 V140"/><path d="M202 80 V140"/></g>
+            <path d="M214 140 h26 l-4 -12 h-18z" fill="#c9b48f"/>
+            <circle class="dot" cx="242" cy="78" r="5"/>
+          </g>
+          <!-- Stage: primary clarifier -->
+          <g class="stage" data-stage="primary" tabindex="0" role="button" aria-label="Primary clarifier">
+            <text class="tag" x="335" y="58" text-anchor="middle">Primary clarifier</text>
+            <path class="box" d="M280 72 H390 V128 L346 150 H324 L280 128 Z" fill="url(#wfill)" stroke="#9fb3c8" stroke-width="1.5"/>
+            <path d="M296 132 L324 146 H346 L374 132 Z" fill="#c9b48f" opacity=".85"/>
+            <circle class="dot" cx="382" cy="80" r="5"/>
+          </g>
+          <!-- Stage: aeration -->
+          <g class="stage" data-stage="aeration" tabindex="0" role="button" aria-label="Biological treatment: activated sludge, MBBR, SBR">
+            <text class="tag" x="510" y="58" text-anchor="middle">Biological treatment (aeration)</text>
+            <rect class="box" x="420" y="70" width="180" height="80" rx="10" fill="url(#wfill)" stroke="#9fb3c8" stroke-width="1.5"/>
+            <path d="M432 142 H588" stroke="#0b2e4f" stroke-width="2" stroke-dasharray="2 6" opacity=".6"/>
+            <g>
+              <circle class="bubble" cx="445" cy="138" r="3.5" style="animation-delay:0s"/>
+              <circle class="bubble" cx="468" cy="138" r="2.5" style="animation-delay:.6s"/>
+              <circle class="bubble" cx="492" cy="138" r="3.5" style="animation-delay:1.2s"/>
+              <circle class="bubble" cx="516" cy="138" r="3" style="animation-delay:.3s"/>
+              <circle class="bubble" cx="540" cy="138" r="2.5" style="animation-delay:1.7s"/>
+              <circle class="bubble" cx="563" cy="138" r="3.5" style="animation-delay:.9s"/>
+              <circle class="bubble" cx="582" cy="138" r="2.5" style="animation-delay:2.1s"/>
+              <circle class="bubble" cx="456" cy="138" r="2" style="animation-delay:2.2s"/>
+              <circle class="bubble" cx="528" cy="138" r="2" style="animation-delay:1s"/>
+            </g>
+            <text x="510" y="94" text-anchor="middle" class="sub">activated sludge · MBBR · SBR</text>
+            <circle class="dot" cx="592" cy="78" r="5"/>
+          </g>
+          <!-- Stage: secondary clarifier -->
+          <g class="stage" data-stage="secondary" tabindex="0" role="button" aria-label="Secondary clarifier">
+            <text class="tag" x="685" y="58" text-anchor="middle">Secondary clarifier</text>
+            <path class="box" d="M630 72 H740 V128 L696 150 H674 L630 128 Z" fill="url(#wfill)" stroke="#9fb3c8" stroke-width="1.5"/>
+            <path d="M646 132 L674 146 H696 L724 132 Z" fill="#b99a6a" opacity=".8"/>
+            <circle class="dot" cx="732" cy="80" r="5"/>
+          </g>
+          <!-- Stage: effluent -->
+          <g class="stage" data-stage="effluent" tabindex="0" role="button" aria-label="Effluent and discharge permit">
+            <text class="tag" x="825" y="58" text-anchor="middle">Effluent &amp; permit</text>
+            <rect class="box" x="770" y="70" width="110" height="80" rx="10" fill="#eef7ff" stroke="#9fb3c8" stroke-width="1.5"/>
+            <path d="M800 92 h50 v36 h-50z" fill="#fff" stroke="#0b2e4f" stroke-width="1.5"/>
+            <path d="M808 104 h34 M808 112 h34 M808 120 h22" stroke="#5f6f80" stroke-width="1.5"/>
+            <circle class="dot" cx="872" cy="78" r="5"/>
+          </g>
+
+          <!-- Stage: thickening -->
+          <g class="stage" data-stage="thick" tabindex="0" role="button" aria-label="Sludge thickening">
+            <path class="box" d="M230 264 H340 V316 L296 336 H274 L230 316 Z" fill="url(#sfill)" stroke="#b9a383" stroke-width="1.5"/>
+            <text class="tag" x="285" y="360" text-anchor="middle">Thickening</text>
+            <circle class="dot" cx="332" cy="272" r="5"/>
+          </g>
+          <!-- Stage: digester -->
+          <g class="stage" data-stage="digester" tabindex="0" role="button" aria-label="Anaerobic digester">
+            <ellipse class="box" cx="466" cy="296" rx="52" ry="60" fill="url(#sfill)" stroke="#b9a383" stroke-width="1.5"/>
+            <path d="M424 262 Q466 246 508 262" fill="none" stroke="#d97706" stroke-width="1.5" opacity=".7"/>
+            <g>
+              <circle class="gbubble" cx="450" cy="300" r="3" style="animation-delay:0s"/>
+              <circle class="gbubble" cx="472" cy="310" r="2.5" style="animation-delay:1.1s"/>
+              <circle class="gbubble" cx="488" cy="296" r="3" style="animation-delay:2s"/>
+              <circle class="gbubble" cx="460" cy="318" r="2" style="animation-delay:.6s"/>
+            </g>
+            <g class="mixer"><path d="M452 330 H480 M466 316 V344" stroke="#0b2e4f" stroke-width="2.5" stroke-linecap="round"/></g>
+            <text class="tag" x="466" y="376" text-anchor="middle">Anaerobic digester</text>
+            <circle class="dot" cx="508" cy="248" r="5"/>
+          </g>
+          <!-- Stage: biogas -->
+          <g class="stage" data-stage="gas" tabindex="0" role="button" aria-label="Biogas and combined heat and power">
+            <rect class="box" x="590" y="234" width="130" height="54" rx="10" fill="#fff7ea" stroke="#e4b56f" stroke-width="1.5"/>
+            <text class="tag" x="655" y="258" text-anchor="middle">Biogas → CHP</text>
+            <text class="sub" x="655" y="276" text-anchor="middle">CH₄ + CO₂</text>
+            <circle class="dot" cx="712" cy="242" r="5"/>
+          </g>
+          <!-- Stage: dewatering -->
+          <g class="stage" data-stage="dewater" tabindex="0" role="button" aria-label="Dewatering and biosolids">
+            <rect class="box" x="590" y="304" width="130" height="52" rx="10" fill="url(#sfill)" stroke="#b9a383" stroke-width="1.5"/>
+            <text class="tag" x="655" y="335" text-anchor="middle">Dewatering</text>
+            <circle class="dot" cx="712" cy="312" r="5"/>
+          </g>
+
+          <!-- Resource recovery inset -->
+          <rect x="790" y="196" width="196" height="200" rx="14" fill="#f0fbf9" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="5 5"/>
+          <text x="888" y="216" text-anchor="middle" class="pipe-label" style="fill:#0f766e;letter-spacing:.08em">RESOURCE RECOVERY</text>
+          <text x="888" y="240" text-anchor="middle" style="font-family:'IBM Plex Sans',sans-serif;font-size:11px;fill:#5f6f80">industrial scrubber effluent</text>
+          <path class="pipe rr" d="M888 248 V274"/>
+          <g class="stage" data-stage="bpmed" tabindex="0" role="button" aria-label="Ammonia recovery by bipolar membrane electrodialysis">
+            <rect class="box" x="822" y="276" width="132" height="58" rx="10" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+            <g stroke-width="4"><path d="M842 284 V326" stroke="#0b2e4f"/><path d="M862 284 V326" stroke="#2a7fd4"/><path d="M882 284 V326" stroke="#d97706"/><path d="M902 284 V326" stroke="#0b2e4f"/></g>
+            <text class="tag" x="930" y="310" text-anchor="middle" style="font-size:12px">BPMED</text>
+            <circle class="dot" cx="946" cy="284" r="5"/>
+          </g>
+          <path class="pipe rr" d="M888 336 V360"/>
+          <text x="888" y="380" text-anchor="middle" style="font-family:'IBM Plex Sans',sans-serif;font-size:11px;fill:#0f766e;font-weight:600">recovered ammonia</text>
+        </svg>
+        <div class="legend" aria-hidden="true">
+          <span><i style="background:#2a7fd4"></i>water</span>
+          <span><i style="background:#8a6a3b"></i>sludge</span>
+          <span><i style="background:#d97706"></i>biogas</span>
+          <span><i style="background:#0f766e"></i>resource recovery</span>
         </div>
-        
       </div>
-      <h2><span class="em">Academic</span><br>Portfolio</h2>
-      <p class="card-lead">For <strong>PhD applications</strong>. Research interests, thesis context, publications, detailed coursework, and a live visualisation of my M.Sc. thesis work on <strong>BPMED electrodialysis</strong>.</p>
-      <ul class="card-points">
-        <li><strong>Research-first framing:</strong> four research pillars bridging membrane &amp; electrochemical separation, resource recovery, biological treatment, and process modelling</li>
-        <li><strong>M.Sc. thesis context:</strong> supervisors, NoChemNar project, EU Horizon 2020 lineage</li>
-        <li><strong>Detailed coursework:</strong> ECTS, course descriptions, thesis linkage</li>
-        <li><strong>Interactive BPMED simulation:</strong> live ion transport, energy price dynamics, dynamic current density</li>
-      </ul>
-      <div class="card-cta">
-        <span class="card-cta-label">Open academic view <span class="kbd">A</span></span>
-        <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </div>
-    </a>
-
-    <a class="card industry" href="industry.html" aria-label="Open industry portfolio">
-      <div class="card-head">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 22V12M7 22V8l5-4 5 4v14M3 22h18"/><path d="M9 12h6M9 16h6M9 20h6"/></svg>
-        </div>
-        
-      </div>
-      <h2><span class="em">Industry</span><br>Portfolio</h2>
-      <p class="card-lead">For <strong>engineering roles across Europe, the Netherlands &amp; Canada</strong>. Broad experience spanning <strong>water &amp; wastewater, civil, environmental, HSE, and general engineering</strong> — with measurable achievements at AtkinsRéalis, TU Delft, and beyond.</p>
-      <ul class="card-points">
-        <li><strong>Versatile profile:</strong> process engineering, civil infrastructure, HSE, environmental compliance, consulting</li>
-        <li><strong>Measurable impact:</strong> CAD 45,000/year savings, 5% biogas yield, 12% membrane efficiency</li>
-        <li><strong>Dutch-market ready:</strong> NEN-EN standards, STOWA guidelines, EU permanent residency</li>
-        <li><strong>Interactive WWTP simulation:</strong> live plant performance, energy consumption, operational KPIs</li>
-      </ul>
-      <div class="card-cta">
-        <span class="card-cta-label">Open industry view <span class="kbd">I</span></span>
-        <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </div>
-    </a>
-
+      <aside class="panel" id="stage-panel" aria-live="polite">
+        <div class="k" id="sp-k">Sludge line</div>
+        <h3 id="sp-title">Anaerobic digestion</h3>
+        <p id="sp-what"></p>
+        <div class="work"><h4>My work here</h4><div id="sp-work"></div></div>
+        <p class="hint">Simplified diagram for illustration. Results are from the roles named.</p>
+      </aside>
+    </div>
   </div>
+</section>
 
+<section class="alt" id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Experience</div>
+      <h2>Consultancy, municipal plants and pilot research</h2>
+    </div>
+    <div class="timeline">
+      <article class="job">
+        <header><div><h3>Independent Water &amp; Wastewater Process Consultant</h3><div class="org">NavyStream Consulting, Netherlands</div></div><div class="when">Aug 2024 – Present</div></header>
+        <p class="note">Registered in the Netherlands (KVK) since May 2025; before that, as a freelance engineer registered in Italy.</p>
+        <ul>
+          <li>Advise clients on wastewater treatment process performance and optimisation, covering biological treatment (MBBR, SBR) and nutrient removal.</li>
+          <li>Review plant designs and operational data and turn findings into practical process improvements, supported by process calculations in Python and MATLAB.</li>
+          <li>Prepare process descriptions, O&amp;M manuals and permit-supporting documentation, aligned with EU and Dutch frameworks (NEN-EN, STOWA).</li>
+          <li>Deliver remote engineering consultancy for Sailab Jonoub Co. on water and wastewater projects.</li>
+        </ul>
+        <div class="tags"><span>process optimisation</span><span>MBBR / SBR</span><span>nutrient removal</span><span>technical documentation</span></div>
+      </article>
+      <article class="job">
+        <header><div><h3>Environmental Process Engineer</h3><div class="org">AtkinsRéalis, Toronto, Canada</div></div><div class="when">Feb 2024 – Jan 2026</div></header>
+        <ul>
+          <li>Led anaerobic digestion optimisation across several municipal wastewater treatment plants, saving about CAD 45,000 per year and increasing biogas yield by 5%.</li>
+          <li>Cut process reaction time by 8% through structured root-cause analysis of plant water-quality data (COD, BOD, nitrogen, phosphorus, TSS).</li>
+          <li>Carried out process design checks, hydraulic checks and troubleshooting for activated sludge, MBBR and SBR systems.</li>
+          <li>Prepared Environmental Compliance Approval (ECA) applications under Ontario MECP rules, technical specifications, tender documents and O&amp;M manuals; supported commissioning and effluent monitoring.</li>
+        </ul>
+        <div class="tags"><span>anaerobic digestion</span><span>biogas</span><span>root-cause analysis</span><span>permitting</span><span>commissioning</span></div>
+      </article>
+      <article class="job">
+        <header><div><h3>Graduate Researcher – NoChemNAR Pilot (MSc thesis)</h3><div class="org">TU Delft, Department of Water Management, Delft</div></div><div class="when">Nov 2021 – Aug 2023</div></header>
+        <ul>
+          <li>Designed and validated a bench-to-pilot bipolar membrane electrodialysis (BPMED) system that recovers ammonia from industrial scrubber effluent.</li>
+          <li>Improved system efficiency by 12% by optimising operating conditions (current density, flow rate).</li>
+          <li>Ran pilot monitoring, ion chromatography analysis, mass-balance modelling and data analysis in Python; reported results to supervisors and project partners.</li>
+        </ul>
+        <div class="tags"><span>BPMED</span><span>resource recovery</span><span>pilot plant</span><span>ion chromatography</span><span>Python</span></div>
+      </article>
+      <article class="job">
+        <header><div><h3>Civil Engineer</h3><div class="org">Sailab Jonoub Co., Tehran, Iran</div></div><div class="when">Mar 2018 – Jul 2019</div></header>
+        <ul>
+          <li>Sewer network operation and maintenance: inspection planning, CCTV surveys, fault finding and rehabilitation follow-up.</li>
+          <li>Hydraulic analysis, technical site reports and contractor coordination on site.</li>
+        </ul>
+        <div class="tags"><span>sewer systems</span><span>CCTV inspection</span><span>hydraulic analysis</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Case studies</div>
+      <h2>Selected work</h2>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="k">AtkinsRéalis · municipal WWTPs</div>
+        <h3>Anaerobic digestion and biogas optimisation</h3>
+        <p>Reviewed digester operation with plant data across several municipal wastewater treatment plants and adjusted operation to improve gas production and cut operating cost.</p>
+        <div class="result">About CAD 45,000 saved per year and 5% higher biogas yield.</div>
+        <p class="fit"><b>Relevant for:</b> procestechnoloog rwzi, industrial anaerobic treatment and biogas plants.</p>
+      </article>
+      <article class="card">
+        <div class="k">TU Delft · NoChemNAR</div>
+        <h3>Ammonia recovery from industrial effluent by BPMED</h3>
+        <p>Designed and validated a bench-to-pilot bipolar membrane electrodialysis system and tested operating conditions such as current density and flow rate. Ion chromatography, mass balance and Python data analysis.</p>
+        <div class="result">12% higher system efficiency.</div>
+        <p class="fit"><b>Relevant for:</b> resource recovery, industrial water treatment, technology suppliers.</p>
+        <a class="more" href="research.html">Read about the research →</a>
+      </article>
+      <article class="card">
+        <div class="k">NavyStream Consulting</div>
+        <h3>Process consultancy for water and wastewater projects</h3>
+        <p>Process performance reviews of biological treatment and nutrient removal, and technical documentation such as process descriptions and O&amp;M manuals, including remote consultancy for Sailab Jonoub Co.</p>
+        <p class="fit"><b>Relevant for:</b> engineering consultancies, industrial water companies, water authorities.</p>
+      </article>
+      <article class="card">
+        <div class="k">AtkinsRéalis · plant data</div>
+        <h3>Root-cause analysis of water-quality data</h3>
+        <p>Structured analysis of influent and effluent data (COD, BOD, nitrogen, phosphorus, TSS) to find what was slowing the process down, followed by targeted operational changes.</p>
+        <div class="result">8% shorter process reaction time.</div>
+        <p class="fit"><b>Relevant for:</b> process optimisation, operations support, data-driven plant management.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Skills</div>
+      <h2>What I bring to a process team</h2>
+    </div>
+    <div class="skills">
+      <div><h3>Process</h3><div class="pill-list"><span>Anaerobic digestion</span><span>Biogas</span><span>Sludge treatment</span><span>Activated sludge</span><span>MBBR</span><span>SBR</span><span>Nutrient removal</span><span>Industrial wastewater</span><span>Resource recovery</span><span>Electrodialysis (BPMED)</span><span>Mass balance</span><span>Hydraulic analysis</span></div></div>
+      <div><h3>Engineering &amp; projects</h3><div class="pill-list"><span>Process optimisation</span><span>Root-cause analysis</span><span>Process design checks</span><span>Commissioning support</span><span>Technical specifications</span><span>Tender documents</span><span>O&amp;M manuals</span><span>Environmental permitting</span><span>Sewer systems</span><span>CCTV inspection</span></div></div>
+      <div><h3>Data, tools &amp; standards</h3><div class="pill-list"><span>Python</span><span>MATLAB</span><span>R</span><span>QGIS</span><span>ArcGIS</span><span>Ion chromatography</span><span>AutoCAD (basic)</span><span>NEN-EN standards</span><span>STOWA guidelines</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Education &amp; languages</div>
+      <h2>Background</h2>
+    </div>
+    <div class="facts">
+      <div class="card fact">
+        <h3>MSc Environmental and Land Planning Engineering</h3>
+        <div class="when">Politecnico di Milano · Oct 2019 – Oct 2023</div>
+        <p>Thesis research at TU Delft (Nov 2021 – Aug 2023): <em>Ammonia Recovery from Industrial Scrubbing Effluent by BPMED</em>. Supervised by Prof. Jules van Lier and Dr. Henri Spanjers (TU Delft) and Dr. Saverio Latorrata (Politecnico di Milano).</p>
+        <p>Erasmus exchange semester at FHNW, Switzerland (Feb – Jul 2021, SEMP scholarship).</p>
+        <h3 style="margin-top:16px">BSc Civil Engineering</h3>
+        <div class="when">Islamic Azad University, Tehran · 2014 – 2018</div>
+      </div>
+      <div class="card fact">
+        <h3>Languages</h3>
+        <ul class="langs">
+          <li>English <span>Full professional</span></li>
+          <li>Dutch <span>B1, working towards B2</span></li>
+          <li>Persian <span>Native</span></li>
+        </ul>
+        <h3 style="margin-top:16px">Work authorisation</h3>
+        <p>EU Permanent Resident, living in the Netherlands. No sponsorship needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <div class="eyebrow" style="color:#7ee0d3">Contact</div>
+        <h2>Looking for a process engineer?</h2>
+        <p>I am open to Process Engineer and Procestechnoloog roles with technology suppliers, industrial water companies, engineering consultancies and waterschappen. Based in Utrecht and happy to relocate within the Netherlands.</p>
+        <a class="btn primary" href="mailto:alireza.safarpoor11@gmail.com">Email me</a>
+      </div>
+      <dl>
+        <dt>Email</dt><dd><a href="mailto:alireza.safarpoor11@gmail.com">alireza.safarpoor11@gmail.com</a></dd>
+        <dt>Phone</dt><dd><a href="tel:+31683486623">+31 6 83 48 66 23</a></dd>
+        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/alirezasafarpour/" rel="noopener">linkedin.com/in/alirezasafarpour</a></dd>
+        <dt>Location</dt><dd>Utrecht, Netherlands</dd>
+        <dt>CV</dt><dd><a href="cv/Alireza_Safarpour_CV_Process_Engineer_EN.pdf" download>Download (PDF, English)</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
-  <div class="foot-copy">&copy; 2026 Alireza Safarpour &nbsp;·&nbsp; Amsterdam, Netherlands &nbsp;·&nbsp; EU Permanent Resident</div>
-  <div class="foot-links">
-    <a class="foot-link" href="mailto:Alireza.safarpour@mail.polimi.it"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email</a>
-    <a class="foot-link" href="https://www.linkedin.com/in/alirezasafarpour/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
-    <a class="foot-link" href="tel:+31683486623"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Phone</a>
+  <div class="wrap">
+    <span>© 2026 Alireza Safarpour</span>
+    <span><a href="research.html">Research</a> · <a href="https://www.linkedin.com/in/alirezasafarpour/" rel="noopener">LinkedIn</a></span>
   </div>
 </footer>
 
 <script>
-// Keyboard shortcuts
-document.addEventListener('keydown', (e) => {
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-  const k = e.key.toLowerCase();
-  if (k === 'a') window.location.href = 'academic.html';
-  if (k === 'i') window.location.href = 'industry.html';
-});
+(function(){
+  var S = {
+    sewer:{k:'Water line',t:'Sewer network & influent',w:'Wastewater from homes and industry reaches the plant through the sewer network. Pumping and hydraulic capacity decide how much the plant receives, especially in wet weather.',
+      j:['Sewer network operation and maintenance: inspection planning, CCTV surveys, fault finding and rehabilitation follow-up (Sailab Jonoub).','Hydraulic analysis and technical site reports (Sailab Jonoub).']},
+    screen:{k:'Water line',t:'Screening & grit removal',w:'Screens take out rags and plastics, and grit chambers settle sand that would otherwise wear pumps and fill tanks.',
+      j:['Hydraulic checks as part of treatment plant design reviews (AtkinsRéalis).']},
+    primary:{k:'Water line',t:'Primary clarifier',w:'Settles suspended solids and part of the organic load. The settled primary sludge is the most energy-rich feed for the digester.',
+      j:['Root-cause analysis of plant water-quality data, including COD, BOD and TSS (AtkinsRéalis).']},
+    aeration:{k:'Water line',t:'Biological treatment: activated sludge, MBBR, SBR',w:'Bacteria break down dissolved organic matter; nitrification and denitrification remove nitrogen, and phosphorus is removed biologically or chemically. Aeration is usually the largest energy user on a plant.',
+      j:['Process design checks and troubleshooting for activated sludge, MBBR and SBR systems (AtkinsRéalis).','Cut process reaction time by 8% through root-cause analysis of water-quality data (AtkinsRéalis).','Advice on biological treatment and nutrient removal for clients (NavyStream Consulting).']},
+    secondary:{k:'Water line',t:'Secondary clarifier',w:'Separates the biomass from the treated water. Most of the settled sludge returns to the aeration tank (RAS); the surplus (WAS) goes to sludge treatment.',
+      j:['Commissioning support and effluent monitoring at treatment plants (AtkinsRéalis).']},
+    effluent:{k:'Water line',t:'Effluent & discharge permit',w:'Treated water goes to surface water within the permit limits for organic matter, nitrogen, phosphorus and suspended solids.',
+      j:['Environmental Compliance Approval (ECA) applications under Ontario MECP rules (AtkinsRéalis).','Permit-supporting documentation, process descriptions and O&M manuals (AtkinsRéalis, NavyStream Consulting).']},
+    thick:{k:'Sludge line',t:'Sludge thickening',w:'Primary and surplus activated sludge are thickened to reduce the volume that goes to the digester, which gives the digester more retention time.',j:[]},
+    digester:{k:'Sludge line',t:'Anaerobic digestion',w:'In a heated, mixed tank without oxygen, microorganisms turn the organic matter in sludge into biogas (mainly methane and CO₂) and reduce the amount of sludge to dispose of.',
+      j:['Led anaerobic digestion optimisation across several municipal wastewater treatment plants (AtkinsRéalis).','Result: about CAD 45,000 saved per year and 5% higher biogas yield.']},
+    gas:{k:'Sludge line',t:'Biogas & combined heat and power',w:'Biogas fuels a combined heat and power unit, or is upgraded to green gas. The heat keeps the digesters warm and the power runs part of the plant.',
+      j:['The 5% higher biogas yield from the digester optimisation at AtkinsRéalis.']},
+    dewater:{k:'Sludge line',t:'Dewatering & biosolids',w:'Digested sludge is dewatered before reuse or disposal. The reject water is rich in ammonium and often goes back to the head of the plant.',j:[]},
+    bpmed:{k:'Resource recovery',t:'Ammonia recovery by BPMED',w:'Bipolar membrane electrodialysis splits water into H⁺ and OH⁻ inside the membrane stack and moves ions through selective membranes. Ammonium is recovered as ammonia, and acid and base are produced without dosing chemicals.',
+      j:['Designed and validated a bench-to-pilot BPMED system that recovers ammonia from industrial scrubber effluent (TU Delft, NoChemNAR).','12% higher system efficiency by optimising current density and flow rate.'],link:true}
+  };
+  var stages = document.querySelectorAll('.stage');
+  var k=document.getElementById('sp-k'), t=document.getElementById('sp-title'), w=document.getElementById('sp-what'), j=document.getElementById('sp-work');
+  function show(id){
+    var s=S[id]; if(!s) return;
+    k.textContent=s.k; t.textContent=s.t; w.textContent=s.w;
+    j.innerHTML='';
+    if(s.j.length){var ul=document.createElement('ul');s.j.forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li)});j.appendChild(ul);}
+    else{var p=document.createElement('p');p.className='none';p.textContent='No direct project at this stage; shown to complete the sludge line.';j.appendChild(p);}
+    if(s.link){var a=document.createElement('a');a.href='research.html';a.textContent='See the research page →';a.style.display='inline-block';a.style.marginTop='10px';j.appendChild(a);}
+    stages.forEach(function(g){var on=g.getAttribute('data-stage')===id;g.classList.toggle('active',on);g.setAttribute('aria-pressed',on?'true':'false')});
+  }
+  stages.forEach(function(g){
+    var id=g.getAttribute('data-stage');
+    if(S[id]&&S[id].j.length) g.classList.add('has-work');
+    g.addEventListener('click',function(){show(id)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(id)}});
+  });
+  show('digester');
+})();
 </script>
-
 </body>
 </html>
