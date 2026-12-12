@@ -103,6 +103,12 @@ strong,b{color:var(--text-dark);font-weight:600}
 /* sections */
 .section{padding:84px 48px;border-top:1px solid var(--border-light);background:linear-gradient(180deg,#fff,var(--bg2))}
 .section.plain{background:#fff}
+/* soft fade between the light page and the dark plant section */
+.wx-fade{height:180px;pointer-events:none}
+.wx-fade-in{background:linear-gradient(180deg,var(--bg) 0%,#e9edf2 18%,#9aa3ad 45%,#2b2f35 75%,#000 100%)}
+.wx-fade-out{background:linear-gradient(180deg,#000 0%,#2b2f35 25%,#9aa3ad 55%,#e9edf2 82%,#fff 100%)}
+@media (max-width:800px){.wx-fade{height:110px}}
+
 .section-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:220px 1fr;gap:48px}
 .section-side{position:sticky;top:100px;align-self:start}
 .section-label{font-size:.67rem;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-weight:500;margin-bottom:8px}
@@ -437,6 +443,7 @@ a.contact-card:hover{transform:translateY(-2px);border-color:var(--accent-border
   </div>
 </section>
 
+<div class="wx-fade wx-fade-in" aria-hidden="true"></div>
 <section class="wx-show" id="process" aria-label="Animated 3D model of a wastewater treatment plant">
   <div class="wx-head">
     <div class="wx-eb"><span class="wx-dot"></span>Live process model</div>
@@ -511,6 +518,7 @@ a.contact-card:hover{transform:translateY(-2px);border-color:var(--accent-border
   </div>
   <p class="wx-foot">Illustrative model with typical design values for a Dutch municipal plant of about 80,000 population equivalent. Not measured data from a specific plant. In real storms, flow above the plant’s capacity is held or overflows in the sewer system before it reaches the plant.</p>
 </section>
+<div class="wx-fade wx-fade-out" aria-hidden="true"></div>
 
 <section class="section plain" id="about">
   <div class="section-inner">
