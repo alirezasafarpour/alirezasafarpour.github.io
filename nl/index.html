@@ -19,261 +19,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#fbfbfd">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* Site layout in the style of the original 2026 site (IBM Plex Mono, white, blue accent) */
-:root{
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --bg:#fff;--bg2:oklch(98.5% .002 247.839);
-  --text:oklch(37.3% .034 259.733);--text-dark:oklch(21% .034 264.665);--text-dim:oklch(55.1% .027 264.364);
-  --accent:#1d4ed8;--accent2:#1e40af;--accent-light:rgba(29,78,216,.07);--accent-border:rgba(29,78,216,.28);
-  --teal:#0f766e;--teal-light:rgba(15,118,110,.08);--amber:#b45309;--amber-light:rgba(180,83,9,.08);--slate:#475569;
-  --border:oklch(92.8% .006 264.531);--border-light:oklch(96.7% .003 264.542);--border-strong:oklch(87.2% .01 258.338);
-  --shadow:0 16px 40px rgba(17,24,39,.06);--r:14px;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--mono);font-size:15.4px;line-height:1.74;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none}
-a:hover{color:var(--accent2)}
-img{max-width:100%}
-strong,b{color:var(--text-dark);font-weight:600}
-.skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--accent);color:#fff;padding:8px 14px;border-radius:8px}
-.skip:focus{left:12px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/theme.css?v=3">
 
-/* nav */
-.nav{position:fixed;inset:0 0 auto;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 48px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s}
-.nav.scrolled{border-bottom-color:var(--border);box-shadow:0 6px 24px rgba(17,24,39,.04)}
-.brand{display:flex;align-items:center;gap:11px;color:var(--text-dark);font-weight:600;font-size:.86rem;letter-spacing:-.02em}
-.brand:hover{color:var(--text-dark)}
-.brand-mark{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:.72rem;font-weight:600;letter-spacing:.02em;background:linear-gradient(135deg,var(--accent),var(--teal));box-shadow:0 6px 16px rgba(29,78,216,.22)}
-.brand small{display:block;font-size:.64rem;font-weight:400;color:var(--text-dim);letter-spacing:.02em;line-height:1.2}
-.nav-links{display:flex;align-items:center;gap:22px}
-.nav-links a{white-space:nowrap}
-@media (max-width:1100px){.brand small{display:none}.nav-links{gap:18px}}
-.nav-links a{font-size:.8rem;color:var(--text-dim);transition:color .2s}
-.nav-links a:hover,.nav-links a.on{color:var(--text-dark)}
-.nav-links a.nav-cv{color:var(--accent);border:1px solid var(--accent-border);padding:6px 13px;border-radius:999px;background:var(--accent-light)}
-.nav-links a.nav-cv:hover{background:var(--accent);color:#fff}
-.nav-links{margin-left:auto}
-.nav-lang{order:3;display:flex;border:1px solid var(--border);border-radius:999px;padding:2px;font-size:.7rem;font-weight:600;letter-spacing:.04em;flex:none}
-.nav-lang a,.nav-lang span{padding:4px 9px;border-radius:999px;line-height:1;color:var(--text-dim)}
-.nav-lang span{background:var(--text-dark);color:#fff}
-.nav-lang a:hover{color:var(--text-dark)}
-.nav-toggle{order:4}
-.nav-toggle{display:none;width:40px;height:40px;border:1px solid var(--border);border-radius:9px;background:#fff;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.nav-toggle span{width:16px;height:1.5px;background:var(--text-dark);transition:transform .2s,opacity .2s}
-
-
-/* statement band (Landdding-inspired) */
-.stmt{position:relative;padding:96px 48px 104px;background:var(--bg);overflow:hidden}
-.stmt-in{max-width:1120px;margin:0 auto;position:relative}
-.stmt-top,.stmt-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim)}
-.stmt-top{margin-bottom:34px}.stmt-bot{margin-top:40px}
-.stmt-top b{color:var(--accent);font-weight:500}
-.stmt-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:8px;box-shadow:0 0 0 0 rgba(15,118,110,.5);animation:stmtPulse 2.4s infinite}
-@keyframes stmtPulse{0%{box-shadow:0 0 0 0 rgba(15,118,110,.45)}70%{box-shadow:0 0 0 9px rgba(15,118,110,0)}100%{box-shadow:0 0 0 0 rgba(15,118,110,0)}}
-.stmt-text{margin:0;font-size:clamp(1.9rem,4.6vw,3.7rem);font-weight:600;letter-spacing:-.055em;line-height:1.12;color:var(--text-dark)}
-.stmt-text .w{color:rgba(17,24,39,.13);transition:color .35s ease}
-.stmt-text .w.on{color:var(--text-dark)}
-.stmt-text .w.k.on{background:linear-gradient(120deg,var(--accent) 10%,var(--teal) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stmt-cta{display:inline-flex;align-items:center;gap:8px;color:var(--text-dark);font-weight:500;letter-spacing:.06em;border-bottom:1px solid var(--border-strong);padding-bottom:3px;transition:color .2s,border-color .2s}
-.stmt-cta:hover{color:var(--accent);border-color:var(--accent)}
-.stmt-cta span{display:inline-block;transition:transform .25s}
-.stmt-cta:hover span{transform:translate(3px,-3px)}
-@media (max-width:800px){.stmt{padding:64px 20px 72px}.stmt-top,.stmt-bot{flex-direction:column;align-items:flex-start;gap:8px}}
-@media (prefers-reduced-motion:reduce){.stmt-text .w{color:var(--text-dark)}.stmt-dot{animation:none}}
-/* hero */
-.hero{position:relative;padding:136px 48px 72px;overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(900px 520px at 8% 0%,rgba(29,78,216,.10),transparent 62%),radial-gradient(700px 420px at 95% 20%,rgba(15,118,110,.08),transparent 60%)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--border-light) 1px,transparent 1px),linear-gradient(90deg,var(--border-light) 1px,transparent 1px);background-size:90px 90px;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}
-.hero-in{max-width:1120px;margin:0 auto}
-.hero-code{font-size:.68rem;color:var(--text-dim);letter-spacing:.08em;margin-bottom:20px;user-select:none}
-.hero-code span{color:var(--accent);opacity:.72}
-.hero-greeting{font-size:.94rem;color:var(--text-dim);margin-bottom:6px}
-.hero-name-row{display:flex;align-items:center;flex-wrap:wrap;gap:22px 40px}
-.hero-name{margin:0;font-size:clamp(2.9rem,6.25vw,4.95rem);font-weight:600;letter-spacing:-.065em;line-height:1.02;color:var(--text-dark)}
-.hero-name .grad{background:linear-gradient(120deg,var(--accent) 10%,var(--teal) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-logos{display:flex;align-items:center;flex-wrap:wrap;gap:22px}
-.logo-item{height:28px;display:flex;align-items:center;opacity:.62;filter:grayscale(15%);transition:opacity .28s,filter .28s,transform .28s}
-.logo-item:hover{opacity:1;filter:none;transform:translateY(-1px)}
-.logo-item img{height:100%;width:auto;max-height:28px;max-width:120px;object-fit:contain;display:block}
-.logo-sep{width:1px;height:20px;background:var(--border-strong);opacity:.45}
-.hero-role{margin:22px 0 4px;line-height:1.4;font-size:1.06rem;font-weight:500;color:var(--text-dark);letter-spacing:-.02em}
-.hero-focus{margin:0;font-size:.84rem;color:var(--text-dim)}
-.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
-.chip{display:inline-flex;align-items:center;gap:7px;font-size:.74rem;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.8);color:var(--text)}
-.chip svg{width:13px;height:13px}
-.chip.ok{border-color:rgba(15,118,110,.25);background:var(--teal-light);color:var(--teal)}
-.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:.8rem;font-weight:500;padding:10px 18px;border-radius:10px;border:1px solid var(--border-strong);background:#fff;color:var(--text-dark);transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(17,24,39,.08);color:var(--text-dark)}
-.btn svg{width:15px;height:15px}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(29,78,216,.22)}
-.btn.primary:hover{background:var(--accent2);color:#fff}
-.hero-socials{display:flex;gap:8px;margin-left:6px}
-.hero-socials a{width:38px;height:38px;border-radius:9px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-dim);background:rgba(255,255,255,.74);transition:all .2s}
-.hero-socials a:hover{border-color:var(--accent-border);color:var(--accent);box-shadow:0 12px 24px rgba(29,78,216,.08)}
-.hero-socials svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:44px}
-.kpi{padding:16px 18px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.86);box-shadow:var(--shadow)}
-.kpi b{display:block;font-size:1.32rem;letter-spacing:-.04em;color:var(--accent);line-height:1.2}
-.kpi:nth-child(2) b{color:var(--teal)}.kpi:nth-child(3) b{color:var(--amber)}.kpi:nth-child(4) b{color:var(--slate)}
-.kpi span{display:block;margin-top:4px;font-size:.72rem;line-height:1.5;color:var(--text-dim)}
-.hero-hint{margin:26px 0 0;font-size:.74rem;color:var(--text-dim)}
-.hero-hint a{color:var(--text-dim);border-bottom:1px dashed var(--border-strong)}
-.hero-hint a:hover{color:var(--accent)}
-
-/* sections */
-.section{padding:84px 48px;border-top:1px solid var(--border-light);background:linear-gradient(180deg,#fff,var(--bg2))}
-.section.plain{background:#fff}
-/* soft fade between the light page and the dark plant section */
-.wx-fade{height:180px;pointer-events:none}
-.wx-fade-in{background:linear-gradient(180deg,var(--bg) 0%,#e9edf2 18%,#9aa3ad 45%,#2b2f35 75%,#000 100%)}
-.wx-fade-out{background:linear-gradient(180deg,#000 0%,#2b2f35 25%,#9aa3ad 55%,#e9edf2 82%,#fff 100%)}
-@media (max-width:800px){.wx-fade{height:110px}}
-#process.wx-show::before{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 220px);mask-image:linear-gradient(180deg,transparent 0,#000 220px)}
-
-.section-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:220px 1fr;gap:48px}
-.section-side{position:sticky;top:100px;align-self:start}
-.section-label{font-size:.67rem;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-weight:500;margin-bottom:8px}
-.section-title{margin:0;font-size:clamp(1.12rem,2.3vw,1.56rem);font-weight:600;letter-spacing:-.045em;line-height:1.25;color:var(--text-dark)}
-.section-underline{width:32px;height:2px;background:var(--accent);margin-top:14px;border-radius:2px}
-.section-note{margin:14px 0 0;font-size:.74rem;line-height:1.6;color:var(--text-dim)}
-
-/* about */
-.about-text p{margin:0 0 14px;font-size:.94rem}
-.about-text p:first-child{font-size:1.02rem;color:var(--text-dark)}
-.sub-h{margin:26px 0 10px;font-size:.67rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-dim);font-weight:500}
-.pills{display:flex;flex-wrap:wrap;gap:7px}
-.pills span{font-size:.74rem;padding:4px 11px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--text)}
-.pills.blue span{border-color:rgba(29,78,216,.18);background:var(--accent-light);color:var(--accent2)}
-.pills.teal span{border-color:rgba(15,118,110,.2);background:var(--teal-light);color:var(--teal)}
-.pills.amber span{border-color:rgba(180,83,9,.2);background:var(--amber-light);color:var(--amber)}
-
-/* experience */
-.exp-item{display:flex;gap:20px;padding:28px 0;border-bottom:1px solid var(--border-light)}
-.exp-item:first-child{padding-top:0}
-.exp-item:last-child{border-bottom:0}
-.exp-logo{flex:0 0 48px;width:48px;height:48px;border-radius:11px;border:1px solid var(--border);background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 4px 12px rgba(17,24,39,.04)}
-.exp-logo img{width:36px;height:36px;object-fit:contain}
-.exp-logo.ini{font-size:.78rem;font-weight:600;color:#fff;border:0;background:linear-gradient(135deg,var(--teal),var(--accent))}
-.exp-logo.ini.gray{background:linear-gradient(135deg,var(--slate),#94a3b8)}
-.exp-body{flex:1;min-width:0}
-.exp-header{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
-.exp-company{font-size:.94rem;font-weight:600;color:var(--text-dark);letter-spacing:-.02em}
-.exp-period{font-size:.68rem;color:var(--text-dim);white-space:nowrap;border:1px solid var(--border);border-radius:999px;padding:2px 10px;background:#fff}
-.exp-role{margin-top:2px;font-size:.84rem;color:var(--accent);font-weight:500}
-.exp-context{margin:12px 0 0;padding:10px 14px;font-size:.78rem;line-height:1.65;background:var(--bg2);border-left:2px solid var(--accent);border-radius:0 8px 8px 0}
-.exp-bullets{list-style:none;margin:14px 0 0;padding:0}
-.exp-bullets li{position:relative;padding-left:18px;margin-bottom:8px;font-size:.84rem;line-height:1.68}
-.exp-bullets li::before{content:"–";position:absolute;left:0;color:var(--accent);font-weight:600}
-.hl{color:var(--amber);font-weight:600}
-.exp-skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--border)}
-.exp-skills span{font-size:.68rem;padding:3px 9px;border-radius:6px;background:var(--accent-light);color:var(--accent2)}
-.exp-fit{margin-top:12px;padding:9px 13px;font-size:.74rem;line-height:1.6;border-radius:8px;background:var(--teal-light);color:var(--teal)}
-.exp-fit strong{color:var(--teal)}
-
-/* selected work */
-.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.proj-card{--c:var(--accent);--cl:var(--accent-light);position:relative;display:flex;flex-direction:column;padding:24px 22px 20px;border:1px solid var(--border);border-radius:var(--r);background:linear-gradient(180deg,var(--cl),#fff 46%);box-shadow:var(--shadow);overflow:hidden;transition:transform .25s,box-shadow .25s}
-.proj-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c)}
-.proj-card:hover{transform:translateY(-3px);box-shadow:0 22px 48px rgba(17,24,39,.09)}
-.proj-card:nth-child(2){--c:var(--teal);--cl:var(--teal-light)}
-.proj-card:nth-child(3){--c:var(--amber);--cl:var(--amber-light)}
-.proj-card:nth-child(4){--c:var(--slate);--cl:rgba(71,85,105,.07)}
-.proj-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.proj-icon{font-size:1.3rem;line-height:1}
-.proj-where{font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;color:var(--c);font-weight:500;text-align:right}
-.proj-card h3{margin:0 0 8px;font-size:.98rem;font-weight:600;letter-spacing:-.03em;line-height:1.38;color:var(--text-dark)}
-.proj-card p{margin:0 0 12px;font-size:.8rem;line-height:1.66}
-.proj-result{margin-top:auto;padding:9px 12px;border-radius:8px;font-size:.76rem;font-weight:500;color:var(--text-dark);background:#fff;border:1px solid var(--border)}
-.proj-result::before{content:"✓ ";color:var(--c);font-weight:600}
-.proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.proj-tags span{font-size:.66rem;padding:2px 8px;border-radius:6px;border:1px solid var(--border);color:var(--text-dim);background:#fff}
-.proj-more{display:inline-block;margin-top:12px;font-size:.76rem;font-weight:500}
-
-/* skills */
-.skill-groups{display:grid;gap:22px}
-.skill-group h3{margin:0 0 10px;font-size:.84rem;font-weight:600;color:var(--text-dark);letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
-.skill-group h3 i{width:8px;height:8px;border-radius:2px;background:var(--accent)}
-.skill-group:nth-child(2) h3 i{background:var(--teal)}.skill-group:nth-child(3) h3 i{background:var(--amber)}
-
-/* education */
-.edu-item{display:flex;gap:18px;padding:22px;border:1px solid var(--border);border-radius:var(--r);background:#fff;box-shadow:var(--shadow);margin-bottom:14px}
-.edu-logos{display:flex;flex-direction:column;gap:8px}
-.edu-name{font-size:.94rem;font-weight:600;color:var(--text-dark);letter-spacing:-.02em}
-.edu-meta{font-size:.72rem;color:var(--text-dim);margin-top:2px}
-.edu-body p{margin:10px 0 0;font-size:.8rem;line-height:1.66}
-.edu-thesis{margin-top:12px;padding:10px 14px;border-radius:8px;background:var(--accent-light);font-size:.78rem;line-height:1.6}
-.edu-thesis em{color:var(--text-dark);font-style:normal;font-weight:600}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.fact{padding:20px 22px;border:1px solid var(--border);border-radius:var(--r);background:#fff}
-.fact h3{margin:0 0 10px;font-size:.84rem;font-weight:600;color:var(--text-dark)}
-.fact p{margin:0;font-size:.8rem}
-.langs{list-style:none;margin:0;padding:0}
-.langs li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--border);font-size:.8rem}
-.langs li:last-child{border:0}
-.langs li span{color:var(--text-dim)}
-
-/* contact */
-.contact-lead{margin:0 0 22px;font-size:.94rem}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.contact-card{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--border);border-radius:12px;background:#fff;color:var(--text);transition:transform .2s,box-shadow .2s,border-color .2s;min-width:0}
-a.contact-card:hover{transform:translateY(-2px);border-color:var(--accent-border);box-shadow:0 14px 30px rgba(29,78,216,.08);color:var(--text)}
-.contact-icon{flex:0 0 34px;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--accent-light);color:var(--accent)}
-.contact-icon svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
-.contact-card small{display:block;font-size:.64rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim)}
-.contact-card span{display:block;font-size:.8rem;color:var(--text-dark);font-weight:500;overflow-wrap:anywhere}
-
-/* footer */
-.footer{padding:36px 48px;border-top:1px solid var(--border);font-size:.72rem;color:var(--text-dim)}
-.footer-in{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.footer a{color:var(--text-dim)}.footer a:hover{color:var(--accent)}
-
-/* reveal */
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
-.reveal.vis{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
-
-/* small screens */
-@media (max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:800px){
-  .nav{padding:0 18px}
-  .nav-toggle{display:flex}
-  .nav-lang{margin-left:auto}
-  .nav-links{position:fixed;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 18px 18px;background:#fff;border-bottom:1px solid var(--border);box-shadow:0 18px 30px rgba(17,24,39,.06);display:none}
-  .nav.open .nav-links{display:flex}
-  .nav.open .nav-toggle span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
-  .nav.open .nav-toggle span:nth-child(2){opacity:0}
-  .nav.open .nav-toggle span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
-  .nav-links a{padding:12px 4px;font-size:.86rem;border-bottom:1px solid var(--border-light)}
-  .nav-links a.nav-cv{margin-top:12px;text-align:center;border-radius:10px}
-  .hero{padding:104px 20px 52px}
-  .hero-name-row{gap:16px}
-  .hero-logos{gap:14px}
-  .logo-item{height:22px}.logo-item img{max-height:22px;max-width:96px}
-  .logo-sep{display:none}
-  .hero-socials{margin-left:0}
-  .section{padding:60px 20px}
-  .section-inner{grid-template-columns:1fr;gap:22px}
-  .section-side{position:static}
-  .proj-grid,.facts,.contact-grid{grid-template-columns:1fr}
-  .exp-item{gap:14px}
-  .exp-logo{flex-basis:40px;width:40px;height:40px}
-  .exp-logo img{width:30px;height:30px}
-  .edu-item{flex-direction:column;padding:18px}
-  .edu-logos{flex-direction:row}
-  .footer{padding:28px 20px}
-}
-@media (max-width:420px){.kpis{gap:8px}.kpi{padding:13px 14px}.kpi b{font-size:1.14rem}}
-.proj-tags em{flex-basis:100%;font-style:normal;font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim)}
-</style>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -283,7 +35,6 @@ a.contact-card:hover{transform:translateY(-2px);border-color:var(--accent-border
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Alireza Safarpour","jobTitle":"Procesingenieur – Water & afvalwater","url":"https://alirezasafarpour.github.io/","address":{"@type":"PostalAddress","addressLocality":"Utrecht","addressCountry":"NL"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Politecnico di Milano"},{"@type":"CollegeOrUniversity","name":"Islamic Azad University"}],"knowsAbout":["Afvalwaterzuivering","Slibgisting","Biogas","Procesoptimalisatie","Terugwinning van grondstoffen","Bipolaire-membraanelektrodialyse"],"sameAs":["https://www.linkedin.com/in/alirezasafarpour/"]}
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 /* Process graphic, version 4 (real-time 3D plant, camera tour, rain dial) */
 .wx-show *,.wx-show *::before,.wx-show *::after{box-sizing:border-box;margin:0;padding:0}
@@ -447,77 +198,82 @@ a.contact-card:hover{transform:translateY(-2px);border-color:var(--accent-border
 <a class="skip" href="#main">Naar de inhoud</a>
 
 <nav class="nav" id="nav" aria-label="Hoofdmenu">
-  <a class="brand" href="#top" aria-label="Alireza Safarpour, home">
-    <span class="brand-mark" aria-hidden="true">AS</span>
-    <span>Alireza Safarpour<small>Procesingenieur · Water &amp; afvalwater</small></span>
-  </a>
-  <div class="nav-lang" role="group" aria-label="Taal"><a href="../" hreflang="en" lang="en" title="English version">EN</a><span lang="nl" aria-current="page">NL</span></div>
-  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
-  <div class="nav-links" id="navLinks">
-    <a href="#about">Over mij</a>
-    <a href="#process">Proces</a>
-    <a href="#experience">Ervaring</a>
-    <a href="#work">Projecten</a>
-    <a href="#skills">Vaardigheden</a>
-    <a href="../research.html">Onderzoek</a>
-    <a href="#contact">Contact</a>
-    <a class="nav-cv" href="../cv/Alireza_Safarpour_CV_Procestechnoloog_NL.pdf" download>CV (pdf)</a>
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Alireza Safarpour, home">
+      <span class="brand-mark" aria-hidden="true">AS</span>
+      <span class="brand-name">Alireza Safarpour</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">Over mij</a>
+      <a href="#process">Proces</a>
+      <a href="#experience">Ervaring</a>
+      <a href="#work">Projecten</a>
+      <a href="#skills">Vaardigheden</a>
+      <a href="../research.html">Onderzoek</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cv-mob" href="../cv/Alireza_Safarpour_CV_Procestechnoloog_NL.pdf" download>CV (pdf)</a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-lang" role="group" aria-label="Taal"><a href="../" hreflang="en" lang="en" title="English version">EN</a><span lang="nl" aria-current="page">NL</span></div>
+      <a class="nav-cv" href="../cv/Alireza_Safarpour_CV_Procestechnoloog_NL.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>CV (pdf)</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </nav>
 
 <main id="main">
 <section class="hero" id="top">
   <div class="hero-in">
-    <div class="hero-code" aria-hidden="true"><span>H&#8322;O</span> &rarr; <span>[ ]</span> &#10230; <span>&asymp;</span> :: <span>&#9678;</span> &rarr; <span>&#10003;</span></div>
-    <div class="hero-greeting">Hallo! &#128075;</div>
-    <div class="hero-name-row">
-      <h1 class="hero-name">Ik ben <span class="grad">Alireza</span></h1>
-      <div class="hero-logos" aria-label="Waar ik heb gewerkt en gestudeerd">
-        <div class="logo-item" title="AtkinsRéalis"><img src="https://upload.wikimedia.org/wikipedia/commons/7/72/AtkinsR%C3%A9alis_logo.svg" alt="AtkinsRéalis" loading="lazy"></div>
-        <div class="logo-sep"></div>
-        <div class="logo-item" title="TU Delft"><img src="https://upload.wikimedia.org/wikipedia/en/b/b5/TU_Delft_Logo.svg" alt="TU Delft" loading="lazy" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/de/b/b5/TU_Delft_Logo.svg'"></div>
-        <div class="logo-sep"></div>
-        <div class="logo-item" title="Politecnico di Milano"><img src="data:image/jpeg;base64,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" alt="Politecnico di Milano"></div>
-        <div class="logo-sep"></div>
-        <div class="logo-item" title="FHNW"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/FHNW_Logo.svg" alt="FHNW" loading="lazy"></div>
-      </div>
-    </div>
+    <div class="hero-badge"><span class="dot" aria-hidden="true"></span><span>Utrecht, Nederland · EU-langdurig ingezetene</span></div>
+    <h1 class="hero-name">Ik ben <span class="grad">Alireza</span></h1>
     <p class="hero-role">Procesingenieur – Water &amp; afvalwater</p>
     <p class="hero-focus">Slibgisting · biogas · biologische zuivering · industrieel afvalwater · terugwinning van grondstoffen</p>
-    <div class="hero-chips">
-      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Utrecht, Nederland</span>
-      <span class="chip ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>EU-langdurig ingezetene</span>
-      <span class="chip">Beschikbaar voor functies als procesingenieur en procestechnoloog</span>
-    </div>
+    <p class="hero-open">Beschikbaar voor functies als procesingenieur en procestechnoloog</p>
     <div class="hero-actions">
       <a class="btn primary" href="#experience">Bekijk ervaring</a>
-      <a class="btn" href="../cv/Alireza_Safarpour_CV_Procestechnoloog_NL.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>CV (Nederlands)</a>
-      <a class="btn" href="../cv/Alireza_Safarpour_CV_Process_Engineer_EN.pdf" download lang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>CV (Engels)</a>
+      <a class="btn" href="#process"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m0 0-5.5-5.5M12 19l5.5-5.5"/></svg><span>3D-zuiveringsmodel</span></a>
+    </div>
+    <div class="hero-sub-actions">
+      <a class="hero-sub-link" href="../cv/Alireza_Safarpour_CV_Procestechnoloog_NL.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>CV (Nederlands)</span></a>
+      <span class="hero-sub-sep" aria-hidden="true"></span>
+      <a class="hero-sub-link" href="../cv/Alireza_Safarpour_CV_Process_Engineer_EN.pdf" download lang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>CV (Engels)</span></a>
+      <span class="hero-sub-sep" aria-hidden="true"></span>
       <div class="hero-socials">
-        <a href="mailto:alireza.safarpoor11@gmail.com" aria-label="E-mail"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
-        <a href="https://www.linkedin.com/in/alirezasafarpour/" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
-        <a href="tel:+31683486623" aria-label="Telefoon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+        <a href="mailto:alireza.safarpoor11@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a>
+        <a href="https://www.linkedin.com/in/alirezasafarpour/" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="tel:+31683486623" aria-label="Phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
       </div>
     </div>
-    <div class="kpis" aria-label="Belangrijkste resultaten">
+    <div class="kpis" aria-label="Kernresultaten">
       <div class="kpi"><b>3+ jaar</b><span>procesengineering in water en afvalwater</span></div>
       <div class="kpi"><b>~CAD 45k</b><span>per jaar bespaard door optimalisatie van slibgisting</span></div>
       <div class="kpi"><b>+5%</b><span>biogasopbrengst bij gemeentelijke slibgisting</span></div>
       <div class="kpi"><b>+12%</b><span>efficiëntie bij een BPMED-pilot voor ammoniakterugwinning</span></div>
     </div>
-    <p class="hero-hint">Scroll naar beneden voor het <a href="#process">live 3D-model van een rwzi</a>: elke stroom en elk getal volgt echte proceslogica.</p>
+    <div class="hero-trust">
+      <span class="hero-trust-label">Ervaring &amp; opleiding bij</span>
+      <div class="hero-logos" aria-label="Ervaring &amp; opleiding bij">
+        <div class="logo-item" title="AtkinsRéalis"><img src="https://upload.wikimedia.org/wikipedia/commons/7/72/AtkinsR%C3%A9alis_logo.svg" alt="AtkinsRéalis" loading="lazy"></div>
+        <div class="logo-sep" aria-hidden="true"></div>
+        <div class="logo-item" title="TU Delft"><img src="https://upload.wikimedia.org/wikipedia/de/b/b5/TU_Delft_Logo.svg" alt="TU Delft" loading="lazy"></div>
+        <div class="logo-sep" aria-hidden="true"></div>
+        <div class="logo-item" title="Politecnico di Milano"><img src="data:image/jpeg;base64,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" alt="Politecnico di Milano"></div>
+        <div class="logo-sep" aria-hidden="true"></div>
+        <div class="logo-item" title="FHNW"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/FHNW_Logo.svg" alt="FHNW" loading="lazy"></div>
+      </div>
+    </div>
   </div>
 </section>
 
-
 <section class="stmt" id="statement" aria-label="Wat ik doe">
   <div class="stmt-in">
-    <div class="stmt-top"><span><span class="stmt-dot" aria-hidden="true"></span>Beschikbaar voor functies als <b>procesingenieur</b> en <b>procestechnoloog</b> </span><span>Utrecht · Nederland</span></div>
+    <div class="stmt-top"><span><span class="stmt-dot" aria-hidden="true"></span>Beschikbaar voor functies als <b>procesingenieur</b> en <b>procestechnoloog</b></span><span>Utrecht · Nederland</span></div>
     <p class="stmt-text" id="stmtText">Ik help water- en afvalwaterteams meer uit het zuiveringsproces te halen: <span class="k">minder energieverbruik,</span> <span class="k">meer biogas</span> en <span class="k">schoner effluent.</span></p>
     <div class="stmt-bot"><span>Procesdata · Slibgisting · Terugwinning van grondstoffen</span><a class="stmt-cta" href="#contact">Neem contact op <span aria-hidden="true">↗</span></a></div>
   </div>
 </section>
-<div class="wx-fade wx-fade-in" aria-hidden="true"></div>
+
+<div class="wx-cinema-wrap">
 <section class="wx-show" id="process" aria-label="Geanimeerd 3D-model van een rwzi">
   <div class="wx-head">
     <div class="wx-eb"><span class="wx-dot"></span>Live procesmodel</div>
@@ -594,35 +350,34 @@ a.contact-card:hover{transform:translateY(-2px);border-color:var(--accent-border
   </div>
   <p class="wx-foot">Illustratief model met typische ontwerpwaarden voor een Nederlandse gemeentelijke rwzi van circa 80.000 inwonerequivalenten. Geen meetgegevens van een specifieke installatie. Bij echte stortbuien wordt water boven de capaciteit van de rwzi in het rioolstelsel geborgen of overgestort voordat het de rwzi bereikt.</p>
 </section>
-<div class="wx-fade wx-fade-out" aria-hidden="true"></div>
+</div>
 
-<section class="section plain" id="about">
+<section class="section" id="about">
   <div class="section-inner">
     <div class="section-side reveal">
       <div class="section-label">Over mij</div>
       <h2 class="section-title">Meer halen uit het zuiveringsproces</h2>
-      <div class="section-underline"></div>
     </div>
     <div class="about-text reveal">
-      <p>Ik ben procesingenieur in water- en afvalwaterzuivering. Ik help rwzi’s en industriële locaties meer uit hun proces te halen: <strong>meer biogas, lagere bedrijfskosten en effluent dat aan de vergunning voldoet</strong>.</p>
+      <p class="lead">Ik ben procesingenieur in water- en afvalwaterzuivering. Ik help rwzi’s en industriële locaties meer uit hun proces te halen: <strong>meer biogas, lagere bedrijfskosten en effluent dat aan de vergunning voldoet</strong>.</p>
       <p>Sinds 2024 werk ik daarnaast als zelfstandig adviseur, sinds mei 2025 met <strong>NavyStream Consulting</strong>, met advies over biologische zuivering, nutriëntenverwijdering, procesprestaties en technische documentatie.</p>
       <p>Bij <strong>AtkinsRéalis</strong> in Toronto leidde ik de optimalisatie van slibgisting op meerdere gemeentelijke rwzi’s. Dat leverde <span class="hl">circa CAD 45.000 per jaar</span> besparing op en verhoogde de biogasopbrengst met <span class="hl">5%</span>. Daarnaast deed ik procesontwerp- en hydraulische controles, ondersteunde ik de inbedrijfstelling en stelde ik vergunningaanvragen (Environmental Compliance Approval, ECA), specificaties, bestekken en O&amp;M-handleidingen op.</p>
       <p>Voor mijn MSc-afstudeeronderzoek aan de <strong>TU Delft</strong> (NoChemNAR-project) ontwierp en valideerde ik een pilot met bipolaire-membraanelektrodialyse (BPMED) die ammoniak terugwint uit industrieel gaswasserwater. Mijn eerste baan als ingenieur was beheer en hydraulische analyse van rioolstelsels bij Sailab Jonoub.</p>
-      <div class="sub-h">Focus</div>
-      <div class="pills blue"><span>Slibgisting</span><span>Biogas</span><span>Actief-slibproces</span><span>MBBR / SBR</span><span>Nutriëntenverwijdering</span><span>Industrieel afvalwater</span><span>Terugwinning van grondstoffen</span><span>Procesoptimalisatie</span></div>
+      <div class="about-focus-card">
+        <div class="sub-h">Focus</div>
+        <div class="pills blue"><span>Slibgisting</span><span>Biogas</span><span>Actief-slibproces</span><span>MBBR / SBR</span><span>Nutriëntenverwijdering</span><span>Industrieel afvalwater</span><span>Terugwinning van grondstoffen</span><span>Procesoptimalisatie</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-
-<section class="section" id="experience">
+<section class="section surface" id="experience">
   <div class="section-inner">
     <div class="section-side reveal">
       <div class="section-label">Ervaring</div>
       <h2 class="section-title">Advies, gemeentelijke rwzi’s en pilotonderzoek</h2>
-      <div class="section-underline"></div>
     </div>
-    <div>
+    <div class="exp-stack">
       <div class="exp-item reveal">
         <div class="exp-logo ini" aria-hidden="true">NS</div>
         <div class="exp-body">
@@ -701,38 +456,37 @@ a.contact-card:hover{transform:translateY(-2px);border-color:var(--accent-border
   </div>
 </section>
 
-<section class="section plain" id="work">
+<section class="section" id="work">
   <div class="section-inner">
     <div class="section-side reveal">
       <div class="section-label">Projecten</div>
       <h2 class="section-title">Projecten en resultaten</h2>
-      <div class="section-underline"></div>
       <p class="section-note">Wat ik deed, wat het opleverde en waarom het relevant is voor jouw team.</p>
     </div>
     <div class="proj-grid">
       <article class="proj-card reveal">
-        <div class="proj-top"><span class="proj-icon" aria-hidden="true">&#128293;</span><span class="proj-where">AtkinsRéalis · gemeentelijke rwzi’s</span></div>
+        <div class="proj-top"><span class="proj-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c.8 3.6 5.5 6.2 5.5 11.1a5.5 5.5 0 1 1-11 0c0-2.5 1.1-4.5 2.4-6.1.2 1.8 1.2 2.7 2.1 3.1-.3-2.6.4-5.4 1-8.1Z"/></svg></span><span class="proj-where">AtkinsRéalis · gemeentelijke rwzi’s</span></div>
         <h3>Optimalisatie van slibgisting en biogas</h3>
         <p>Bedrijfsvoering van gistingstanks op meerdere gemeentelijke rwzi’s beoordeeld met procesdata, en de bedrijfsvoering aangepast voor meer gasproductie en lagere bedrijfskosten.</p>
         <div class="proj-result">Circa CAD 45.000 per jaar bespaard en 5% meer biogas.</div>
         <div class="proj-tags"><em>Relevant voor</em><span>procestechnoloog rwzi</span><span>industriële anaerobe zuivering</span><span>biogasinstallaties</span></div>
       </article>
       <article class="proj-card reveal">
-        <div class="proj-top"><span class="proj-icon" aria-hidden="true">&#9879;&#65039;</span><span class="proj-where">TU Delft · NoChemNAR</span></div>
+        <div class="proj-top"><span class="proj-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 4v16M5.5 12h1.2M11 9.5l2 2-2 2M18.5 12h-1.2"/></svg></span><span class="proj-where">TU Delft · NoChemNAR</span></div>
         <h3>Ammoniakterugwinning uit industrieel afvalwater met BPMED</h3>
         <p>Een systeem met bipolaire-membraanelektrodialyse ontworpen en gevalideerd, van laboratorium- tot pilotschaal, en bedrijfscondities zoals stroomdichtheid en debiet getest. Ionchromatografie, massabalans en data-analyse in Python.</p>
         <div class="proj-result">12% hogere systeemefficiëntie.</div>
         <div class="proj-tags"><em>Relevant voor</em><span>terugwinning van grondstoffen</span><span>industriële waterbehandeling</span><span>technologieleveranciers</span></div>
-        <a class="proj-more" href="../research.html">Lees over het onderzoek (Engels) →</a>
+        <a class="proj-more" href="../research.html">Lees over het onderzoek (Engels) <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="proj-card reveal">
-        <div class="proj-top"><span class="proj-icon" aria-hidden="true">&#128167;</span><span class="proj-where">NavyStream Consulting</span></div>
+        <div class="proj-top"><span class="proj-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6S5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 2.6 12 2.6Z"/><path d="M9 15.2a3.2 3.2 0 0 0 3 2.5"/></svg></span><span class="proj-where">NavyStream Consulting</span></div>
         <h3>Procesadvies voor water- en afvalwaterprojecten</h3>
         <p>Beoordeling van procesprestaties bij biologische zuivering en nutriëntenverwijdering, en technische documentatie zoals procesbeschrijvingen en O&amp;M-handleidingen, inclusief projectmatig advies voor Sailab Jonoub Co.</p>
         <div class="proj-tags"><em>Relevant voor</em><span>ingenieursbureaus</span><span>industriële waterbedrijven</span><span>waterschappen</span></div>
       </article>
       <article class="proj-card reveal">
-        <div class="proj-top"><span class="proj-icon" aria-hidden="true">&#128202;</span><span class="proj-where">AtkinsRéalis · procesdata</span></div>
+        <div class="proj-top"><span class="proj-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5h3.5l2.5-8 3.5 11 2.7-6.5 1.8 3.5H21"/></svg></span><span class="proj-where">AtkinsRéalis · procesdata</span></div>
         <h3>Oorzaakanalyse van waterkwaliteitsdata</h3>
         <p>Gestructureerde analyse van influent- en effluentdata (CZV, BZV, stikstof, fosfaat, zwevende stof) om te vinden wat het proces vertraagde, gevolgd door gerichte aanpassingen in de bedrijfsvoering.</p>
         <div class="proj-result">8% kortere procesreactietijd.</div>
@@ -742,29 +496,45 @@ a.contact-card:hover{transform:translateY(-2px);border-color:var(--accent-border
   </div>
 </section>
 
-<section class="section" id="skills">
+<section class="section surface" id="skills">
   <div class="section-inner">
     <div class="section-side reveal">
       <div class="section-label">Vaardigheden</div>
       <h2 class="section-title">Wat ik meebreng in een procesteam</h2>
-      <div class="section-underline"></div>
     </div>
-    <div class="skill-groups reveal">
-      <div class="skill-group"><h3><i></i>Proces</h3><div class="pills blue"><span>Slibgisting</span><span>Biogas</span><span>Slibverwerking</span><span>Actief-slibproces</span><span>MBBR</span><span>SBR</span><span>Nutriëntenverwijdering</span><span>Industrieel afvalwater</span><span>Terugwinning van grondstoffen</span><span>Elektrodialyse (BPMED)</span><span>Massabalans</span><span>Hydraulische analyse</span></div></div>
-      <div class="skill-group"><h3><i></i>Engineering &amp; projecten</h3><div class="pills teal"><span>Procesoptimalisatie</span><span>Oorzaakanalyse</span><span>Procesontwerpcontroles</span><span>Ondersteuning bij inbedrijfstelling</span><span>Technische specificaties</span><span>Bestek en aanbesteding</span><span>O&amp;M-handleidingen</span><span>Vergunningaanvragen</span><span>Rioolstelsels</span><span>CCTV-inspectie</span></div></div>
-      <div class="skill-group"><h3><i></i>Data, software &amp; normen</h3><div class="pills amber"><span>Python</span><span>MATLAB</span><span>R</span><span>QGIS</span><span>ArcGIS</span><span>Ionchromatografie</span><span>AutoCAD (basis)</span><span>NEN-EN-normen</span><span>STOWA-richtlijnen</span></div></div>
+    <div class="skill-grid">
+      <div class="skill-card reveal">
+        <div class="skill-head">
+          <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+          <div><h3>Proces</h3></div>
+        </div>
+        <div class="pills blue"><span>Slibgisting</span><span>Biogas</span><span>Slibverwerking</span><span>Actief-slibproces</span><span>MBBR</span><span>SBR</span><span>Nutriëntenverwijdering</span><span>Industrieel afvalwater</span><span>Terugwinning van grondstoffen</span><span>Elektrodialyse (BPMED)</span><span>Massabalans</span><span>Hydraulische analyse</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-head">
+          <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.4 13.4 8.5 15.5 10.6 10.6 15.5 8.5"/></svg></span>
+          <div><h3>Engineering &amp; projecten</h3></div>
+        </div>
+        <div class="pills teal"><span>Procesoptimalisatie</span><span>Oorzaakanalyse</span><span>Procesontwerpcontroles</span><span>Ondersteuning bij inbedrijfstelling</span><span>Technische specificaties</span><span>Bestek en aanbesteding</span><span>O&amp;M-handleidingen</span><span>Vergunningaanvragen</span><span>Rioolstelsels</span><span>CCTV-inspectie</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-head">
+          <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg></span>
+          <div><h3>Data, software &amp; normen</h3></div>
+        </div>
+        <div class="pills amber"><span>Python</span><span>MATLAB</span><span>R</span><span>QGIS</span><span>ArcGIS</span><span>Ionchromatografie</span><span>AutoCAD (basis)</span><span>NEN-EN-normen</span><span>STOWA-richtlijnen</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section plain" id="education">
+<section class="section" id="education">
   <div class="section-inner">
     <div class="section-side reveal">
       <div class="section-label">Opleiding &amp; talen</div>
       <h2 class="section-title">Achtergrond</h2>
-      <div class="section-underline"></div>
     </div>
-    <div>
+    <div class="edu-stack">
       <div class="edu-item reveal">
         <div class="edu-logos">
           <div class="exp-logo"><img src="data:image/jpeg;base64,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" alt="Logo Politecnico di Milano"></div>
@@ -773,7 +543,7 @@ a.contact-card:hover{transform:translateY(-2px);border-color:var(--accent-border
         <div class="edu-body">
           <div class="edu-name">MSc Environmental and Land Planning Engineering</div>
           <div class="edu-meta">Politecnico di Milano · okt 2019 – okt 2023</div>
-          <div class="edu-thesis">Afstudeeronderzoek aan de TU Delft (nov 2021 – aug 2023): <em>Ammonia Recovery from Industrial Scrubbing Effluent by BPMED</em>. Begeleid door prof. Jules van Lier en dr. Henri Spanjers (TU Delft) en dr. Saverio Latorrata (Politecnico di Milano).</div>
+          <div class="edu-thesis">Afstudeeronderzoek aan de TU Delft (nov 2021 – aug 2023): <em>Ammonia Recovery from Industrial Scrubbing Effluent by BPMED</em>. Begeleid door prof. Jules van Lier en dr. Henri Spanjers (TU Delft) en dr. Saverio Latorrata (Politecnico di Milano).<br><a class="edu-thesis-link" href="../research.html">Bekijk BPMED-onderzoek <span aria-hidden="true">→</span></a></div>
           <p>Erasmus-uitwisseling aan de FHNW, Zwitserland (feb – jul 2021, SEMP-beurs).</p>
         </div>
       </div>
@@ -788,37 +558,39 @@ a.contact-card:hover{transform:translateY(-2px);border-color:var(--accent-border
         <div class="fact">
           <h3>Talen</h3>
           <ul class="langs">
-            <li>Engels <span>Volledig professioneel</span></li>
-            <li>Nederlands <span>B1, op weg naar B2</span></li>
-            <li>Perzisch <span>Moedertaal</span></li>
+              <li><div class="lang-row">Engels <span>Volledig professioneel</span></div><div class="lang-track" aria-hidden="true"><div class="lang-fill" style="width:94%"></div></div></li>
+              <li><div class="lang-row">Nederlands <span>B1, op weg naar B2</span></div><div class="lang-track" aria-hidden="true"><div class="lang-fill" style="width:62%"></div></div></li>
+              <li><div class="lang-row">Perzisch <span>Moedertaal</span></div><div class="lang-track" aria-hidden="true"><div class="lang-fill" style="width:100%"></div></div></li>
           </ul>
         </div>
         <div class="fact">
           <h3>Werkvergunning</h3>
-          <p>EU-langdurig ingezetene, woonachtig in Nederland. Geen sponsoring nodig.</p>
+          <div class="auth-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/></svg><span>EU-langdurig ingezetene</span></div>
+          <p>Woonachtig in Nederland. Geen sponsoring nodig.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="contact">
-  <div class="section-inner">
-    <div class="section-side reveal">
+<section class="contact-section" id="contact">
+  <div class="contact-panel reveal">
+    <div class="contact-top">
       <div class="section-label">Contact</div>
-      <h2 class="section-title">Op zoek naar een procesingenieur?</h2>
-      <div class="section-underline"></div>
-    </div>
-    <div class="reveal">
+      <h2>Op zoek naar een procesingenieur?</h2>
       <p class="contact-lead">Ik sta open voor functies als procesingenieur en procestechnoloog bij technologieleveranciers, industriële waterbedrijven, ingenieursbureaus en waterschappen. Gevestigd in Utrecht en bereid te verhuizen binnen Nederland.</p>
-      <div class="contact-grid">
-        <a class="contact-card" href="mailto:alireza.safarpoor11@gmail.com"><span class="contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span><div><small>E-mail</small><span>alireza.safarpoor11@gmail.com</span></div></a>
-        <a class="contact-card" href="tel:+31683486623"><span class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div><small>Telefoon</small><span>+31 6 83 48 66 23</span></div></a>
-        <a class="contact-card" href="https://www.linkedin.com/in/alirezasafarpour/" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span><div><small>LinkedIn</small><span>linkedin.com/in/alirezasafarpour</span></div></a>
-        <div class="contact-card"><span class="contact-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><small>Locatie</small><span>Utrecht · EU-langdurig ingezetene</span></div></div>
-        <a class="contact-card" href="../cv/Alireza_Safarpour_CV_Procestechnoloog_NL.pdf" download><span class="contact-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg></span><div><small>CV</small><span>Download (pdf, Nederlands)</span></div></a>
-        <a class="contact-card" href="../cv/Alireza_Safarpour_CV_Process_Engineer_EN.pdf" download lang="en"><span class="contact-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg></span><div><small>CV</small><span>Download (pdf, Engels)</span></div></a>
+      <div class="contact-ctas">
+        <a class="btn-light" href="mailto:alireza.safarpoor11@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Stuur e-mail</span></a>
+        <button class="btn-glass" type="button" id="copyEmail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Kopieer e-mail</span></button>
       </div>
+    </div>
+    <div class="contact-grid">
+        <a class="contact-card" href="mailto:alireza.safarpoor11@gmail.com"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><div><small>E-mail</small><span>alireza.safarpoor11@gmail.com</span></div></a>
+        <a class="contact-card" href="tel:+31683486623"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div><small>Telefoon</small><span>+31 6 83 48 66 23</span></div></a>
+        <a class="contact-card" href="https://www.linkedin.com/in/alirezasafarpour/" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span><div><small>LinkedIn</small><span>linkedin.com/in/alirezasafarpour</span></div></a>
+        <div class="contact-card"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6.5-8 12-8 12s-8-5.5-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><div><small>Locatie</small><span>Utrecht · EU-langdurig ingezetene</span></div></div>
+        <a class="contact-card" href="../cv/Alireza_Safarpour_CV_Procestechnoloog_NL.pdf" download><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg></span><div><small>CV · Nederlands</small><span>Download pdf (Nederlands)</span></div></a>
+        <a class="contact-card" href="../cv/Alireza_Safarpour_CV_Process_Engineer_EN.pdf" download lang="en"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg></span><div><small>CV · Engels</small><span>Download pdf (Engels)</span></div></a>
     </div>
   </div>
 </section>
@@ -827,21 +599,100 @@ a.contact-card:hover{transform:translateY(-2px);border-color:var(--accent-border
 <footer class="footer">
   <div class="footer-in">
     <span>© 2026 Alireza Safarpour · Utrecht, Nederland</span>
-    <span><a href="../research.html">Onderzoek</a> · <a href="https://www.linkedin.com/in/alirezasafarpour/" rel="noopener">LinkedIn</a> · <a href="#top">Terug naar boven ↑</a></span>
+    <div class="footer-links">
+      <a href="../research.html">Onderzoek</a>
+      <a href="https://www.linkedin.com/in/alirezasafarpour/" rel="noopener">LinkedIn</a>
+      <a href="mailto:alireza.safarpoor11@gmail.com">Email</a>
+      <a href="#top">Terug naar boven ↑</a>
+    </div>
   </div>
 </footer>
 
 <script>
 (function(){
-  var nav=document.getElementById('nav'),t=document.getElementById('navToggle'),links=document.getElementById('navLinks');
-  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>8)}
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-  t.addEventListener('click',function(){var o=nav.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false')});
-  links.addEventListener('click',function(e){if(e.target.closest('a')){nav.classList.remove('open');t.setAttribute('aria-expanded','false')}});
-  var els=document.querySelectorAll('.reveal');
-  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('vis')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-  els.forEach(function(el){io.observe(el)});
+  var nav = document.getElementById('nav'),
+      t = document.getElementById('navToggle'),
+      links = document.getElementById('navLinks');
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 10); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  if (t && links) {
+    t.addEventListener('click', function(){
+      var o = nav.classList.toggle('open');
+      t.setAttribute('aria-expanded', o ? 'true' : 'false');
+    });
+    links.addEventListener('click', function(e){
+      if (e.target.closest('a')) {
+        nav.classList.remove('open');
+        t.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // Snappy reveal: immediately show anything already in or above viewport
+  var els = document.querySelectorAll('.reveal');
+  var showAll = function(){ els.forEach(function(el){ el.classList.add('vis'); }); };
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    showAll();
+  } else {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -2% 0px', threshold: 0.01 });
+    els.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top < (window.innerHeight || 900) * 1.05) el.classList.add('vis');
+      else io.observe(el);
+    });
+    // Safety fallback so fast jumps never leave content hidden
+    window.addEventListener('scroll', function(){
+      els.forEach(function(el){
+        if (!el.classList.contains('vis') && el.getBoundingClientRect().top < (window.innerHeight || 900) * 0.98) {
+          el.classList.add('vis');
+        }
+      });
+    }, { passive: true });
+  }
+
+  // Active nav link scroll-spy
+  var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+  var secMap = navAnchors.map(function(a){ return { a: a, el: document.querySelector(a.getAttribute('href')) }; }).filter(function(x){ return x.el; });
+  if (secMap.length && 'IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (e.isIntersecting) {
+          navAnchors.forEach(function(a){ a.classList.remove('on'); });
+          var found = secMap.find(function(x){ return x.el === e.target; });
+          if (found) found.a.classList.add('on');
+        }
+      });
+    }, { rootMargin: '-38% 0px -54% 0px', threshold: 0 });
+    secMap.forEach(function(x){ spy.observe(x.el); });
+  }
+
+  // One-click copy email
+  var copyBtn = document.getElementById('copyEmail');
+  if (copyBtn) {
+    var origHTML = copyBtn.innerHTML;
+    copyBtn.addEventListener('click', function(){
+      var email = 'alireza.safarpoor11@gmail.com';
+      var done = function(){
+        copyBtn.classList.add('copied');
+        copyBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/></svg><span>Gekopieerd</span>';
+        setTimeout(function(){ copyBtn.classList.remove('copied'); copyBtn.innerHTML = origHTML; }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(done).catch(done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(ta); done();
+      }
+    });
+  }
 })();
 </script>
 
@@ -1700,7 +1551,7 @@ const wxRun = (THREE, EffectComposer, RenderPass, UnrealBloomPass, OutputPass, R
     $('k-e').firstChild.nodeValue = fx.e.toFixed(2).replace('.', ','); $('k-bg').firstChild.nodeValue = Math.round(fx.bg);
     $('k-es').textContent = 'eigen opwekking ' + Math.round(fx.self) + '%';
     $('k-qs').textContent = fx.rain > .25 ? 'regenweerafvoer' : fx.qf > 1.15 ? 'piekuur' : fx.qf < .75 ? 'nachtminimum' : 'dagpatroon';
-    $('k-nhs').innerHTML = fx.nh < 1.5 ? '<b class="wx-ok">●</b> nitrified' : '<b class="wx-warn">●</b> higher in rain';
+    $('k-nhs').innerHTML = fx.nh < 1.5 ? '<b class="wx-ok">●</b> genitrificeerd' : '<b class="wx-warn">●</b> hoger bij regen';
     const hh = Math.floor(hour), mm = Math.floor((hour - hh) * 60);
     $('k-clock').textContent = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
     $('k-phase').textContent = fx.rain > .25 ? 'Regenweer' : hour < 6 ? 'Nachtelijk minimum' : hour < 12 ? 'Ochtendpiek' : hour < 17.5 ? 'Overdag' : hour < 22.5 ? 'Avondpiek' : 'Nachtelijk minimum';
@@ -1794,7 +1645,7 @@ const wxRun = (THREE, EffectComposer, RenderPass, UnrealBloomPass, OutputPass, R
 
   function start() { if (running || reduce) return; running = true; last = 0; raf = requestAnimationFrame(step); }
   function stop() { running = false; cancelAnimationFrame(raf); }
-  new ResizeObserver(() => resize()).observe(box);
+  let rzRaf = 0; new ResizeObserver(() => { if (!rzRaf) rzRaf = requestAnimationFrame(() => { rzRaf = 0; resize(); }); }).observe(box);
   resize();
   model(.016); animateParts(.016); updParticles(.016); hud(true);
   if (reduce) { for (let i = 0; i < 120; i++) { model(.05); updParticles(.05); } animateParts(.016); }
