@@ -1570,3 +1570,244 @@ a.contact-card:hover {
 }
 #process .wx-head { padding-top: clamp(56px, 7vw, 88px); }
 #process .wx-foot { padding-bottom: clamp(44px, 5vw, 64px); }
+
+/* =====================================================================
+   Liquid Glass layer
+   Translucent, light-catching surfaces floating over a soft colour field.
+   Everything below overrides the flat look above; delete it to go back.
+   ===================================================================== */
+:root {
+  --lg-field: #edf1f7;
+  --lg-rim: rgba(255, 255, 255, 0.72);
+  --lg-blur: blur(24px) saturate(185%);
+  --lg-spec: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.4), inset 0 0 0 0.5px rgba(255, 255, 255, 0.45);
+  --lg-edge: 0 0 0 0.5px rgba(15, 23, 42, 0.06);
+  --lg-drop: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 30px -8px rgba(15, 23, 42, 0.13);
+  --lg-drop-lg: 0 2px 6px rgba(15, 23, 42, 0.05), 0 26px 60px -16px rgba(15, 23, 42, 0.2);
+  --lg-card: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.5) 100%);
+}
+
+html { background: var(--lg-field); scroll-padding-top: 84px; }
+body { background: transparent; }
+
+/* The colour field the glass refracts: fixed, so it shifts behind the panes as you scroll */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(48vmax 40vmax at 90% 4%, rgba(0, 113, 227, 0.28), transparent 62%),
+    radial-gradient(42vmax 36vmax at 2% 32%, rgba(13, 148, 136, 0.26), transparent 62%),
+    radial-gradient(40vmax 34vmax at 72% 64%, rgba(56, 189, 248, 0.25), transparent 62%),
+    radial-gradient(44vmax 36vmax at 16% 98%, rgba(99, 102, 241, 0.16), transparent 62%),
+    linear-gradient(180deg, #f5f8fc 0%, #eaeff6 100%);
+}
+
+.hero, .res-hero, .stmt, .section, .section.surface,
+.res-section, .res-section.surface, .wx-cinema-wrap, .contact-section { background: transparent; }
+.stmt { border-top: 0; }
+
+/* ---- Floating glass navigation capsule ---- */
+.nav, .nav.scrolled {
+  height: 68px;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+.nav-inner {
+  position: relative;
+  width: calc(100% - 24px);
+  max-width: 1120px;
+  height: 52px;
+  margin: 10px auto 0;
+  padding: 0 8px 0 18px;
+  border-radius: 999px;
+}
+/* Glass lives on a pseudo-element so the mobile menu (position: fixed) still anchors to the viewport */
+.nav-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid var(--lg-rim);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-spec), var(--lg-edge), var(--lg-drop);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.nav.scrolled .nav-inner::before {
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: var(--lg-spec), var(--lg-edge), var(--lg-drop-lg);
+}
+.nav-lang { background: rgba(15, 23, 42, 0.06); box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.07); }
+.nav-lang span {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 4px rgba(15, 23, 42, 0.14), 0 0 0 0.5px rgba(15, 23, 42, 0.05);
+}
+.nav-toggle { background: rgba(15, 23, 42, 0.06); box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06); }
+
+/* ---- Tinted glass: primary actions ---- */
+.nav-cv, .btn.primary, .nav-links a.nav-cv-mob {
+  background: linear-gradient(180deg, #0b76ea 0%, #005fcc 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -10px 18px -12px rgba(255, 255, 255, 0.4),
+    0 8px 22px -6px rgba(0, 102, 204, 0.5);
+}
+.nav-cv:hover, .btn.primary:hover {
+  background: linear-gradient(180deg, #1580f2 0%, #0066d6 100%);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -10px 18px -12px rgba(255, 255, 255, 0.45),
+    0 12px 30px -6px rgba(0, 102, 204, 0.55);
+}
+.nav-cv:active { transform: scale(0.97); }
+
+/* ---- Clear glass: secondary controls ---- */
+.btn, .hero-badge, .hero-socials a {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--lg-rim);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-spec), var(--lg-edge), var(--lg-drop);
+}
+.btn:hover {
+  background: rgba(255, 255, 255, 0.68);
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--lg-spec), var(--lg-edge), var(--lg-drop-lg);
+}
+.btn:active { transform: scale(0.97); }
+.hero-socials a { box-shadow: var(--lg-spec), var(--lg-edge), 0 2px 8px -2px rgba(15, 23, 42, 0.12); }
+.hero-socials a:hover { background: rgba(255, 255, 255, 0.8); }
+.hero-lang { border-color: var(--lg-rim); box-shadow: var(--lg-spec), 0 0 0 1px rgba(13, 148, 136, 0.18), var(--lg-drop); }
+.hero-lang b {
+  background: linear-gradient(180deg, #11857a 0%, #0f766e 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 2px 6px -1px rgba(15, 118, 110, 0.45);
+}
+
+/* ---- Glass panes: content cards ---- */
+.kpis {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.64) 0%, rgba(255, 255, 255, 0.42) 100%);
+  border: 1px solid var(--lg-rim);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-spec), var(--lg-edge), var(--lg-drop-lg);
+}
+.about-focus-card, .exp-item, .skill-card, .edu-item, .fact, .res-card, .stack-card {
+  background: var(--lg-card);
+  border: 1px solid rgba(255, 255, 255, 0.66);
+  box-shadow: var(--lg-spec), var(--lg-edge), var(--lg-drop);
+}
+.proj-card {
+  background: radial-gradient(320px 180px at 100% 0%, var(--cs), transparent 72%), var(--lg-card);
+  border: 1px solid rgba(255, 255, 255, 0.66);
+  box-shadow: var(--lg-spec), var(--lg-edge), var(--lg-drop);
+}
+.exp-item:hover, .proj-card:hover {
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--lg-spec), var(--lg-edge), var(--lg-drop-lg);
+}
+/* Angled specular rim: light catching the top-left and bottom-right edges */
+.kpis, .about-focus-card, .exp-item, .skill-card, .edu-item, .fact, .res-card { position: relative; }
+.kpis::after, .about-focus-card::after, .exp-item::after, .proj-card::after,
+.skill-card::after, .edu-item::after, .fact::after, .res-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.2) 28%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.2) 72%, rgba(255, 255, 255, 0.85) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* ---- Dark glass inside the contact panel ---- */
+.contact-card {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+}
+.btn-glass {
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 8px 20px -8px rgba(0, 0, 0, 0.55);
+}
+.btn-light {
+  box-shadow: inset 0 1px 0 #fff, inset 0 -6px 12px -8px rgba(0, 113, 227, 0.25), 0 10px 26px -8px rgba(0, 0, 0, 0.5);
+}
+
+/* ---- Light that follows the pointer across glass controls (set by assets/glass.js) ---- */
+.btn, .nav-cv, .btn-glass, .btn-light, .hero-socials a, a.contact-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn::after, .nav-cv::after, .btn-glass::after, .btn-light::after, .hero-socials a::after, a.contact-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.btn.primary::after, .nav-cv::after { background: radial-gradient(110px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0) 70%); }
+.btn-glass::after, a.contact-card::after { background: radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 70%); }
+.btn:hover::after, .nav-cv:hover::after, .btn-glass:hover::after, .btn-light:hover::after,
+.hero-socials a:hover::after, a.contact-card:hover::after { opacity: 1; }
+
+.footer {
+  background: rgba(255, 255, 255, 0.34);
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 900px) {
+  .nav-links {
+    top: 70px;
+    left: 12px;
+    right: 12px;
+    padding: 6px 18px 18px;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.66);
+    border: 1px solid var(--lg-rim);
+    -webkit-backdrop-filter: blur(30px) saturate(190%);
+    backdrop-filter: blur(30px) saturate(190%);
+    box-shadow: var(--lg-spec), var(--lg-edge), var(--lg-drop-lg);
+  }
+  .nav-links a { border-bottom-color: rgba(15, 23, 42, 0.07); }
+}
+@media (max-width: 640px) {
+  .nav-inner { width: calc(100% - 20px); margin-top: 8px; padding-left: 14px; }
+  .nav-links { top: 66px; left: 10px; right: 10px; }
+}
+
+/* Accessibility: solid surfaces when the system asks for less transparency */
+@media (prefers-reduced-transparency: reduce) {
+  body::before { background: var(--lg-field); }
+  .nav-inner::before, .nav-links, .btn, .hero-badge, .hero-socials a, .kpis, .btn-glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .nav-inner::before, .nav-links, .btn, .hero-badge, .kpis { background: rgba(255, 255, 255, 0.97); }
+  .about-focus-card, .exp-item, .proj-card, .skill-card, .edu-item, .fact, .res-card, .stack-card { background: #fff; }
+}
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .nav-inner::before, .nav-links { background: rgba(255, 255, 255, 0.94); }
+}
