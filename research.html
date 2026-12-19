@@ -12,12 +12,12 @@
 <meta property="og:url" content="https://alirezasafarpour.github.io/research.html">
 <meta property="og:image" content="https://alirezasafarpour.github.io/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fbfbfd">
+<meta name="theme-color" content="#edf1f7">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/theme.css?v=9">
+<link rel="stylesheet" href="assets/theme.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -70,7 +70,7 @@
       <p>An electric field moves ions through membranes that each let only one kind of ion pass. Bipolar membranes split water into H⁺ and OH⁻, so the stack makes its own acid and base.</p>
     </div>
     <div class="stack-card">
-      <svg viewBox="0 0 900 368" role="img" aria-label="Schematic of a three-compartment BPMED cell: acid, feed and base compartments between bipolar, anion-exchange and cation-exchange membranes">
+      <svg class="bpmed-h" viewBox="0 0 900 368" role="img" aria-label="Schematic of a three-compartment BPMED cell: acid, feed and base compartments between bipolar, anion-exchange and cation-exchange membranes">
         <defs>
           <linearGradient id="acid" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff1f2"/><stop offset="1" stop-color="#ffe4e6"/></linearGradient>
           <linearGradient id="feed" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#eef2f6"/></linearGradient>
@@ -96,10 +96,10 @@
         <text x="449" y="290" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="500" fill="#6e6e73">(NH₄)₂SO₄ depleted</text>
         <text x="689" y="290" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="500" fill="#0066cc">NH₃ recovered</text>
         <!-- membranes -->
-        <rect x="82" y="60" width="14" height="244" rx="3" fill="#0b2e4f"/><rect x="82" y="60" width="7" height="244" rx="2" fill="#0071e3"/>
+        <rect x="82" y="60" width="14" height="244" rx="3" fill="#0d9488"/><rect x="82" y="60" width="7" height="244" rx="2" fill="#d97706"/>
         <rect x="322" y="60" width="14" height="244" rx="3" fill="#d97706"/>
         <rect x="562" y="60" width="14" height="244" rx="3" fill="#0d9488"/>
-        <rect x="802" y="60" width="14" height="244" rx="3" fill="#0b2e4f"/><rect x="809" y="60" width="7" height="244" rx="2" fill="#dc2626"/>
+        <rect x="802" y="60" width="14" height="244" rx="3" fill="#d97706"/><rect x="809" y="60" width="7" height="244" rx="2" fill="#0d9488"/>
         <text x="89" y="348" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#1d1d1f">BPM</text>
         <text x="329" y="348" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#b45309">AEM</text>
         <text x="569" y="348" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#0f766e">CEM</text>
@@ -117,6 +117,48 @@
         <g class="ion-move-r" style="animation-delay:1.4s"><circle cx="110" cy="210" r="14" fill="#fff" stroke="#e11d48" stroke-width="1.8"/><text class="ion" x="110" y="214" text-anchor="middle" fill="#be123c">H⁺</text></g>
         <g class="ion-move-l" style="animation-delay:2s"><circle cx="788" cy="235" r="15" fill="#fff" stroke="#0071e3" stroke-width="1.8"/><text class="ion" x="788" y="239" text-anchor="middle" fill="#0066cc">OH⁻</text></g>
       </svg>
+      <svg class="bpmed-v" viewBox="0 0 400 652" role="img" aria-label="Schematic of a three-compartment BPMED cell, drawn top to bottom: anode, bipolar membrane, acid compartment, anion-exchange membrane, feed compartment, cation-exchange membrane, base compartment, bipolar membrane, cathode">
+        <defs>
+          <linearGradient id="v-acid" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff1f2"/><stop offset="1" stop-color="#ffe4e6"/></linearGradient>
+          <linearGradient id="v-feed" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#eef2f6"/></linearGradient>
+          <linearGradient id="v-base" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#eff6ff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient>
+          <linearGradient id="v-anode" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#dc2626"/></linearGradient>
+          <linearGradient id="v-cathode" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0071e3"/><stop offset="1" stop-color="#0055b3"/></linearGradient>
+        </defs>
+        <!-- electrodes -->
+        <rect x="16" y="12" width="284" height="38" rx="10" fill="url(#v-anode)"/>
+        <text x="158" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#fff">+  Anode</text>
+        <rect x="16" y="602" width="284" height="38" rx="10" fill="url(#v-cathode)"/>
+        <text x="158" y="626" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#fff">−  Cathode</text>
+        <!-- compartments -->
+        <rect x="16" y="72" width="284" height="160" rx="4" fill="url(#v-acid)"/>
+        <rect x="16" y="246" width="284" height="160" rx="4" fill="url(#v-feed)"/>
+        <rect x="16" y="420" width="284" height="160" rx="4" fill="url(#v-base)"/>
+        <text x="28" y="98" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#1d1d1f">Acid</text>
+        <text x="28" y="272" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#1d1d1f">Feed: scrubber effluent</text>
+        <text x="28" y="446" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#1d1d1f">Base</text>
+        <text x="28" y="218" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="500" fill="#be123c">H₂SO₄ formed</text>
+        <text x="28" y="392" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="500" fill="#6e6e73">(NH₄)₂SO₄ depleted</text>
+        <text x="28" y="566" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="500" fill="#0066cc">NH₃ recovered</text>
+        <!-- membranes: BPM = anion-exchange layer (orange, anode side) + cation-exchange layer (teal, cathode side) -->
+        <rect x="16" y="58" width="284" height="14" rx="3" fill="#0d9488"/><rect x="16" y="58" width="284" height="7" rx="2" fill="#d97706"/>
+        <rect x="16" y="232" width="284" height="14" rx="3" fill="#d97706"/>
+        <rect x="16" y="406" width="284" height="14" rx="3" fill="#0d9488"/>
+        <rect x="16" y="580" width="284" height="14" rx="3" fill="#0d9488"/><rect x="16" y="580" width="284" height="7" rx="2" fill="#d97706"/>
+        <text x="312" y="69" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#1d1d1f">BPM</text>
+        <text x="312" y="243" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#b45309">AEM</text>
+        <text x="312" y="417" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#0f766e">CEM</text>
+        <text x="312" y="591" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#1d1d1f">BPM</text>
+        <!-- ions: cations move down towards the cathode, anions up towards the anode -->
+        <g class="ion-move-d" style="animation-delay:0.2s"><circle cx="240" cy="94" r="14" fill="#fff" stroke="#e11d48" stroke-width="1.8"/><text class="ion" x="240" y="98" text-anchor="middle" fill="#be123c">H⁺</text></g>
+        <g class="ion-move-d" style="animation-delay:1.4s"><circle cx="280" cy="104" r="14" fill="#fff" stroke="#e11d48" stroke-width="1.8"/><text class="ion" x="280" y="108" text-anchor="middle" fill="#be123c">H⁺</text></g>
+        <g class="ion-move-u" style="animation-delay:1s"><circle cx="240" cy="340" r="16" fill="#fff" stroke="#d97706" stroke-width="1.8"/><text class="ion" x="240" y="344" text-anchor="middle" fill="#b45309">SO₄²⁻</text></g>
+        <g class="ion-move-u" style="animation-delay:2.2s"><circle cx="280" cy="378" r="16" fill="#fff" stroke="#d97706" stroke-width="1.8"/><text class="ion" x="280" y="382" text-anchor="middle" fill="#b45309">SO₄²⁻</text></g>
+        <g class="ion-move-d" style="animation-delay:0.6s"><circle cx="180" cy="292" r="16" fill="#fff" stroke="#0d9488" stroke-width="1.8"/><text class="ion" x="180" y="296" text-anchor="middle" fill="#0f766e">NH₄⁺</text></g>
+        <g class="ion-move-d" style="animation-delay:1.8s"><circle cx="180" cy="346" r="16" fill="#fff" stroke="#0d9488" stroke-width="1.8"/><text class="ion" x="180" y="350" text-anchor="middle" fill="#0f766e">NH₄⁺</text></g>
+        <g class="ion-move-u" style="animation-delay:0.4s"><circle cx="240" cy="558" r="15" fill="#fff" stroke="#0071e3" stroke-width="1.8"/><text class="ion" x="240" y="562" text-anchor="middle" fill="#0066cc">OH⁻</text></g>
+        <g class="ion-move-u" style="animation-delay:2s"><circle cx="280" cy="532" r="15" fill="#fff" stroke="#0071e3" stroke-width="1.8"/><text class="ion" x="280" y="536" text-anchor="middle" fill="#0066cc">OH⁻</text></g>
+      </svg>
     </div>
     <div class="res-grid">
       <div class="res-card">
@@ -130,7 +172,7 @@
         <p>SO₄²⁻ moves towards the anode through the anion-exchange membrane into the acid compartment, where it meets H⁺ from the bipolar membrane and forms sulphuric acid that can be reused in the scrubber.</p>
       </div>
     </div>
-    <p class="res-caption">Simplified schematic of one repeating cell. A real stack has many cells between one pair of electrodes.</p>
+    <p class="res-caption">Simplified schematic of one repeating cell. A real stack has many cells between one pair of electrodes. Each bipolar membrane (BPM) is an anion-exchange layer (orange, facing the anode) laminated to a cation-exchange layer (teal, facing the cathode); water splits at the junction between them.</p>
   </div>
 </section>
 

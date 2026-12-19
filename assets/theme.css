@@ -1986,3 +1986,18 @@ a.hero-lang .cert-ico { width: 13px; height: 13px; color: var(--teal-deep); marg
     background: #fff;
   }
 }
+
+/* ---- Research page polish ---- */
+.res-section { padding: clamp(44px, 5.5vw, 76px) clamp(20px, 4vw, 48px); }
+.res-hero { padding-bottom: clamp(28px, 3.5vw, 44px); }
+.stack-card .bpmed-v { display: none; }
+.ion-move-d { animation: iond 3s ease-in-out infinite; }
+.ion-move-u { animation: ionu 3s ease-in-out infinite; }
+@keyframes iond { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(118px); opacity: 0; } }
+@keyframes ionu { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(-118px); opacity: 0; } }
+@media (max-width: 640px) {
+  .stack-card { overflow: visible; padding: 14px 12px; }
+  .stack-card .bpmed-h { display: none; }
+  .stack-card .bpmed-v { display: block; min-width: 0; width: 100%; max-width: 420px; margin: 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) { .ion-move-d, .ion-move-u { animation: none; opacity: 1; } }
