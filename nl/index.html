@@ -193,6 +193,8 @@
 }
 @media (max-width:420px){.wx-kpi .wx-v small{display:block;margin:2px 0 0}}
 </style>
+<link rel="stylesheet" href="../assets/bpmed3d.css?v=4">
+<script>(function(){try{var c=document.createElement('canvas'),g=c.getContext('webgl2')||c.getContext('webgl');if(g){document.documentElement.classList.add('has-gl');var x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext();}}catch(e){}})();</script>
 </head>
 <body>
 <a class="skip" href="#main">Naar de inhoud</a>
@@ -353,6 +355,80 @@
   </div>
   <p class="wx-foot">Illustratief model met typische ontwerpwaarden voor een Nederlandse gemeentelijke rwzi van circa 80.000 inwonerequivalenten. Geen meetgegevens van een specifieke installatie. Bij echte stortbuien wordt water boven de capaciteit van de rwzi in het rioolstelsel geborgen of overgestort voordat het de rwzi bereikt.</p>
 </section>
+
+<section class="bx-show bx-home" id="bpmed" aria-label="Geanimeerd 3D-model van een BPMED-cel uit mijn afstudeeronderzoek">
+      <div class="bx-head">
+        <div class="bx-eb"><span class="bx-dot"></span>Afstudeeronderzoek · TU Delft</div>
+        <h2>Zout erin. <em>Zuur en ammoniak eruit.</em></h2>
+        <p>De cel voor elektrodialyse met bipolaire membranen uit mijn afstudeeronderzoek, in 3D. Ammoniumsulfaat gaat erin; zwavelzuur en ammoniak komen eruit, en verder zijn alleen water en stroom nodig. Draai aan de knop om de stroom te veranderen, of klik op een membraan om te zien wat het doet.</p>
+      </div>
+
+      <div class="bx-hud">
+        <div class="bx-kpis bx-glass">
+          <div class="bx-kpi"><span class="bx-l">Water gesplitst</span><span class="bx-v bx-c-teal" id="bk-split">0</span><span class="bx-s">bij de bipolaire membranen</span></div>
+          <div class="bx-kpi"><span class="bx-l">NH₃ gevormd</span><span class="bx-v" id="bk-nh3">0</span><span class="bx-s">in de base</span></div>
+          <div class="bx-kpi"><span class="bx-l">H₂SO₄ gevormd</span><span class="bx-v bx-c-rose" id="bk-acid">0</span><span class="bx-s">in het zuur</span></div>
+          <div class="bx-kpi"><span class="bx-l">Gas bij de elektroden</span><span class="bx-v" id="bk-gas">0<small>H₂</small> 0<small>O₂</small></span><span class="bx-s">altijd 2 : 1</span></div>
+          <div class="bx-kpi"><span class="bx-l">Chemicaliën gedoseerd</span><span class="bx-v bx-c-teal">0</span><span class="bx-s">zuur en base gemaakt in de stack</span></div>
+        </div>
+      </div>
+
+      <div class="bx-stage">
+        <div class="bx-cv" id="bx-cv">
+          <canvas id="bx-c" tabindex="-1" aria-label="Geanimeerd 3D-model van één BPMED-cel met bewegende ionen"></canvas>
+          <div class="bx-lbs" id="bx-lbs"></div>
+          <div class="bx-load" id="bx-load">De 3D-cel wordt geladen…</div>
+          <div class="bx-batch bx-glass">
+            <svg class="bx-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3"/><circle id="bx-ring" cx="18" cy="18" r="15" fill="none" stroke="#2ee6c8" stroke-width="3" stroke-linecap="round" stroke-dasharray="94.25" stroke-dashoffset="94.25"/></svg>
+            <div><div class="bx-t" id="bx-bt">Batch 1</div><div class="bx-ph" id="bx-bph">0% van het NH₄⁺ verplaatst</div></div>
+          </div>
+          <div class="bx-bar"><i id="bx-prog"></i></div>
+        </div>
+        <div class="bx-card bx-glass bx-off" id="bx-card">
+          <button type="button" class="bx-x" id="bc-x" aria-label="Terug naar het overzicht">×</button>
+          <div class="bx-n" id="bc-n"></div>
+          <h3 id="bc-t"></h3>
+          <p id="bc-d"></p>
+          <div class="bx-facts" id="bc-f"></div>
+        </div>
+        <div class="bx-ctl bx-glass" id="bx-ctl">
+          <div class="bx-dial" id="bx-dial" role="slider" tabindex="0" aria-label="Stroom" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" aria-valuetext="Gemiddelde stroom">
+            <svg viewBox="0 0 92 92" aria-hidden="true">
+              <defs><linearGradient id="bx-ag" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2ee6c8"/><stop offset="1" stop-color="#5ee7ff"/></linearGradient></defs>
+              <g id="bx-ticks"></g>
+              <path id="bx-arc0" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="3" stroke-linecap="round"/>
+              <path id="bx-arc" fill="none" stroke="url(#bx-ag)" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <div class="bx-knob" id="bx-knob"><i></i></div>
+            <div class="bx-shine"></div>
+          </div>
+          <div class="bx-ctt">
+            <div class="bx-ctl-l">Stroom · draai aan de knop</div>
+            <div class="bx-ctl-v" id="bx-cvn">Gemiddelde stroom</div>
+            <div class="bx-ctl-s">Illustratief, geen meetwaarden</div>
+            <div class="bx-bars">
+              <div>Ammoniumtransport<i><b id="bx-b1"></b></i></div>
+              <div>Energie per kg N<i><b class="bx-amb" id="bx-b2"></b></i></div>
+            </div>
+            <div class="bx-warn" id="bx-warn">De voeding raakt verdund: een deel van de stroom splitst nu water bij de membranen in plaats van ionen te verplaatsen.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bx-nav">
+        <div class="bx-chips bx-glass" id="bx-chips" role="group" aria-label="Onderdelen van de cel"></div>
+        <div class="bx-seg bx-glass" id="bx-seg" role="group" aria-label="Grootte van het model"><button type="button" data-n="1" aria-pressed="true">1 cel</button><button type="button" data-n="3" aria-pressed="false">3 cellen</button></div>
+      </div>
+      <div class="bx-legend" aria-hidden="true">
+        <span><i style="color:#b48cff;background:#b48cff"></i>NH₄⁺ ammonium</span>
+        <span><i style="color:#ffc53d;background:#ffc53d"></i>SO₄²⁻ sulfaat</span>
+        <span><i style="color:#ff4d6d;background:#ff4d6d"></i>H⁺</span>
+        <span><i style="color:#3d9bff;background:#3d9bff"></i>OH⁻</span>
+        <span><i style="color:#e6f7ff;background:#e6f7ff"></i>NH₃ ammoniak</span>
+        <span><i style="color:#9fb3c8;background:transparent;border:1.5px solid #dfefff"></i>O₂- en H₂-gas</span>
+      </div>
+      <p class="bx-foot">Vereenvoudigd model van één herhalende cel. De compartimenten zijn veel breder getekend dan in een echte stack, en de aantallen deeltjes en de stroomknop zijn illustratief, geen meetgegevens. <a href="../research.html">Lees over het onderzoek (Engels) →</a></p>
+</section>
 </div>
 
 <section class="section" id="about">
@@ -480,7 +556,10 @@
         <p>Een systeem met bipolaire-membraanelektrodialyse ontworpen en gevalideerd, van laboratorium- tot pilotschaal, en bedrijfscondities zoals stroomdichtheid en debiet getest. Ionchromatografie, massabalans en data-analyse in Python.</p>
         <div class="proj-result">12% hogere systeemefficiëntie.</div>
         <div class="proj-tags"><em>Relevant voor</em><span>terugwinning van grondstoffen</span><span>industriële waterbehandeling</span><span>technologieleveranciers</span></div>
-        <a class="proj-more" href="../research.html">Lees over het onderzoek (Engels) <span class="arr" aria-hidden="true">→</span></a>
+        <div class="proj-links">
+          <a class="proj-more" href="../research.html">Lees over het onderzoek (Engels) <span class="arr" aria-hidden="true">→</span></a>
+          <a class="proj-more" href="#bpmed">Bekijk de cel in 3D <span class="arr" aria-hidden="true">→</span></a>
+        </div>
       </article>
       <article class="proj-card reveal">
         <div class="proj-top"><span class="proj-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6S5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 2.6 12 2.6Z"/><path d="M9 15.2a3.2 3.2 0 0 0 3 2.5"/></svg></span><span class="proj-where">NavyStream Consulting</span></div>
@@ -662,6 +741,8 @@
   // Active nav link scroll-spy
   var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
   var secMap = navAnchors.map(function(a){ return { a: a, el: document.querySelector(a.getAttribute('href')) }; }).filter(function(x){ return x.el; });
+  var cellSec = document.getElementById('bpmed'), procA = navAnchors.filter(function(a){ return a.getAttribute('href') === '#process'; })[0];
+  if (cellSec && procA) secMap.push({ a: procA, el: cellSec });
   if (secMap.length && 'IntersectionObserver' in window) {
     var spy = new IntersectionObserver(function(es){
       es.forEach(function(e){
@@ -1657,9 +1738,10 @@ const wxRun = (THREE, EffectComposer, RenderPass, UnrealBloomPass, OutputPass, R
   applyAsm(); points.visible = asmS > .97;
   pick(0, false);
   loadEl.classList.add('wx-gone');
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stop()), { threshold: .05 }).observe(box);
+  let inView = !('IntersectionObserver' in window);
+  if (!inView) new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (inView) start(); else stop(); }), { threshold: .05 }).observe(box);
   else start();
-  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (inView) start(); });
   renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); stop(); loadEl.textContent = 'Het 3D-beeld is gepauzeerd. Scroll weg en terug om het opnieuw te starten.'; loadEl.classList.remove('wx-gone'); });
 
   function startUIOnly() { /* WebGL missing: chips + cards still explain each stage */ }
@@ -1714,5 +1796,6 @@ const wxRun = (THREE, EffectComposer, RenderPass, UnrealBloomPass, OutputPass, R
 })();
 </script>
 <script src="../assets/glass.js" defer></script>
+<script type="module" src="../assets/bpmed3d.js?v=4"></script>
 </body>
 </html>

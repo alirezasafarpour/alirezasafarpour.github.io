@@ -192,6 +192,8 @@
 }
 @media (max-width:420px){.wx-kpi .wx-v small{display:block;margin:2px 0 0}}
 </style>
+<link rel="stylesheet" href="assets/bpmed3d.css?v=4">
+<script>(function(){try{var c=document.createElement('canvas'),g=c.getContext('webgl2')||c.getContext('webgl');if(g){document.documentElement.classList.add('has-gl');var x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext();}}catch(e){}})();</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -352,6 +354,80 @@
   </div>
   <p class="wx-foot">Illustrative model with typical design values for a Dutch municipal plant of about 80,000 population equivalent. Not measured data from a specific plant. In real storms, flow above the plant’s capacity is held or overflows in the sewer system before it reaches the plant.</p>
 </section>
+
+<section class="bx-show bx-home" id="bpmed" aria-label="Animated 3D model of a BPMED cell from my thesis">
+      <div class="bx-head">
+        <div class="bx-eb"><span class="bx-dot"></span>My MSc thesis · TU Delft</div>
+        <h2>Salt in. <em>Acid and ammonia out.</em></h2>
+        <p>The bipolar membrane electrodialysis cell from my thesis, in 3D. Ammonium sulphate goes in; sulphuric acid and ammonia come out, and the only other inputs are water and electricity. Turn the dial to change the current, or click a membrane to see what it does.</p>
+      </div>
+
+      <div class="bx-hud">
+        <div class="bx-kpis bx-glass">
+          <div class="bx-kpi"><span class="bx-l">Water split</span><span class="bx-v bx-c-teal" id="bk-split">0</span><span class="bx-s">at the bipolar membranes</span></div>
+          <div class="bx-kpi"><span class="bx-l">NH₃ formed</span><span class="bx-v" id="bk-nh3">0</span><span class="bx-s">in the base</span></div>
+          <div class="bx-kpi"><span class="bx-l">H₂SO₄ formed</span><span class="bx-v bx-c-rose" id="bk-acid">0</span><span class="bx-s">in the acid</span></div>
+          <div class="bx-kpi"><span class="bx-l">Gas at electrodes</span><span class="bx-v" id="bk-gas">0<small>H₂</small> 0<small>O₂</small></span><span class="bx-s">always 2 : 1</span></div>
+          <div class="bx-kpi"><span class="bx-l">Chemicals dosed</span><span class="bx-v bx-c-teal">0</span><span class="bx-s">acid and base made in the stack</span></div>
+        </div>
+      </div>
+
+      <div class="bx-stage">
+        <div class="bx-cv" id="bx-cv">
+          <canvas id="bx-c" tabindex="-1" aria-label="Animated 3D model of one BPMED cell with moving ions"></canvas>
+          <div class="bx-lbs" id="bx-lbs"></div>
+          <div class="bx-load" id="bx-load">Loading the 3D cell…</div>
+          <div class="bx-batch bx-glass">
+            <svg class="bx-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3"/><circle id="bx-ring" cx="18" cy="18" r="15" fill="none" stroke="#2ee6c8" stroke-width="3" stroke-linecap="round" stroke-dasharray="94.25" stroke-dashoffset="94.25"/></svg>
+            <div><div class="bx-t" id="bx-bt">Batch 1</div><div class="bx-ph" id="bx-bph">0% of NH₄⁺ moved</div></div>
+          </div>
+          <div class="bx-bar"><i id="bx-prog"></i></div>
+        </div>
+        <div class="bx-card bx-glass bx-off" id="bx-card">
+          <button type="button" class="bx-x" id="bc-x" aria-label="Back to overview">×</button>
+          <div class="bx-n" id="bc-n"></div>
+          <h3 id="bc-t"></h3>
+          <p id="bc-d"></p>
+          <div class="bx-facts" id="bc-f"></div>
+        </div>
+        <div class="bx-ctl bx-glass" id="bx-ctl">
+          <div class="bx-dial" id="bx-dial" role="slider" tabindex="0" aria-label="Current" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" aria-valuetext="Medium current">
+            <svg viewBox="0 0 92 92" aria-hidden="true">
+              <defs><linearGradient id="bx-ag" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2ee6c8"/><stop offset="1" stop-color="#5ee7ff"/></linearGradient></defs>
+              <g id="bx-ticks"></g>
+              <path id="bx-arc0" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="3" stroke-linecap="round"/>
+              <path id="bx-arc" fill="none" stroke="url(#bx-ag)" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <div class="bx-knob" id="bx-knob"><i></i></div>
+            <div class="bx-shine"></div>
+          </div>
+          <div class="bx-ctt">
+            <div class="bx-ctl-l">Current · turn the dial</div>
+            <div class="bx-ctl-v" id="bx-cvn">Medium current</div>
+            <div class="bx-ctl-s">Illustrative, not measured</div>
+            <div class="bx-bars">
+              <div>Ammonium transport<i><b id="bx-b1"></b></i></div>
+              <div>Energy per kg N<i><b class="bx-amb" id="bx-b2"></b></i></div>
+            </div>
+            <div class="bx-warn" id="bx-warn">The feed is getting dilute: part of the current now splits water at the membranes instead of moving ions.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bx-nav">
+        <div class="bx-chips bx-glass" id="bx-chips" role="group" aria-label="Parts of the cell"></div>
+        <div class="bx-seg bx-glass" id="bx-seg" role="group" aria-label="Model size"><button type="button" data-n="1" aria-pressed="true">1 cell</button><button type="button" data-n="3" aria-pressed="false">3 cells</button></div>
+      </div>
+      <div class="bx-legend" aria-hidden="true">
+        <span><i style="color:#b48cff;background:#b48cff"></i>NH₄⁺ ammonium</span>
+        <span><i style="color:#ffc53d;background:#ffc53d"></i>SO₄²⁻ sulphate</span>
+        <span><i style="color:#ff4d6d;background:#ff4d6d"></i>H⁺</span>
+        <span><i style="color:#3d9bff;background:#3d9bff"></i>OH⁻</span>
+        <span><i style="color:#e6f7ff;background:#e6f7ff"></i>NH₃ ammonia</span>
+        <span><i style="color:#9fb3c8;background:transparent;border:1.5px solid #dfefff"></i>O₂ and H₂ gas</span>
+      </div>
+      <p class="bx-foot">A simplified model of one repeating cell. Compartments are drawn much wider than in a real stack, and the particle counts and current dial are illustrative, not measured data. <a href="research.html">Read about the research →</a></p>
+</section>
 </div>
 
 <section class="section" id="about">
@@ -479,7 +555,10 @@
         <p>Designed and validated a bench-to-pilot bipolar membrane electrodialysis system and tested operating conditions such as current density and flow rate. Ion chromatography, mass balance and Python data analysis.</p>
         <div class="proj-result">12% higher system efficiency.</div>
         <div class="proj-tags"><em>Relevant for</em><span>resource recovery</span><span>industrial water treatment</span><span>technology suppliers</span></div>
-        <a class="proj-more" href="research.html">Read about the research <span class="arr" aria-hidden="true">→</span></a>
+        <div class="proj-links">
+          <a class="proj-more" href="research.html">Read about the research <span class="arr" aria-hidden="true">→</span></a>
+          <a class="proj-more" href="#bpmed">See the cell in 3D <span class="arr" aria-hidden="true">→</span></a>
+        </div>
       </article>
       <article class="proj-card reveal">
         <div class="proj-top"><span class="proj-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6S5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 2.6 12 2.6Z"/><path d="M9 15.2a3.2 3.2 0 0 0 3 2.5"/></svg></span><span class="proj-where">NavyStream Consulting</span></div>
@@ -661,6 +740,8 @@
   // Active nav link scroll-spy
   var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
   var secMap = navAnchors.map(function(a){ return { a: a, el: document.querySelector(a.getAttribute('href')) }; }).filter(function(x){ return x.el; });
+  var cellSec = document.getElementById('bpmed'), procA = navAnchors.filter(function(a){ return a.getAttribute('href') === '#process'; })[0];
+  if (cellSec && procA) secMap.push({ a: procA, el: cellSec });
   if (secMap.length && 'IntersectionObserver' in window) {
     var spy = new IntersectionObserver(function(es){
       es.forEach(function(e){
@@ -1656,9 +1737,10 @@ const wxRun = (THREE, EffectComposer, RenderPass, UnrealBloomPass, OutputPass, R
   applyAsm(); points.visible = asmS > .97;
   pick(0, false);
   loadEl.classList.add('wx-gone');
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stop()), { threshold: .05 }).observe(box);
+  let inView = !('IntersectionObserver' in window);
+  if (!inView) new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (inView) start(); else stop(); }), { threshold: .05 }).observe(box);
   else start();
-  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (inView) start(); });
   renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); stop(); loadEl.textContent = 'The 3D view paused. Scroll away and back to restart it.'; loadEl.classList.remove('wx-gone'); });
 
   function startUIOnly() { /* WebGL missing: chips + cards still explain each stage */ }
@@ -1713,5 +1795,6 @@ const wxRun = (THREE, EffectComposer, RenderPass, UnrealBloomPass, OutputPass, R
 })();
 </script>
 <script src="assets/glass.js" defer></script>
+<script type="module" src="assets/bpmed3d.js?v=4"></script>
 </body>
 </html>
